@@ -80,6 +80,48 @@ leaprun user-custom
 
 The process is complete.
 
+= Expected disallowed users =
+A <code>systemd</code> user manager (<code>user@&lt;UID&gt;.service</code>) is started for every account that logs in or has lingering enabled, including system accounts that a daemon runs under. For each such account, <code>leapctl@&lt;UID&gt;.service</code> asks <code>privleapd</code> to create a communication socket.
+
+If the account is not permitted a socket and is not declared as expected, <code>privleapd</code> refuses, <code>leapctl</code> exits non-zero, and the account's <code>leapctl@&lt;UID&gt;.service</code> is left in a failed state, visible via:
+
+{{CodeSelect|code=
+systemctl --failed
+}}
+
+This is intentional. An unexpected refusal is meant to be visible, so a genuinely misconfigured account gets noticed.
+
+For an account that is known and legitimately not permitted a socket (for example a dedicated system account that a daemon runs under), declare it under <code>[expected-disallowed-users]</code>. <code>privleapd</code> still refuses, but reports the refusal as expected, <code>leapctl</code> exits <code>0</code>, and no failed unit is left behind.
+
+<u>Notes:</u>
+
+* Place such entries with whichever software owns the account, not in the privleap package itself.
+* The configuration file must be owned by <code>root:root</code> and must not be world-writable.
+* See <code>man privleap.conf.d</code> for the <code>[expected-disallowed-users]</code> reference.
+
+{{IconSet|h2|1}} Create file <code>/etc/privleap/conf.d/50_example.conf</code>.
+
+{{CodeSelect|code=
+sudo append-once /etc/privleap/conf.d/50_example.conf "\
+[expected-disallowed-users]
+User=example-account
+"
+}}
+
+{{IconSet|h2|2}} Reload the privleap configuration.
+
+{{CodeSelect|code=
+sudo leapctl --reload
+}}
+
+{{IconSet|h2|3}} Confirm the refusal is now expected.
+
+{{CodeSelect|code=
+sudo leapctl --create example-account
+}}
+
+The output ends with <code>as expected, ok.</code> and the command exits <code>0</code>.
+
 = privleap versus polkit =
 If there was a polkit implementation in Python that could make Privleap obsolete? No, probably not.
 
