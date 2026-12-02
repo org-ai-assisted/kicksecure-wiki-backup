@@ -27,7 +27,7 @@ Each package includes an SBOM describing what its source code declares: the pack
 
 On an installed system, each package provides its source code SBOM at the following location.
 
-<code>/usr/share/sbom/&lt;package&gt;.cdx.json</code>
+<code>/usr/share/sbom/<package>.cdx.json</code>
 
 For example.
 
