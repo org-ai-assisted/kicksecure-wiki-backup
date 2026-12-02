@@ -62,7 +62,7 @@ The image SBOM does not yet include build-time dependencies -- the tools used to
 
 {{quotation
 |quote=Correctly resolving the Build-Depends requires downloading the .buildinfo for a package, which is not possible offline
-|source=[https://manpages.debian.org/testing/debsbom/debsbom-decisions.1.en.html debsbom-decisions(1)]
+|source=[https://manpages.debian.org/{{Stable_project_version_based_on_Debian_codename}}/debsbom/debsbom-decisions.1.en.html debsbom-decisions(1)]
 }}
 
 = Updates =
