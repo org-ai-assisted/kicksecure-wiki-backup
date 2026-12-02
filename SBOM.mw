@@ -51,6 +51,13 @@ The same SBOM is also published next to the image download, alongside the image 
 
 https://download.{{project_clearnet}}/ova/{{VersionNew}}/
 
+= Updates =
+Each SBOM is updated only when the thing it describes actually changes, and stays byte-identical otherwise. This is by design. Because the SBOMs are reproducible, regenerating one without a content change produces the exact same file -- same timestamp and same identifiers -- so any real change is easy to notice and anyone can verify the result.
+
+* Source code SBOM: updated when a package is released with source changes, for example a new version or a change to its license or declared dependencies. It deliberately does <u>not</u> change when the versions of its dependencies change, because it records no dependency versions -- only what the source itself declares.
+* Package SBOM: updated when a package is rebuilt and published as a new version. Rebuilding the same package version produces an identical SBOM.
+* Image SBOM: updated with each image release, reflecting exactly the software contained in that image.
+
 {{Footer}}
 
 [[Category:Documentation]]
