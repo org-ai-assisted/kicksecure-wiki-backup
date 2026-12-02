@@ -34,7 +34,11 @@ For example.
 <code>/usr/share/sbom/sdwdate.cdx.json</code>
 
 = Package SBOM =
-For each built package there is a resolved SBOM that records what was actually produced: the exact package version and the content hashes of the build. This can be used to confirm that a specific package matches its published record.
+For each built package there is a resolved SBOM that records what was actually produced: the exact package version and the content hashes of the build. It can be used to confirm that a specific package matches its published record.
+
+The package SBOM is published in the {{project_name_short}} APT repository next to the corresponding <code>.deb</code> file. For example.
+
+https://deb.kicksecure.com/pool/main/s/sdwdate/
 
 = Image SBOM =
 Every {{project_name_short}} image includes a single SBOM listing the complete set of software installed in that image.
