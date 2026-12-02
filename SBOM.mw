@@ -33,6 +33,13 @@ For example.
 
 <code>/usr/share/sbom/sdwdate.cdx.json</code>
 
+The source code SBOM lists runtime dependencies only. Build-time dependencies -- the tools needed to compile a package, which are not part of the shipped software -- are deliberately excluded, because listing them would make vulnerability scanners flag components that the installed system does not actually contain. In Debian, build-time dependencies are recorded separately, in the signed <code>.buildinfo</code> file produced for each build.
+
+{{quotation
+|quote=The list of installed and configured packages that might affect the package build process.
+|source=[https://manpages.debian.org/unstable/dpkg-dev/deb-buildinfo.5.en.html deb-buildinfo(5)] -- <code>Installed-Build-Depends</code> field
+}}
+
 = Package SBOM =
 For each built package there is a resolved SBOM that records what was actually produced: the exact package version and the content hashes of the build. It can be used to confirm that a specific package matches its published record.
 
