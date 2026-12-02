@@ -38,7 +38,7 @@ For each built package there is a resolved SBOM that records what was actually p
 
 The package SBOM is published in the {{project_name_short}} APT repository next to the corresponding <code>.deb</code> file. For example.
 
-https://deb.kicksecure.com/pool/main/s/sdwdate/
+https://deb.{{project_clearnet}}/pool/main/s/sdwdate/
 
 = Image SBOM =
 Every {{project_name_short}} image includes a single SBOM listing the complete set of software installed in that image.
@@ -49,7 +49,7 @@ Inside a running system, the image SBOM is available at the following location.
 
 The same SBOM is also published next to the image download, alongside the image signature, so it can be reviewed before the image is booted. For example.
 
-https://download.kicksecure.com/ova/{{version}}/
+https://download.{{project_clearnet}}/ova/{{version}}/
 
 {{Footer}}
 
