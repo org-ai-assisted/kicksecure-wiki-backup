@@ -58,6 +58,13 @@ The same SBOM is also published next to the image download, alongside the image 
 
 https://download.{{project_clearnet}}/ova/{{VersionNew}}/
 
+The image SBOM does not yet include build-time dependencies -- the tools used to build the software, as distinct from the software shipped in the image. Determining them reliably requires build metadata that is not available offline when the image SBOM is produced.
+
+{{quotation
+|quote=Correctly resolving the Build-Depends requires downloading the .buildinfo for a package, which is not possible offline
+|source=[https://manpages.debian.org/testing/debsbom/debsbom-decisions.1.en.html debsbom-decisions(1)]
+}}
+
 = Updates =
 Each SBOM is updated only when the thing it describes actually changes, and stays byte-identical otherwise. This is by design. Because the SBOMs are reproducible, regenerating one without a content change produces the exact same file -- same timestamp and same identifiers -- so any real change is easy to notice and anyone can verify the result.
 
