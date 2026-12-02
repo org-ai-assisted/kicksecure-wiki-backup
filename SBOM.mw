@@ -56,7 +56,7 @@ Each SBOM is updated only when the thing it describes actually changes, and stay
 
 * Source code SBOM: updated when a package is released with source changes, for example a new version or a change to its license or declared dependencies. It deliberately does <u>not</u> change when the versions of its dependencies change, because it records no dependency versions -- only what the source itself declares.
 * Package SBOM: updated when a package is rebuilt and published as a new version. Rebuilding the same package version produces an identical SBOM.
-* Image SBOM: updated with each image release, reflecting exactly the software contained in that image.
+* Image SBOM: a fixed record of the exact build the image shipped with. It is written once, when the image is built, and is <u>not</u> regenerated afterwards -- installing package upgrades, or a newer release over an existing system, does not rewrite it. A given set of image contents always yields the same SBOM; it differs only when the build contents genuinely differ.
 
 {{Footer}}
 
