@@ -1,0 +1,52 @@
+{{Header}}
+{{Title|title=
+Software Bill of Materials (SBOM)
+}}
+{{#seo:
+|description=Software Bill of Materials (SBOM) for {{project_name_short}}: a machine-readable inventory of software, licenses and versions at the source code, package and image level.
+}}
+{{intro|
+Software Bill of Materials (SBOM) for {{project_name_short}}: a machine-readable inventory of the software inside, at the source code, package and image level.
+}}
+
+= Introduction =
+{{project_name_short}} ships a Software Bill of Materials (SBOM) with its software. An SBOM is a standard, machine-readable inventory of what is inside: the components present, their licenses, and -- where applicable -- their versions and content hashes.
+
+An SBOM can be used to:
+
+* review the licenses of the included software,
+* scan for known-vulnerable components,
+* confirm that what was received matches what was published.
+
+All {{project_name_short}} SBOMs use the [https://cyclonedx.org/ CycloneDX] JSON format (file extension <code>.cdx.json</code>) and are reproducible: the same inputs always produce a byte-identical SBOM, so anyone can verify them independently.
+
+SBOMs are provided at three levels: source code, package, and image.
+
+= Source Code SBOM =
+Each package includes an SBOM describing what its source code declares: the package license and the names of its dependencies. Dependency versions are not listed at this level, because the source pins no versions; versions are resolved only when the package is built.
+
+On an installed system, each package provides its source code SBOM at the following location.
+
+<code>/usr/share/sbom/&lt;package&gt;.cdx.json</code>
+
+For example.
+
+<code>/usr/share/sbom/sdwdate.cdx.json</code>
+
+= Package SBOM =
+For each built package there is a resolved SBOM that records what was actually produced: the exact package version and the content hashes of the build. This can be used to confirm that a specific package matches its published record.
+
+= Image SBOM =
+Every {{project_name_short}} image includes a single SBOM listing the complete set of software installed in that image.
+
+Inside a running system, the image SBOM is available at the following location.
+
+<code>/usr/share/sbom/system.cdx.json</code>
+
+The same SBOM is also published next to the image download, alongside the image signature, so it can be reviewed before the image is booted. For example.
+
+https://download.kicksecure.com/ova/{{version}}/
+
+{{Footer}}
+
+[[Category:Documentation]]
