@@ -68,13 +68,17 @@ The image SBOM does not yet include build-time dependencies -- the tools used to
 = Regenerating and Verifying =
 Because every {{project_name_short}} SBOM is reproducible, the image SBOM can be regenerated on an installed system and compared against the copy that shipped with the image. This confirms that the running system's package set matches what the SBOM records.
 
-The <code>derivative-sbom</code> command describes the currently installed system (using <code>debsbom</code>) and writes a CycloneDX SBOM.
+The <code>derivative-sbom</code> command describes the currently installed system (using <code>debsbom</code>) and writes a CycloneDX SBOM to a path you choose. Write it to a <u>separate</u> file of your own -- never over the shipped <code>/usr/share/sbom/system.cdx.json</code>, which is a fixed record of the build -- and then compare the two.
 
 {{CodeSelect|code=
-derivative-sbom --out /tmp/system-check.cdx.json
+derivative-sbom --out ~/sbom-verify.cdx.json
 }}
 
-On a freshly installed image whose packages have not been changed, the result lists the same components as the shipped <code>/usr/share/sbom/system.cdx.json</code>. Because the SBOM is reproducible, re-running the command with the shipped SBOM's own document timestamp (the <code>metadata.timestamp</code> field) reproduces that file byte-for-byte; the <code>--timestamp</code> option sets it.
+On a freshly installed image whose packages have not been changed, the regenerated file lists the same components as the shipped <code>/usr/share/sbom/system.cdx.json</code>. Because the SBOM is reproducible, re-running the command with the shipped SBOM's own document timestamp (its <code>metadata.timestamp</code> field, set with the <code>--timestamp</code> option) produces a file byte-identical to the shipped one -- so the comparison is an empty diff.
+
+{{CodeSelect|code=
+diff /usr/share/sbom/system.cdx.json ~/sbom-verify.cdx.json
+}}
 
 After package upgrades, a regenerated SBOM reflects the <u>current</u> package set, so it will differ from the image's original shipped SBOM. That is expected, and the difference itself shows what changed since the image was built.
 
