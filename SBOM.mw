@@ -65,6 +65,19 @@ The image SBOM does not yet include build-time dependencies -- the tools used to
 |source=[https://manpages.debian.org/{{Stable_project_version_based_on_Debian_codename}}/debsbom/debsbom-decisions.1.en.html debsbom-decisions(1)]
 }}
 
+= Regenerating and Verifying =
+Because every {{project_name_short}} SBOM is reproducible, the image SBOM can be regenerated on an installed system and compared against the copy that shipped with the image. This confirms that the running system's package set matches what the SBOM records.
+
+The <code>derivative-sbom</code> command describes the currently installed system (using <code>debsbom</code>) and writes a CycloneDX SBOM.
+
+{{CodeSelect|code=
+derivative-sbom --out /tmp/system-check.cdx.json
+}}
+
+On a freshly installed image whose packages have not been changed, the result lists the same components as the shipped <code>/usr/share/sbom/system.cdx.json</code>. Because the SBOM is reproducible, re-running the command with the shipped SBOM's own document timestamp (the <code>metadata.timestamp</code> field) reproduces that file byte-for-byte; the <code>--timestamp</code> option sets it.
+
+After package upgrades, a regenerated SBOM reflects the <u>current</u> package set, so it will differ from the image's original shipped SBOM. That is expected, and the difference itself shows what changed since the image was built.
+
 = Updates =
 Each SBOM is updated only when the thing it describes actually changes, and stays byte-identical otherwise. This is by design. Because the SBOMs are reproducible, regenerating one without a content change produces the exact same file -- same timestamp and same identifiers -- so any real change is easy to notice and anyone can verify the result.
 
