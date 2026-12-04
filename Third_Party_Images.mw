@@ -1,15 +1,20 @@
-{{Header}} {{hide_all_banners}}
-{{title|title=
-{{PAGENAME}}
-}}
+{{Header}}
+{{Title|title=Third Party Images}}
 {{#seo:
-|description=stub
+|description=Images and icons used by the {{project_name_short}} project, with their sources and licenses.
 }}
 {{intro|
-{{stub}}
+Images and icons used by the {{project_name_short}} project, with their sources and licenses.
 }}
 
 {{Credits_mininav}}
 
-Maybe contents from https://www.whonix.org/wiki/Third_Party_Images could be ported here.
+'''Icons and images'''
+
+* [[File:Ambox_notice.png|32px]] [[:File:Ambox_notice.png|Ambox notice]] -- source: [https://commons.wikimedia.org/wiki/File:Ambox_notice.png Wikimedia Commons].
+* [[File:Ambox_warning_pn.svg.png|32px]] [[:File:Ambox_warning_pn.svg.png|Ambox warning]] -- source: [https://commons.wikimedia.org/wiki/File:Ambox_warning_pn.svg Wikimedia Commons].
+* [[File:Rg1024_brick_tile.png|32px]] [[:File:Rg1024_brick_tile.png|Brick tile]] -- source: [https://openclipart.org/detail/20861/brick-tile-by-rg1024 Open Clipart (rg1024)], Public Domain (CC0).
+
 {{Footer}}
+
+[[Category:MultiWiki]]
