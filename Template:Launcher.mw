@@ -8,7 +8,7 @@ mkdir -p ~/.local/share/applications
 '''2.''' Create a new file <code>~/.local/share/applications/{{{name}}}.desktop</code> using an editor.
 
 {{CodeSelect|code=
-mousepad ~/.local/share/applications/{{{name}}}.desktop
+featherpad ~/.local/share/applications/{{{name}}}.desktop
 }}
 
 '''3.''' Paste the following contents.

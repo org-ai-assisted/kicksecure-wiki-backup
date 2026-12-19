@@ -84,7 +84,7 @@ Perform these steps inside {{project_name_workstation_long}} (or {{q_project_nam
 {{Box|text=
 '''1.''' Check version number.
 
-32.1 is used below. It was up to date at the time of writing. It might be a different version now. Adjust the commands below accordingly. Useful resources to read:
+Version <code>32.1</code> is used below. It was up to date at the time of writing. It might be a different version now. Adjust the commands below accordingly. Useful resources to read:
 
 * https://bitcoincore.org/en/download/
 * https://bitcoincore.org/en/blog/
@@ -141,7 +141,7 @@ mkdir -p ~/.local/share/applications
 '''2.''' Open file <code>~/.local/share/applications/bitcoin.desktop</code> in an editor as a regular, non-root user.
 
 {{CodeSelect|code=
-mousepad ~/.local/share/applications/bitcoin.desktop
+featherpad ~/.local/share/applications/bitcoin.desktop
 }}
 
 '''3.''' Paste the following contents.
