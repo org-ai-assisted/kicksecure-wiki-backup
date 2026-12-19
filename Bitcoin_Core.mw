@@ -205,18 +205,24 @@ To start <code>bitcoin-qt</code> (part of Bitcoin Core) from the command line, r
 
 # Start <code>bitcoin-qt</code>.
 # <code>Window</code> &rarr; <code>Console</code>
-# Import the address as a watch-only descriptor.
+# Import the address into a watch-only wallet.
 
-Note: replace <code>address</code> with the actual address to be watched. First compute the descriptor checksum and note the <code>checksum</code> value from the output.
+An <code>addr()</code> descriptor has no private key, so it can only be imported into a wallet created with private keys disabled. Create such a wallet and select it in the console's wallet selector.
+
+{{CodeSelect|code=
+createwallet "watch-only" true
+}}
+
+Replace <code>address</code> with the actual address to be watched. Compute the descriptor checksum and note the <code>checksum</code> value from the output.
 
 {{CodeSelect|code=
 getdescriptorinfo "addr(address)"
 }}
 
-Then import, replacing <code>checksum</code> with that value.
+Import the address, replacing <code>checksum</code> with that value. <code>"timestamp": 0</code> rescans the whole blockchain so existing transactions appear; this can take a while.
 
 {{CodeSelect|code=
-importdescriptors '[{"desc": "addr(address)#checksum", "timestamp": "now", "label": "watch-only"}]'
+importdescriptors '[{"desc": "addr(address)#checksum", "timestamp": 0, "label": "watch-only"}]'
 }}
 
 == Backup ==
