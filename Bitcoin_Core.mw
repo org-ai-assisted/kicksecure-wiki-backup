@@ -82,77 +82,50 @@ These activities are likely possible, but are [[undocumented]] here; refer to th
 Perform these steps inside {{project_name_workstation_long}} (or {{q_project_name_long}}: App Qube).
 
 {{Box|text=
-'''1.''' Retrieve, verify and add the signing key.
+'''1.''' Check version number.
 
-{{gpg key
-|url=scurl-download https://bitcoin.org/laanwj-releases.asc
-|source_filename=laanwj-releases.asc
-|gpg_fingerprint_output=Key fingerprint = 01EA 5486 DE18 A882 D4C2  6845 90C8 019E 36C2 E964
-}}
+32.1 is used below. It was up to date at the time of writing. It might be a different version now. Adjust the commands below accordingly. Useful resources to read:
 
-'''2.''' Download the signed hash sum verification file.
+* https://bitcoincore.org/en/download/
+* https://bitcoincore.org/en/blog/
 
-{{CodeSelect|code=
-scurl-download https://bitcoin.org/bin/bitcoin-core-0.21.1/SHA256SUMS.asc
-}}
-
-'''3.''' Download Bitcoin.
+'''2.''' Download the signed hash sum file.
 
 {{CodeSelect|code=
-scurl-download https://bitcoin.org/bin/bitcoin-core-0.21.1/bitcoin-0.21.1-x86_64-linux-gnu.tar.gz
+scurl-download https://bitcoincore.org/bin/bitcoin-core-32.1/SHA256SUMS
 }}
 
-'''4.''' Verify the hash sum digital signature.
+'''3.''' Download the signed hash sum signature.
 
 {{CodeSelect|code=
-gpg --verify SHA256SUMS.asc
+scurl-download https://bitcoincore.org/bin/bitcoin-core-32.1/SHA256SUMS.asc
 }}
 
-<u>If the virtual machine image is correct</u>, the output will include a statement the signature is good:
+'''4.''' Download Bitcoin.
 
-<pre>
-Good signature
-</pre>
+{{CodeSelect|code=
+scurl-download https://bitcoincore.org/bin/bitcoin-core-32.1/bitcoin-32.1-x86_64-linux-gnu.tar.gz
+}}
 
-This output might be followed by a warning as follows.
+'''5.''' Verify the download.
 
-{{Template:GnuPG-Warning}}
-
-'''5.''' De-armor the hash sum file. <ref>
-To avoid the following confusing output.
-
-<pre>
-sha256sum --check --ignore-missing SHA256SUMS.asc
-bitcoin-0.21.1-x86_64-linux-gnu.tar.gz: OK
-sha256sum: WARNING: 20 lines are improperly formatted
-</pre>
+Verify the signing keys, the signed checksum file <code>SHA256SUMS.asc</code> and the hash sum of the downloaded archive by following the official [https://bitcoincore.org/en/download/ Bitcoin Core verification instructions]. <ref>
+{{quotation
+|quote=Download verification is optional but highly recommended.
+|source=[https://web.archive.org/web/20261117145231/https://bitcoincore.org/en/download/ Bitcoin Core - Download]
+}}
+Release binaries are signed by multiple independent builders whose keys are published in the [https://github.com/bitcoin-core/guix.sigs bitcoin-core/guix.sigs] repository. Confirm the signer fingerprints against independent sources.
 </ref>
 
-{{CodeSelect|code=
-gpg --decrypt SHA256SUMS.asc > SHA256SUMS
-}}
-
-'''6.''' Perform a hash sum check.
+'''6.''' Extract the tar file.
 
 {{CodeSelect|code=
-sha256sum --check --ignore-missing SHA256SUMS
+tar xzf bitcoin-32.1-x86_64-linux-gnu.tar.gz
 }}
 
-Expected output.
+'''7.''' Done.
 
-<pre>
-bitcoin-0.21.1-x86_64-linux-gnu.tar.gz: OK
-</pre>
-
-'''7.''' Extract the tar file.
-
-{{CodeSelect|code=
-tar xzf bitcoin-0.21.1-x86_64-linux-gnu.tar.gz
-}}
-
-'''8.''' Done.
-
-Download, digital signature verification and extraction of Bitcoin Core is complete.
+Download, verification and extraction of Bitcoin Core is complete.
 }}
 
 == Add a bitcoin-qt Start Menu Entry ==
