@@ -91,13 +91,13 @@ Version <code>32.1</code> is used below. It was up to date at the time of writin
 
 When upgrading an existing installation, first remove any files from a previous download and the old <code>~/bitcoin-*/</code> directory, so the download, verification, and start menu entry act on the new version only.
 
-'''2.''' Download the signed hash sum file.
+'''2.''' Download the hash sum file.
 
 {{CodeSelect|code=
 scurl-download https://bitcoincore.org/bin/bitcoin-core-32.1/SHA256SUMS
 }}
 
-'''3.''' Download the signed hash sum signature.
+'''3.''' Download the signature file.
 
 {{CodeSelect|code=
 scurl-download https://bitcoincore.org/bin/bitcoin-core-32.1/SHA256SUMS.asc
@@ -122,7 +122,7 @@ Release binaries are signed by multiple independent builders whose keys are publ
 '''6.''' Extract the tar file.
 
 {{CodeSelect|code=
-tar xzf bitcoin-32.1-x86_64-linux-gnu.tar.gz
+tar -xf bitcoin-32.1-x86_64-linux-gnu.tar.gz -C ~/
 }}
 
 '''7.''' Done.
@@ -205,12 +205,18 @@ To start <code>bitcoin-qt</code> (part of Bitcoin Core) from the command line, r
 
 # Start <code>bitcoin-qt</code>.
 # <code>Window</code> &rarr; <code>Console</code>
-# Import address.
+# Import the address as a watch-only descriptor.
 
-Note: replace <code>address</code> with the actual address to be watched.
+Note: replace <code>address</code> with the actual address to be watched. First compute the descriptor checksum and note the <code>checksum</code> value from the output.
 
 {{CodeSelect|code=
-importaddress address
+getdescriptorinfo "addr(address)"
+}}
+
+Then import, replacing <code>checksum</code> with that value.
+
+{{CodeSelect|code=
+importdescriptors '[{"desc": "addr(address)#checksum", "timestamp": "now", "label": "watch-only"}]'
 }}
 
 == Backup ==
