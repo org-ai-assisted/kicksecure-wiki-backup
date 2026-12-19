@@ -81,9 +81,9 @@ leaprun user-custom
 The process is complete.
 
 = Expected disallowed users =
-A <code>systemd</code> user manager (<code>user@&lt;UID&gt;.service</code>) is started for every account that logs in or has lingering enabled, including system accounts that a daemon runs under. For each such account, <code>leapctl@&lt;UID&gt;.service</code> asks <code>privleapd</code> to create a communication socket.
+A <code>systemd</code> user manager (<code>user@<UID>.service</code>) is started for every account that logs in or has lingering enabled, including system accounts that a daemon runs under. For each such account, <code>leapctl@<UID>.service</code> asks <code>privleapd</code> to create a communication socket.
 
-If the account is not permitted a socket and is not declared as expected, <code>privleapd</code> refuses, <code>leapctl</code> exits non-zero, and the account's <code>leapctl@&lt;UID&gt;.service</code> is left in a failed state, visible via:
+If the account is not permitted a socket and is not declared as expected, <code>privleapd</code> refuses, <code>leapctl</code> exits non-zero, and the account's <code>leapctl@<UID>.service</code> is left in a failed state, visible via:
 
 {{CodeSelect|code=
 systemctl --failed
