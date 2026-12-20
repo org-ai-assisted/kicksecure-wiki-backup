@@ -33,7 +33,7 @@ When <code>emerg-shutdown</code> is enabled, the system may be immediately shut 
 
 Both of these actions are expected to be fast and easy to do even in high-stress situations, while also being difficult to do by accident.
 
-<code>emerg-shutdown</code> can also be used in scripts, programs, and system services to trigger an immediate shutdown. Running <code>/run/emerg-shutdown --instant-shutdown</code> as root will cause the system to be forcibly shut down.<ref>This requires root access because otherwise it would make denial-of-service attacks trivial. The usual methods of triggering <code>emerg-shutdown</code> don't require the ability to log in as root, but they do not pose a denial-of-service risk because they require a physically present user.</ref>
+<code>emerg-shutdown</code> can also be used in scripts, programs, and system services to trigger an immediate shutdown. Running <code>/usr/bin/emerg-shutdown --instant-shutdown</code> as root will cause the system to be forcibly shut down.<ref>This requires root access because otherwise it would make denial-of-service attacks trivial. The usual methods of triggering <code>emerg-shutdown</code> don't require the ability to log in as root, but they do not pose a denial-of-service risk because they require a physically present user.</ref>
 
 {{mbox
 | image   = [[File:Ambox_warning_pn.svg.png|40px]]
