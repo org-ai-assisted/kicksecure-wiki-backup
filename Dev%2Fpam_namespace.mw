@@ -1,0 +1,93 @@
+{{Header}}
+{{Title|title=
+pam_namespace - Per-User Temporary Directory Isolation
+}}
+{{#seo:
+|description=Per-user polyinstantiation of /tmp, /var/tmp and /dev/shm with pam_namespace, backed by a hardened tmpfs at /run/pam_namespace (nosuid, nodev, noexec).
+}}
+{{intro|
+Per-user polyinstantiation of <code>/tmp</code>, <code>/var/tmp</code> and <code>/dev/shm</code> with <code>pam_namespace</code>, backed by a hardened tmpfs at <code>/run/pam_namespace</code>.
+}}
+
+= Introduction =
+
+{{project_name_short}} gives every user account its own private instance of <code>/tmp</code>, <code>/var/tmp</code> and <code>/dev/shm</code> using the PAM module <code>pam_namespace</code>. One user cannot see, read or tamper with another user's temporary files or shared memory. All login sessions belonging to the same user share the same instance, so the isolation is between users, not between a user's own sessions.
+
+{{quotation
+|quote=The pam_namespace PAM module sets up a private namespace for a session with polyinstantiated directories.
+|author=Linux-PAM [https://www.man7.org/linux/man-pages/man8/pam_namespace.8.html pam_namespace(8)]
+}}
+
+This is a stronger mechanism than [[Dev/Strong_Linux_User_Account_Isolation#libpam-tmpdir|libpam-tmpdir]]. <code>libpam-tmpdir</code> only sets <code>$TMPDIR</code> and <code>$TMP</code> to a per-user subdirectory, which a program ignoring those variables bypasses. <code>pam_namespace</code> instead replaces the directories themselves per user at the mount level, so a hardcoded <code>/tmp</code> path is still private.
+
+= How it works =
+
+A <code>pam-auth-update</code> profile weaves <code>pam_namespace.so</code> into the PAM session stacks. On login, the module gives the session a private mount namespace and bind-mounts a per-user instance over each polyinstantiated directory.
+
+Instances are placed as follows:
+
+* <code>/tmp</code> and <code>/dev/shm</code> instances live on a dedicated hardened tmpfs mounted at <code>/run/pam_namespace</code>, with mount options <code>nosuid</code>, <code>nodev</code> and <code>noexec</code>. Keeping these on a tmpfs means they never touch disk and are cleared on reboot.
+* <code>/var/tmp</code> uses an on-disk instance parent under <code>/var/tmp/tmp-inst/</code> so that it persists across reboots, matching the expectation that <code>/var/tmp</code> survives a reboot.
+
+The per-user instance directories are therefore:
+
+* <code>/run/pam_namespace/tmp-inst/<user></code> for <code>/tmp</code>
+* <code>/run/pam_namespace/shm-inst/<user></code> for <code>/dev/shm</code>
+* <code>/var/tmp/tmp-inst/<user></code> for <code>/var/tmp</code>
+
+= Elevated root gets the system instance =
+
+Root reached by elevation (<code>sudo</code>, <code>su -</code>) gets the '''system''' instance of these directories, not the calling user's. The PAM profile runs a second, uid-0-gated <code>pam_namespace.so unmnt_only</code> step that unshares and unmounts the inherited per-user binds, so root never silently operates inside a mount view that an unprivileged user primed. That would otherwise be a privilege-escalation surface: a user could plant a file in their own <code>/tmp</code> that a careless root command then acts on.
+
+<u>Accepted consequence:</u>
+
+A user-to-root handoff through <code>/tmp</code> no longer works, because the two processes see different directories. For example:
+
+{{CodeSelect|code=
+echo test > /tmp/file
+sudo cat /tmp/file
+}}
+
+The <code>sudo cat</code> runs with root's system <code>/tmp</code> and does not see the file the user wrote. Workarounds:
+
+* Do both sides as root.
+* Redirect in the caller so the user's shell opens the file: <code>sudo cat < /tmp/file</code>
+* Use a path outside the polyinstantiated directories.
+
+On [[Dev/user-sysmaint-split|user-sysmaint-split]] systems the sanctioned elevation path is the [[sysmaint]] session: the everyday <code>user</code> account cannot <code>sudo</code> / <code>su</code> / <code>pkexec</code> at all, so administrative access is the <code>sysmaint</code> session. That is exactly the case this hardening is designed for.
+
+= Verification =
+
+Check that the hardened tmpfs is mounted:
+
+{{CodeSelect|code=
+findmnt /run/pam_namespace
+}}
+
+Inside a normal login session, confirm that <code>/tmp</code> resolves to a per-user instance:
+
+{{CodeSelect|code=
+findmnt --output SOURCE,TARGET,FSTYPE,OPTIONS /tmp
+}}
+
+The <code>systemcheck</code> result '''User Temp Directory Isolation Test''' reports whether per-user polyinstantiation is active.
+
+= Related files =
+
+* <code>/etc/security/namespace.d/30_security-misc.conf</code> - the polyinstantiation configuration (which directories, which instance parents, the per-user method).
+* <code>/usr/share/pam-configs/namespace-security-misc</code> - the <code>pam-auth-update</code> profile that enables it.
+* <code>/usr/libexec/security-misc/pam-namespace-init</code> - init script that recreates the standard X11 socket directories inside the new <code>/tmp</code> instance.
+* <code>/usr/lib/tmpfiles.d/30_security-misc-polyinstantiation.conf</code> - creates the instance parent directories with mode <code>0000</code>.
+* <code>/usr/lib/systemd/system/run-pam_namespace.mount</code> - the hardened tmpfs mount unit.
+
+= See also =
+
+* [[Dev/Strong_Linux_User_Account_Isolation|Strong Linux User Account Isolation]]
+* [[sysmaint]]
+* [https://www.man7.org/linux/man-pages/man8/pam_namespace.8.html pam_namespace(8)]
+* [https://man7.org/linux/man-pages/man5/namespace.conf.5.html namespace.conf(5)]
+
+= Footnotes =
+<references />
+{{Footer}}
+[[Category:Design]]

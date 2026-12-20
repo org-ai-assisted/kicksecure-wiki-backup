@@ -136,6 +136,7 @@ In this chapter we compare non-hardened vs. {{project_name_short}}-hardened Linu
 * [[#Permission Lockdown|permission lockdown]]: Access rights restrictions such as for example home folder (<code>~</code>) of account <code>user</code> <code>/home/user</code> being readable only by account <code>user</code> and not by account <code>www</code>.
 * [[#umask hardening|umask hardening]]
 * [[#libpam-tmpdir|libpam-tmpdir]]: Provides per-user <code>/tmp</code> folder isolation.
+* [[Dev/pam_namespace|pam_namespace]]: Provides per-user <code>/tmp</code>, <code>/var/tmp</code> and <code>/dev/shm</code> isolation via polyinstantiation, stronger than libpam-tmpdir.
 * <u>Usability</u>: if the advanced advice to [[#Prevent Malware from Sniffing the Root Password|Prevent Malware from Sniffing the Root Password]] is not followed, then users will only require a single, secure root password for the account <code>user</code> account. It is no longer necessary to have two secure passwords for the account <code>user</code> and root accounts. <ref>
 On the flip-side, if the [[#Prevent Malware from Sniffing the Root Password|Prevent Malware from Sniffing the Root Password]] steps are followed, two secure passwords are required for the account <code>user</code> and user <code>sysmaint</code> accounts.
 </ref>
@@ -450,6 +451,10 @@ Discussions:
 <u>Discussion:</u>
 
 * [https://forums.whonix.org/t/make-symlink-attacks-and-other-tmp-based-attacks-harder-or-impossible-using-libpam-tmpdir/8488 make symlink attacks and other /tmp based attacks harder or impossible using libpam-tmpdir]
+
+<u>Stronger mechanism:</u>
+
+* [[Dev/pam_namespace|pam_namespace]] polyinstantiates the temporary directories per user at the mount level, covering even programs that ignore <code>$TMPDIR</code>.
 
 == user-sysmaint-split ==
 [[File:Usersysmaint-clipart.svg|thumb|200px|alt=]]
@@ -904,6 +909,7 @@ zsh: exit 1     sudo apt update
 {{passwords_mininav}}
 
 * [[Security Roadmap]]
+* [[Dev/pam_namespace|pam_namespace - Per-User Temporary Directory Isolation]]
 
 = Footnotes =
 <references />
