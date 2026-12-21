@@ -19,7 +19,7 @@ If a user has to defend against an adversary that may become physically present 
 
 <code>emerg-shutdown</code> solves these problems by allowing a user to instantly power off the system by removing the boot drive or by pressing a "panic" key combo.
 
-<code>emerg-shutdown</code> is installed and enabled by default on Kicksecure 18 and higher. It is part of the [[security-misc]] package.
+<code>emerg-shutdown</code> is installed and enabled by default on Kicksecure 18 and higher. It is part of the [[security-misc]] package.<ref>The <code>emerg-shutdown</code> core executable is installed to <code>/usr/bin/emerg-shutdown</code> and locks all of its memory pages (current and future) into RAM at startup with [https://man7.org/linux/man-pages/man2/mlockall.2.html <code>mlockall</code>]. It must keep running even after the boot drive is removed, so its code must never need to be paged back from a disk that is gone; the page lock, not living on a RAM-backed filesystem, is what guarantees that. It therefore does not run from <code>/run</code>, which [[security-misc]]'s <code>remount-secure</code> deliberately remounts non-executable. Separately, [[ram-wipe]]'s own shutdown-time RAM wipe runs from the initramfs shutdown pivot, which <code>remount-secure</code> keeps executable so the wipe is not silently skipped.</ref>
 
 = Usage =
 {{testers-only}}
