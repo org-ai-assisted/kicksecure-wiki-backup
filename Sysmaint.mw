@@ -4,10 +4,10 @@ title=sysmaint - System Maintenance User
 }}
 {{#seo:
 |description=Sysmaint, or system maintenance, is an account created by the user-sysmaint-split feature. It increases security. Read about this feature, how to use it, and our rationale on this page. "permission denied: sudo"
-|image=Usersysmaint-clipart.svg
+|image=Usersysmaint-clipart.svg.png
 }}
 {{passwords_mininav}}
-[[File:Usersysmaint-clipart.svg|thumb|200px|alt=]]
+[[File:Usersysmaint-clipart.svg.png|thumb|200px|alt=]]
 {{intro|
 * <u>Overview:</u> Sysmaint, or system maintenance, is an account created by the [[sysmaint|<code>user-sysmaint-split</code>]] feature. It increases security by separating daily activities from administrative tasks.
 * <u>Default:</u> {{project_name_short}}-LXQt and {{project_name_short}}-Qubes comes with [[sysmaint|<code>user-sysmaint-split</code>]] by default.
@@ -138,7 +138,7 @@ Select your platform.
 {{Tab
 |type=section
 |title= == {{project_name_short}} ==
-|image=[[File:{{project_name_short}}-logo-icon.svg|23px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|23px|alt=]]
 |content=
 {{IconSet|h2|2}} Notices.
 
@@ -288,7 +288,7 @@ Select your platform.
 {{Tab
 |type=section
 |title= == {{project_name_short}} ==
-|image=[[File:{{project_name_short}}-logo-icon.svg|23px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|23px|alt=]]
 |content=
 {{IconSet|h2|2}} Notice.
 

@@ -106,7 +106,7 @@ This documentation is a course on security on the Internet. {{project_name_short
 ** [[unrestricted_admin_mode|unrestricted admin mode]]
 ** [[Login_spoofing|Defeat Login Spoofing]]
 * [[Passwords|Passwords]]
-** [[File:KeePassXC.svg|20px|link=Keepassxc|alt=]] [[Keepassxc|KeePassXC Password Manager]]
+** [[File:KeePassXC.svg.png|20px|link=Keepassxc|alt=]] [[Keepassxc|KeePassXC Password Manager]]
 <div></div>
 * [[Secure_Downloads|Secure Command Line / Firefox Downloads]]
 * [[System_Configuration_and_Access|System Configuration and Access]]

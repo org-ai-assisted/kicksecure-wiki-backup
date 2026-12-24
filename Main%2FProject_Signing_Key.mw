@@ -58,7 +58,7 @@ EDITORS NOTES:
 - Not recommending curl: Because it may not be installed on their host. Perhaps Windows users are looking at these instructions.
 - Instructions target regular users. Not from-source-builders.
 -->
-[[File:GnuPG-Logo.svg|thumb|100px|GnuPG logo|alt=]]
+[[File:GnuPG-Logo.svg.png|thumb|100px|GnuPG logo|alt=]]
 
 {{Box|text=
 {{gpg_init}}
@@ -149,7 +149,7 @@ gpg:              unchanged: 1
 }} <!-- close tab: Windows, Linux, Mac -->
 {{Tab
 |title= == Kicksecure or Whonix ==
-|image=[[File:{{project_name_short}}-logo-icon.svg|25px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|25px|alt=]]
 |content=
 {{IconSet|h1|2}} {{signing_key_main_increase_trust}}
 

@@ -35,10 +35,10 @@ OpenPGP
 }}
 {{#seo:
 |description=OpenPGP, gpg, Related Tools, Links, Advanced Topics, The OpenPGP Web of Trust, Bootstrapping OpenPGP keys from the web
-|image=GnuPG-Logo.svg
+|image=GnuPG-Logo.svg.png
 }}
 {{verification_tools_mininav}}
-[[File:GnuPG-Logo.svg|thumb|100px|GnuPG logo|alt=]]
+[[File:GnuPG-Logo.svg.png|thumb|100px|GnuPG logo|alt=]]
 {{intro|
 OpenPGP, gpg, Related Tools, Links, Advanced Topics, The OpenPGP Web of Trust, Bootstrapping OpenPGP keys from the web
 }}
@@ -161,7 +161,7 @@ machine-parseable interface provides a stable and well documented API independen
 This might get easier with Sequoia.
 
 = Sequoia =
-[[File:Sequoia.svg|100px|thumb|Sequoia logo|alt=]]
+[[File:Sequoia.svg.png|100px|thumb|Sequoia logo|alt=]]
 
 [https://sequoia-pgp.org/ Sequoia] might be a suitable replacement for GnuPG.
 

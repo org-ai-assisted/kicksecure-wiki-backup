@@ -119,7 +119,7 @@ Forum discussion: [https://forums.whonix.org/t/security-risks-of-virtualbox-shar
 {{Tab
 |title= === Kicksecure ===
 |addToClass=info-box
-|image=[[File:Kicksecure-logo-rectangle.svg|50px|alt=]]
+|image=[[File:Kicksecure-logo-rectangle.svg.png|50px|alt=]]
 |content=
 <u>If you are using Kicksecure (or a derivative such as Whonix)</u>, follow the steps below.
 
@@ -218,7 +218,7 @@ cd /mnt/shared
 {{Tab
 |title= === Whonix ===
 |addToClass=info-box
-|image=[[File:Whonix-logo-icon.svg|25px|alt=]]
+|image=[[File:Whonix-logo-icon.svg.png|25px|alt=]]
 |content=
 Same as Kicksecure. Follow the same instructions as for Kicksecure.
 }}

@@ -401,7 +401,7 @@ Removes read, write, and execute access for others for all users who have home f
 }}
 
 == umask hardening ==
-[[File:Umask-clipart.svg|thumb|alt=]]
+[[File:Umask-clipart.svg.png|thumb|alt=]]
 
 Complements Permission Hardening for folders outside of <code>/home</code>.
 
@@ -457,7 +457,7 @@ Discussions:
 * [[Dev/pam_namespace|pam_namespace]] polyinstantiates the temporary directories per user at the mount level, covering even programs that ignore <code>$TMPDIR</code>.
 
 == user-sysmaint-split ==
-[[File:Usersysmaint-clipart.svg|thumb|200px|alt=]]
+[[File:Usersysmaint-clipart.svg.png|thumb|200px|alt=]]
 
 Thanks to [[Dev/user-sysmaint-split]] / [[sysmaint]] attack surface from privilege escalation tools such as <code>sudo</code> should be completely mitigated.
 

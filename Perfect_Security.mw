@@ -88,7 +88,7 @@ https://www.acsac.org/2000/papers/lampson.pdf
 
 {{quotation
 |quote=The term "secure operating system" is both considered an ideal and an oxymoron. Systems that provide a high degree of assurance in enforcement have been called secure systems, or even more frequently "trusted" systems 1. However, it is also true that no system of modern complexity is completely secure. The difficulty of preventing errors in programming and the challenges of trying to remove such errors means that no system as complex as an operating system can be completely secure.
-|image=UT-San-Antonio-logo.svg
+|image=UT-San-Antonio-logo.svg.png
 |author=Ravi Sandhu
 |role=University of Texas, San Antonio
 |source=[https://www.cs.columbia.edu/~suman/security_arch/s00126ed1v01y200808spt001.pdf Operating System Security, Synthesis Lectures on Information Security, Privacy and Trust]
@@ -104,7 +104,7 @@ https://www.acsac.org/2000/papers/lampson.pdf
 
 {{quotation
 |quote='Absolute' security could be achieved only at unlimited cost.
-|image=NIST-logo.svg
+|image=NIST-logo.svg.png
 |author=NIST
 |source=[https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5424.pdf A Study of Federal Agency Needs for Information Technology Security]
 }}
@@ -137,7 +137,7 @@ There is no perfect security in any real system--hardware fails, people make mis
 |quote=One of the few solid theoretical results in the study of computer viruses is Cohen's 1987 demonstration that there is no algorithm that can perfectly detect all possible viruses [1].
 
 [1] Fred Cohen, "Computer Viruses: Theory and Experiments", Computers and Security 6 (1987) 22-35
-|image=IBM-logo.svg
+|image=IBM-logo.svg.png
 |author=David M. Chess and Steve R. White IBM Thomas J. Watson Research Center
 |source=[https://web.mit.edu/6.857/OldStuff/Fall03/ref/ChessWhite-AnUndetectableComputerVirus.pdf An Undetectable Computer Virus]
 }}
@@ -146,7 +146,7 @@ There is no perfect security in any real system--hardware fails, people make mis
 |quote=Perfect security is unachievable in any useful system. We trade-off security with other important goals: functionality, usability, efficiency, time-to-market, and simplicity.<br/><br/>
 "The three golden rules to ensure computer security are: do not own a computer; do not power it on; and do not use it." -Robert H. Morris (mid 1980's), former chief scientist of the National Computer Security Center<br/><br/>
 It is '''undecidable''' whether a given piece of software contains malicious functionality.
-|image=University-of-Texas-at-Austin-logo.svg
+|image=University-of-Texas-at-Austin-logo.svg.png
 |author=Dr. Bill Young
 |role=Department of Computer Science, University of Texas at Austin
 |source=[https://www.cs.utexas.edu/~byoung/cyberwarfare-slides.pdf US Army War College Fellowship, Cyber Defense/Offense]
@@ -154,7 +154,7 @@ It is '''undecidable''' whether a given piece of software contains malicious fun
 
 {{quotation
 |quote=The defender has to find and eliminate all exploitable vulnerabilities; the attacker only needs to find one!
-|image=University-of-Texas-at-Austin-logo.svg
+|image=University-of-Texas-at-Austin-logo.svg.png
 |author=Dr. Bill Young
 |role=Department of Computer Sciences, University of Texas at Austin
 |source=[https://www.cs.utexas.edu/~byoung/cs361/lecture2.pdf Foundations of Computer Security, Lecture 2: Why Security is Hard]

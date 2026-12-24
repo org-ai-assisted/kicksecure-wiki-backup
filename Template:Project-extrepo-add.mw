@@ -54,7 +54,7 @@ sudo extrepo enable {{project_name_short_lowercase}}_developers
 |type=section
 |linkid=os-nonqubes
 |active=true
-|image=[[File:{{project_name_short}}-logo-icon.svg|23px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|23px|alt=]]
 |title={{Headline|h=3|content=A : {{non_q_project_name_long}}}}
 |content=
 <div><code>{{project_name_short}}</code></div>

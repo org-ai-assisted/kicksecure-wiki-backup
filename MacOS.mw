@@ -78,11 +78,11 @@ Follow the documentation on the '''[[VirtualBox]]''' wiki page.
 
 {{Tab
 |title= = non-Apple Hardware Hackintosh =
-|image=[[File:Hackintosh-logo.svg|20px|alt=]]
+|image=[[File:Hackintosh-logo.svg.png|20px|alt=]]
 |addToClass=info-box
 |content=
 {{Community_Support|scope=chapter}}
-[[File:Hackintosh-logo.svg|thumb|100px|alt=]]
+[[File:Hackintosh-logo.svg.png|thumb|100px|alt=]]
 
 Virtualization on <code>osx86</code> aka "Hackintosh" machines with unmodified "vanilla" kernels works well, but some additional BIOS/UEFI settings need to be confirmed to ensure system stability. As of November 2018 [https://en.wikipedia.org/wiki/VT-d Intel VT-d] is not recommended, although some systems may function if it is enabled. Later BIOS revisions from American Megatrends Inc. (AMI) seem to have improved support compared to earlier releases.
 

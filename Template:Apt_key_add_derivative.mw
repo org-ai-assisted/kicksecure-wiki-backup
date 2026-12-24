@@ -13,7 +13,7 @@ Select your platform.
 {{Tab
 |title= ====={{project_name_workstation_long}}=====
 |type=section
-|image=[[File:Kicksecure-logo-rectangle.svg|50px|alt=]]
+|image=[[File:Kicksecure-logo-rectangle.svg.png|50px|alt=]]
 |content=
 <u>'''If''' you are using {{project_name_workstation_long}}</u> (<code>{{project_name_workstation_vm}}</code>), run.
 

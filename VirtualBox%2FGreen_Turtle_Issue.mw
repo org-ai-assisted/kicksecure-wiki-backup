@@ -47,7 +47,7 @@ For best performance and stability, it is recommended to fix the green turtle in
 * [[File:Logo-apple-500x500.png|25px|alt=]] <u>macOS:</u> Not affected.
 * [[File:Logo-windows-500x500.png|15px|link=|alt=]] <u>Windows:</u> This issue is applicable to <u>Windows</u>-based host operating systems <u>only</u>.
 
-'''Affected VM guest operating systems:''' all ([[File:Kicksecure-basic-logo.png|25px|link=|alt=]] Kicksecure, [[File:Whonix-logo-icon.svg|25px|link=|alt=]] Whonix, [[File:Debian.png|25px|link=|alt=]] Debian, etc.)
+'''Affected VM guest operating systems:''' all ([[File:Kicksecure-basic-logo.png|25px|link=|alt=]] Kicksecure, [[File:Whonix-logo-icon.svg.png|25px|link=|alt=]] Whonix, [[File:Debian.png|25px|link=|alt=]] Debian, etc.)
 
 '''Root issue caused by:''' [[File:Virtualbox_logo.png|25px|link=|alt=]] VirtualBox, [[File:Logo-windows-500x500.png|15px|link=|alt=]] Microsoft Windows
 

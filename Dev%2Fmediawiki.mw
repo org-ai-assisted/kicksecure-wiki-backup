@@ -1172,7 +1172,7 @@ are in docs/wiki-development.mediawiki in the mediawiki-customized-dist reposito
 ** '''special class "ib-for-thumb"''' : This can and should be used for info-box elements (Box and MBox) that are next to the thumbnail. If these have the class "ib-for-thumb" then the info-box will not be very thin and unreadable for small devices but will be cleared and moved to its own line. Examples
 {{CodeSelect|code=
 {{mbox
-{{!}} image = [[File:Kicksecure-image-seal.svg|40px|alt=Test]]
+{{!}} image = [[File:Kicksecure-image-seal.svg.png|40px|alt=Test]]
 {{!}} icon = fa-solid fa-info cs-red-light
 {{!}} addToClass = ib-for-thumb
 {{!}} text = My Text here
@@ -1180,7 +1180,7 @@ are in docs/wiki-development.mediawiki in the mediawiki-customized-dist reposito
 }}
 
 {{mbox
-| image = [[File:Kicksecure-image-seal.svg|40px|alt=Test]]
+| image = [[File:Kicksecure-image-seal.svg.png|40px|alt=Test]]
 | icon = fa-solid fa-info cs-red-light
 | addToClass = ib-for-thumb
 | text = My Text here
@@ -1522,8 +1522,8 @@ The modal also has a '''toggle button''' at the top now which de/actives the coo
 ** '''addToClass | string, optional''' : An additional class which will be added to the class attribute
 ** '''alt | string, optional''' : An alt description for the image
 * '''Example'''
-** Syntax: <code><nowiki>{{#widget:EagerImage|src=/w/images/a/af/Github-mark.svg|addToClass=cs-white|alt=GitHub logo example}}</nowiki></code>
-** Result {{#eagerimage:src=/w/images/a/af/Github-mark.svg|addToClass=cs-white|alt=GitHub logo example}}
+** Syntax: <code><nowiki>{{#widget:EagerImage|src=/w/images/a/af/Github-mark.svg.png|addToClass=cs-white|alt=GitHub logo example}}</nowiki></code>
+** Result {{#eagerimage:src=/w/images/a/af/Github-mark.svg.png|addToClass=cs-white|alt=GitHub logo example}}
 * Relevant files
 ** Widget:EagerImage
 

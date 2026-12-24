@@ -41,7 +41,7 @@ Platform specific. Select your platform.
 |content=
 {{Tab
 |title= == {{project_name_short}} users ==
-|image=[[File:Kicksecure-logo-rectangle.svg|50px|alt=]]
+|image=[[File:Kicksecure-logo-rectangle.svg.png|50px|alt=]]
 |addToClass=info-box
 |content=
 
@@ -1062,7 +1062,7 @@ This issue is [[unspecific|unspecific to {{project_name_short}}]].
 |type=section
 |linkid=os-nonqubes
 |active=true
-|image=[[File:{{project_name_short}}-logo-icon.svg|23px|alt=]]
+|image=[[File:{{project_name_short}}-logo-icon.svg.png|23px|alt=]]
 |title={{Headline|h=3|content=A : {{non_q_project_name_long}}}} ===
 |content=
 <div>{{project_name_workstation_short}}</div>

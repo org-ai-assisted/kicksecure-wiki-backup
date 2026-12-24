@@ -58,7 +58,7 @@ Advanced users are encouraged to [[Dev/Build_Documentation|build]] {{project_nam
 {{Tab
 |active=true
 |title= == GUI ==
-|image=[[File:Clipart-gui.svg|37px|alt=Symbol representing GUI]]
+|image=[[File:Clipart-gui.svg.png|37px|alt=Symbol representing GUI]]
 |content=
 
   {{Tab                      <!-- nested controller -->

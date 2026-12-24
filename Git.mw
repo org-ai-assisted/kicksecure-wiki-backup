@@ -4,9 +4,9 @@ git - Distributed Version Control System
 }}
 {{#seo:
 |description=Put folder under Git Version Control / git symlinks
-|image=Git-logo.svg
+|image=Git-logo.svg.png
 }}
-[[File:Git-logo.svg|200px|thumb|Git logo|alt=]]
+[[File:Git-logo.svg.png|200px|thumb|Git logo|alt=]]
 {{intro|
 Put folder under Git Version Control / git symlinks
 }}

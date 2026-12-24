@@ -4,9 +4,9 @@ USBGuard - protect your computer against rogue USB devices
 }}
 {{#seo:
 |description=Enable and disable USBGuard on Kicksecure.
-|image=Usbguard-banner-400.svg
+|image=Usbguard-banner-400.svg.png
 }}
-[[File:Usbguard-banner-400.svg|thumb|alt=]]
+[[File:Usbguard-banner-400.svg.png|thumb|alt=]]
 {{intro|
 Enable and disable USBGuard on Kicksecure.
 }}

@@ -4,7 +4,7 @@
 }}
 {{#seo:
 |description=Yes, {{project_name_short}} can be installed on different architectures. Here's how.
-|image=Architectures-combi-logo.svg
+|image=Architectures-combi-logo.svg.png
 }}
 {{architecture_mininav}}
 {{intro|
@@ -12,11 +12,11 @@
 }}
 
 {{ThumbGallery|mode=logos|
-[[File:Intel-amd-combi-logo.svg|thumb|120px|alt=Intel64 / AMD64|link=Intel_AMD64]]
-[[File:Arm64-logo.svg|thumb|120px|alt=ARM64|link=ARM64]]
-[[File:raspberry-pi-logo.svg|thumb|120px|alt=Raspberry Pi (RPi)|link=Raspberry_Pi]]
-[[File:Ppc64-logo.svg|thumb|120px|alt=PPC64|link=PPC64]]
-[[File:Riscv64-logo.svg|thumb|120px|alt=RISCV64|link=RISCV64]]
+[[File:Intel-amd-combi-logo.svg.png|thumb|120px|alt=Intel64 / AMD64|link=Intel_AMD64]]
+[[File:Arm64-logo.svg.png|thumb|120px|alt=ARM64|link=ARM64]]
+[[File:raspberry-pi-logo.svg.png|thumb|120px|alt=Raspberry Pi (RPi)|link=Raspberry_Pi]]
+[[File:Ppc64-logo.svg.png|thumb|120px|alt=PPC64|link=PPC64]]
+[[File:Riscv64-logo.svg.png|thumb|120px|alt=RISCV64|link=RISCV64]]
 [[File:Logo-apple-500x500.png|thumb|120px|alt=Apple Mac|link=macOS]]
 }}
 

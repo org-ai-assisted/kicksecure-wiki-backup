@@ -35,22 +35,22 @@ Read more about which version is best for you.
 |  align="center" | [[USB_Installation|Install {{project_name_short}} on USB]]
 |-
 
-|  align="center" | [[File:Arm64-logo.svg|60px|link=ARM64|alt=]]
+|  align="center" | [[File:Arm64-logo.svg.png|60px|link=ARM64|alt=]]
 |  align="center" | ARM64
 |  align="center" | [[ARM64|Install {{project_name_short}} on ARM64]]
 |-
 
-|  align="center" | [[File:raspberry-pi-logo.svg|60px|link=Raspberry_Pi|alt=]]
+|  align="center" | [[File:raspberry-pi-logo.svg.png|60px|link=Raspberry_Pi|alt=]]
 |  align="center" | Raspberry Pi (RPi)
 |  align="center" | [[Raspberry_Pi|Install {{project_name_short}} on Raspberry Pi (RPi)]]
 |-
 
-|  align="center" | [[File:Ppc64-logo.svg|60px|link=PPC64|alt=]]
+|  align="center" | [[File:Ppc64-logo.svg.png|60px|link=PPC64|alt=]]
 |  align="center" | ppc64el
 |  align="center" | [[PPC64|Install {{project_name_short}} on ppc64el]]
 |-
 
-|  align="center" | [[File:Riscv64-logo.svg|60px|link=RISCV64|alt=]]
+|  align="center" | [[File:Riscv64-logo.svg.png|60px|link=RISCV64|alt=]]
 |  align="center" | RISCV64
 |  align="center" | [[RISCV64|Install {{project_name_short}} on RISCV64]]
 |-
@@ -75,7 +75,7 @@ Read more about which version is best for you.
 |  align="center" | [[MacOS#Apple_Silicon|Currently unsupported. Read here for updates.]]
 |-
 
-|  align="center" | [[File:Hackintosh-logo.svg|60px|link=MacOS#non-Apple_Hardware_Hackintosh|alt=]]
+|  align="center" | [[File:Hackintosh-logo.svg.png|60px|link=MacOS#non-Apple_Hardware_Hackintosh|alt=]]
 |  align="center" | Apple - Non-Apple Hardware Hackintosh
 |  align="center" | [[MacOS#non-Apple_Hardware_Hackintosh|Community supported. Instructions here.]]
 |-

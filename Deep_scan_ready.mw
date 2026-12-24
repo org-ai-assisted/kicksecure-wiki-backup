@@ -54,7 +54,7 @@ An important rule for deep virus scans is: do not boot a device suspected of bei
 {{quotation
 |quote=If you suspect a rootkit virus, one way to detect the infection is to power down the computer and execute the scan from a known clean system.
 |source=[https://www.kaspersky.com/resource-center/definitions/what-is-rootkit Kaspersky Resource Center: What is a rootkit?]
-|image=Kaspersky_logo.svg
+|image=Kaspersky_logo.svg.png
 |image-layout=banner
 |author=Kaspersky
 }}
@@ -62,7 +62,7 @@ An important rule for deep virus scans is: do not boot a device suspected of bei
 {{quotation
 |quote=Hidden malware: Rootkits can install and conceal other types of malware within your network, making detecting and removing them difficult.
 |source=[https://us.norton.com/blog/malware/rootkit Norton blog: Rootkit]
-|image=Norton_logo.svg
+|image=Norton_logo.svg.png
 |image-layout=banner
 |author=Norton
 }}
@@ -70,7 +70,7 @@ An important rule for deep virus scans is: do not boot a device suspected of bei
 {{quotation
 |quote=Use offline scanners: If the rootkit is particularly stubborn or your regular antivirus software fails to detect it, you can try offline scanners. These antivirus tools run from a bootable USB or CD/DVD, allowing them to scan your system without the rootkit being active.
 |source=[https://us.norton.com/blog/malware/rootkit Norton blog: Rootkit]
-|image=Norton_logo.svg
+|image=Norton_logo.svg.png
 |image-layout=banner
 |author=Norton
 }}
@@ -170,7 +170,7 @@ The central distinction is not about convenience, but about control. In one mode
 
 {{quotation
 |quote=Computer users must not be required to seek external authorization to exercise their freedoms.
-|image=Free_Software_Foundation_logo.svg
+|image=Free_Software_Foundation_logo.svg.png
 |image-layout=banner
 |author=Free Software Foundation
 |source=[https://www.fsf.org/campaigns/campaigns/secure-boot-vs-restricted-boot/ Will your computer's "Secure Boot" turn out to be "Restricted Boot"?]

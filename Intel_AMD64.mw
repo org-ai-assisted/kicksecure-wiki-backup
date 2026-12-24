@@ -4,10 +4,10 @@ Installation of {{project_name_long}} on Intel / AMD64
 }}
 {{#seo:
 |description=Yes, {{project_name_short}} can be installed on Intel / AMD64. Here's how.
-|image=Intel-amd-combi-logo.svg
+|image=Intel-amd-combi-logo.svg.png
 }}
 {{architecture_mininav}}
-[[File:Intel-amd-combi-logo.svg|thumb|200px|alt=]]
+[[File:Intel-amd-combi-logo.svg.png|thumb|200px|alt=]]
 {{intro|
 {{project_name_short}} can be installed on Intel / AMD64. Here's how.
 }}

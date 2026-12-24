@@ -53,10 +53,10 @@ This is a guide for easily '''creating a {{project_name_short}} Live USB stick, 
 {{IconSet|h4|1}} '''[[#Download.2C_Create_Live_USB|Download, Create Live USB]] : In this chapter you will learn how to create a {{project_name_short}} Live USB stick. (Steps 1-5)'''
 
 <gallery widths=170 class="thumb-gallery-style step-index justify-left">
-File:Iso-page-step1-download.svg|link=#1_Download_Kicksecure_LXQt_ISO|Download ISO
-File:Iso-page-step3-flash-usb.svg|link=#2_Write_the_ISO_to_USB|Flash ISO to USB
-File:Iso-page-step4-boot-usb.svg|link=#3_Boot_the_ISO|Boot from USB
-File:Iso-page-step4-boot-done.svg|link=#Live_Running|Live {{project_name_short}} running
+File:Iso-page-step1-download.svg.png|link=#1_Download_Kicksecure_LXQt_ISO|Download ISO
+File:Iso-page-step3-flash-usb.svg.png|link=#2_Write_the_ISO_to_USB|Flash ISO to USB
+File:Iso-page-step4-boot-usb.svg.png|link=#3_Boot_the_ISO|Boot from USB
+File:Iso-page-step4-boot-done.svg.png|link=#Live_Running|Live {{project_name_short}} running
 </gallery>
 }}
 
@@ -65,9 +65,9 @@ File:Iso-page-step4-boot-done.svg|link=#Live_Running|Live {{project_name_short}}
 {{IconSet|h4|2}} '''[[#Install_{{project_name_short}}_.28Optional.29|Install {{project_name_short}} (Optional)]] : In this chapter you learn how to install {{project_name_short}} to your hard drive from the Live USB stick you created. (Steps 4-7)'''
 
 <gallery widths=170 class="thumb-gallery-style step-index justify-left">
-File:Iso-page-step5-start-install.svg|link=#4_Start_installation|Click install in Live {{project_name_short}}
-File:Iso-page-step6-7-remove-boot-hdd.svg|link=#5_Remove_installation_media|Remove USB, boot from HD
-File:Iso-page-step7-hdd-boot-done.svg|link=#6_Boot_installed_Kicksecure|Local {{project_name_short}} running
+File:Iso-page-step5-start-install.svg.png|link=#4_Start_installation|Click install in Live {{project_name_short}}
+File:Iso-page-step6-7-remove-boot-hdd.svg.png|link=#5_Remove_installation_media|Remove USB, boot from HD
+File:Iso-page-step7-hdd-boot-done.svg.png|link=#6_Boot_installed_Kicksecure|Local {{project_name_short}} running
 </gallery>
 }}
 
@@ -86,9 +86,9 @@ File:Iso-page-step7-hdd-boot-done.svg|link=#6_Boot_installed_Kicksecure|Local {{
 |text=
 == {{IconSet|h1|1}} Download {{project_name_short}} LXQt ISO ==
 
-[[File:Iso-page-step1-download.svg|link=|250px|alt=Globe with an arrow pointing to an ISO file on a laptop screen, depicting downloading the ISO.]]
+[[File:Iso-page-step1-download.svg.png|link=|250px|alt=Globe with an arrow pointing to an ISO file on a laptop screen, depicting downloading the ISO.]]
 
-<!--[[File:Logo-windows-500x500.png|15px|link=]] <u>Windows (optional)</u>: Simple, fast &rarr; {{project_name_short}} [[File:{{project_name_short}}-logo-text.svg|25px|link=]] [[Windows_Quick_Start|Windows Installer]]-->
+<!--[[File:Logo-windows-500x500.png|15px|link=]] <u>Windows (optional)</u>: Simple, fast &rarr; {{project_name_short}} [[File:{{project_name_short}}-logo-text.svg.png|25px|link=]] [[Windows_Quick_Start|Windows Installer]]-->
 {{mbox
 |icon=fa-solid fa-exclamation cs-red
 |addToClass=cs-yellow-light
@@ -139,7 +139,7 @@ File:Iso-page-step7-hdd-boot-done.svg|link=#6_Boot_installed_Kicksecure|Local {{
 |text=
 == {{IconSet|h1|2}} Write the ISO to USB ==
 
-[[File:Iso-page-step3-flash-usb.svg|link=|250px|alt=ISO file on a laptop screen with an arrow to a USB stick, depicting writing the ISO to USB.]]
+[[File:Iso-page-step3-flash-usb.svg.png|link=|250px|alt=ISO file on a laptop screen with an arrow to a USB stick, depicting writing the ISO to USB.]]
 
 * In this process you will use a software tool to create a {{project_name_short}} Live USB by writing our ISO onto this USB stick.
 * This procedure is similar for ALL Linux distributions that provide a Live USB stick for installation. The procedure is therefore [[unspecific|unspecific to {{project_name_short}}]].
@@ -512,7 +512,7 @@ The process of flashing {{project_name_short}} ISO to USB has been completed.
 |text=
 == {{IconSet|h1|3}} Boot the ISO ==
 
-[[File:Iso-page-step4-boot-usb.svg|link=|250px|alt=Laptop showing a restart symbol with a USB stick plugged in, depicting booting from USB.]]
+[[File:Iso-page-step4-boot-usb.svg.png|link=|250px|alt=Laptop showing a restart symbol with a USB stick plugged in, depicting booting from USB.]]
 
 '''This short video explains the whole boot process''' in simple terms. Below that are the detailed instructions for the booting process.
 
@@ -671,7 +671,7 @@ Learn how to install {{project_name_short}} from the newly created Live USB stic
 |text=
 == {{IconSet|h1|4}} Start installation ==
 
-[[File:Iso-page-step5-start-install.svg|link=|250px|alt=Laptop screen showing Kicksecure INSTALL with a click cursor, USB stick plugged in, depicting starting the installer.]]
+[[File:Iso-page-step5-start-install.svg.png|link=|250px|alt=Laptop screen showing Kicksecure INSTALL with a click cursor, USB stick plugged in, depicting starting the installer.]]
 
 '''{{IconSet|h2|1}} Boot into <code>LIVE Mode {{!}} SYSMAINT Session {{!}} system maintenance, install</code>.'''
 
@@ -757,7 +757,7 @@ If you do not agree with the summary, press <code>Back</code> and choose the par
 |text=
 == {{IconSet|h1|5}} Remove installation media ==
 
-[[File:Iso-page-step6-7-remove-boot-hdd.svg|link=|250px|alt=Laptop showing a restart symbol with a USB stick marked by a red X, depicting removing the USB and rebooting.]]
+[[File:Iso-page-step6-7-remove-boot-hdd.svg.png|link=|250px|alt=Laptop showing a restart symbol with a USB stick marked by a red X, depicting removing the USB and rebooting.]]
 
 Please remove the USB flash drive that was used to install {{project_name_short}}.
 
@@ -807,7 +807,7 @@ The process is done. Please read further and support the future of {{project_nam
 |text=
 == {{IconSet|h1|7}} Done ==
 
-[[File:Iso-page-step7-hdd-boot-done.svg|link=|250px|alt=Laptop screen showing Kicksecure with a green check mark, depicting a finished installation.]]
+[[File:Iso-page-step7-hdd-boot-done.svg.png|link=|250px|alt=Laptop screen showing Kicksecure with a green check mark, depicting a finished installation.]]
 
 The process of installing {{project_name_short}} LXQt has been completed, enjoy!
 

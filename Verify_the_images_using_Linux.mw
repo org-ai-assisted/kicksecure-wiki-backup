@@ -50,7 +50,7 @@ The Kicksecure Verify_the_images_using_Linux wiki page is forked from the Tails 
 |content=
 {{Tab
 |title= = OpenPGP =
-|image=[[File:GnuPG-Logo.svg|25px|alt=]]
+|image=[[File:GnuPG-Logo.svg.png|25px|alt=]]
 |active=true
 |addToClass=info-box
 |content=
@@ -115,7 +115,7 @@ Select LXQt or CLI version.
 
 {{Tab
 |title={{Headline|h=2|content={{project_name_short}} VirtualBox LXQt}}
-|image=[[File:Clipart-gui.svg|25px|alt=]]
+|image=[[File:Clipart-gui.svg.png|25px|alt=]]
 |addToClass=info-box
 |content=
 
@@ -172,7 +172,7 @@ Select LXQt or CLI version.
 
 {{Tab
 |title={{Headline|h=2|content={{project_name_short}} KVM LXQt}}
-|image=[[File:Clipart-gui.svg|25px|alt=]]
+|image=[[File:Clipart-gui.svg.png|25px|alt=]]
 |addToClass=info-box
 |content=
 

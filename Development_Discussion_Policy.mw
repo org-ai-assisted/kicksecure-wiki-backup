@@ -49,7 +49,7 @@ Medical analogy: To research and contribute to improved heart surgery procedures
 
 {{quotation
 |quote=Non-technical users lack foundations. They cannot inspect architecture, threat models, or source code.
-|image=Kicksecure-logo-icon.svg
+|image=Kicksecure-logo-icon.svg.png
 |author=Kicksecure
 |source=[[System Audit]] wiki page.
 }}
@@ -98,7 +98,7 @@ This guideline is important for keeping issues focused on actionable information
 
 {{quotation
 |quote=This conversation has been locked and limited to collaborators.
-|image=Systemd-logo.svg
+|image=Systemd-logo.svg.png
 |author=[https://github.com/systemd/systemd systemd] [https://github.com/systemd/systemd/issues issue tracker] <ref>
 * [https://github.com/systemd/systemd/issues/33349 refuse systemd-tmpfiles --purge invocation without config]
 * [https://github.com/systemd/systemd/issues/33760 Boot hangs due to systemd-networkd-wait-online.service]
