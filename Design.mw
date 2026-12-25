@@ -15,7 +15,7 @@ Technical Design and Conception of {{project_name_short}}
 * [[Dev/research|Security Research by {{project_name_short}}]]
 * [[Dev/compiler_hardening|compiler hardening]]
 * [[Dev/Strong_Linux_User_Account_Isolation|Strong Linux User Account Isolation]]
-* [[Dev/About Computer (In)Security]]
+* [[Dev/About Computer Insecurity]]
 * [[Dev/VirtualBox|VirtualBox]]
 * [[Dev/Qubes|Qubes]]
 * [[Dev/Entropy]]
