@@ -27,13 +27,13 @@ A <code>pam-auth-update</code> profile weaves <code>pam_namespace.so</code> into
 Instances are placed as follows:
 
 * <code>/tmp</code> and <code>/dev/shm</code> instances live on a dedicated hardened tmpfs mounted at <code>/run/pam_namespace</code>, with mount options <code>nosuid</code>, <code>nodev</code> and <code>noexec</code>. Keeping these on a tmpfs means they never touch disk and are cleared on reboot.
-* <code>/var/tmp</code> uses an on-disk instance parent under <code>/var/tmp/tmp-inst/</code> so that it persists across reboots, matching the expectation that <code>/var/tmp</code> survives a reboot.
+* <code>/var/tmp</code> uses an on-disk instance parent under <code>/var/tmp/tmp-inst/</code> so that it persists across reboots, matching the expectation that <code>/var/tmp</code> survives a reboot. Its mount options are those that [[Dev/remount-secure|remount-secure]] sets for <code>/var/tmp</code>.
 
 The per-user instance directories are therefore:
 
-* <code>/run/pam_namespace/tmp-inst/<user></code> for <code>/tmp</code>
-* <code>/run/pam_namespace/shm-inst/<user></code> for <code>/dev/shm</code>
-* <code>/var/tmp/tmp-inst/<user></code> for <code>/var/tmp</code>
+* <code>/run/pam_namespace/tmp-inst/&lt;user&gt;</code> for <code>/tmp</code>
+* <code>/run/pam_namespace/shm-inst/&lt;user&gt;</code> for <code>/dev/shm</code>
+* <code>/var/tmp/tmp-inst/&lt;user&gt;</code> for <code>/var/tmp</code>
 
 = Elevated root gets the system instance =
 
@@ -67,8 +67,10 @@ findmnt /run/pam_namespace
 Inside a normal login session, confirm that <code>/tmp</code> resolves to a per-user instance:
 
 {{CodeSelect|code=
-findmnt --output SOURCE,TARGET,FSTYPE,OPTIONS /tmp
+findmnt --output SOURCE,TARGET,FSTYPE,OPTIONS --mountpoint /tmp
 }}
+
+Mounts are stacked here. The last line is the one in use. Its <code>SOURCE</code> should be <code>tmpfs[/tmp-inst/&lt;user&gt;]</code>.
 
 The <code>systemcheck</code> result '''User Temp Directory Isolation Test''' reports whether per-user polyinstantiation is active.
 

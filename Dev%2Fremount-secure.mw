@@ -307,32 +307,32 @@ Disadvantages:
 Defaults (maximum hardening):
 
 * <code>nosuid</code> and <code>nodev</code>: applied wherever applicable, with inherent exceptions: <code>/dev</code> omits <code>nodev</code> because it holds device nodes; <code>/usr</code> omits <code>nosuid</code> because <code>setuid</code> programs such as <code>sudo</code> live there.
-* <code>noexec</code>, in three tiers mapped onto the <code>remountsecure=</code> level:
-** '''Always''' (even at the lowest active level; these never need execution): <code>/boot</code>, <code>/boot/efi</code>, <code>/dev</code>, <code>/var/log</code>. (<code>/sys</code> is already <code>nosuid,nodev,noexec</code> by default, so <code>remount-secure</code> does not remount it.)
+* <code>noexec</code>, in three tiers mapped onto the <code>remount-secure</code> level:
+** '''Always''' (even at the lowest active level; these never need execution): <code>/boot</code>, <code>/boot/efi</code>, <code>/dev</code>, <code>/proc</code>, <code>/sys</code>, <code>/var/log</code>.
 ** '''Level 2 and up''' (most data directories): <code>/run</code>, <code>/tmp</code>, <code>/dev/shm</code>, <code>/var/tmp</code>, <code>/var/cache</code>, <code>/srv</code>, <code>/media</code>, <code>/mnt</code>.
 ** '''Level 3 only''' (default, highest): <code>/home</code> and <code>/root</code>.
 * '''Never''' <code>noexec</code>: <code>/</code>, <code>/var</code> (<code>dpkg</code> runs maintainer scripts from <code>/var/lib/dpkg/info</code>), <code>/usr</code>, <code>/etc</code>, <code>/opt</code> (legitimate executables). See [[noexec]].
-* Configurable via the <code>remountsecure=</code> levels: <code>remountsecure=2</code> opts <code>/home</code> and <code>/root</code> out of <code>noexec</code>; <code>remountsecure=0</code> disables.
+* '''Exceptions below <code>/run</code>:''' <code>/run/initramfs</code> and, in Qubes OS, <code>/run/qubes-rpc</code> keep exec. See [[#/run/initramfs exemption]].
+* Configurable: level <code>2</code> opts <code>/home</code> and <code>/root</code> out of <code>noexec</code>; level <code>0</code> disables. See [[Noexec#Configuration]].
 
 Implementation:
 
 * A single systemd oneshot remounts at runtime; no <code>/etc/fstab</code> changes, so Qubes and non-Qubes are covered uniformly.
 * Uses <code>rbind</code> so a directory's submounts are preserved (a plain bind would hide them).
-* The <code>remountsecure=</code> kernel parameter (0 to 3) selects the level; default is 3 (highest).
-* Disabled by default via systemd preset until validated on a VM, then enabled by default (<code>50-security-misc.preset</code>, https://github.com/Kicksecure/security-misc/pull/152).
+* <code>remount_secure_level</code> (0 to 3) in <code>/etc/remount-secure.d/*.conf</code> or <code>/usr/local/etc/remount-secure.d/*.conf</code> selects the level; default is 3 (highest). <code>remount-secure --set-level</code> writes <code>/etc/remount-secure.d/40_managed.conf</code>.
+* The kernel parameter <code>noremountsecure</code> disables it for one boot.
+* Enabled by default.
+* <code>remount-secure --check</code> compares the mounts with the policy and changes nothing. [[systemcheck]] uses it.
 * Future: a daemon mode could additionally harden filesystems attached at runtime (removable media). For removable media, configuring UDisks2 mount options at mount time avoids a remount race.
 
 = Relationship to pam_namespace =
 
-<code>pam_namespace</code> can polyinstantiate directories (for example a per-user <code>/tmp</code> and <code>/dev/shm</code> via the <code>tmpfs</code> method). Such an instance is a fresh <code>tmpfs</code> mounted per session at login, inside that session's private mount namespace. Remount Secure runs once at boot against the global mounts and therefore cannot reach a per-session instance created later at login.
+[[Dev/pam_namespace|<code>pam_namespace</code>]] gives every user account its own <code>/tmp</code>, <code>/var/tmp</code> and <code>/dev/shm</code>. All sessions of one user share the same instance. The instances are bind mounts, made at login inside the private mount namespace of the session. Remount Secure runs once at boot and cannot reach them.
 
-Division of responsibility (one policy, two enforcement points, never two mechanisms on the same mount):
+Where the mount options of the instances come from:
 
-* '''One policy source''': Remount Secure and its configuration define which directories get <code>nosuid</code>, <code>nodev</code>, and <code>noexec</code>. <code>pam_namespace</code> must not define a divergent policy.
-* '''Remount Secure''' enforces that policy on global and persistent mounts, on <code>/home</code> and data directories, and owns all <code>noexec</code> decisions for those.
-* '''<code>pam_namespace</code>''' enforces the same policy only on the per-session instances it itself creates, because it is the only mechanism that can reach them. It must set at least <code>nosuid,nodev</code> on those instances; if the policy enables <code>noexec</code> for <code>/tmp</code> or <code>/dev/shm</code>, the per-session instances must carry it too, since Remount Secure cannot add it afterwards.
-* <code>pam_namespace</code> must not harden global or persistent mounts.
-* Rationale: a single authoritative policy with clearly separated enforcement points is more maintainable than two mechanisms competing on the same mount. See [[Dev/maintainability]].
+* '''<code>/tmp</code> and <code>/dev/shm</code>:''' from the tmpfs at <code>/run/pam_namespace</code>, which is always mounted <code>nosuid,nodev,noexec</code>. Therefore <code>noexec</code> applies there in user sessions at every <code>remount-secure</code> level, even at level 0.
+* '''<code>/var/tmp</code>:''' from <code>/var/tmp</code> itself, as set by Remount Secure. <code>noexec</code> from level 2.
 
 = Towards Write-xor-Execute (W^X) =
 
@@ -400,20 +400,20 @@ Quote madaidan:
 
 <blockquote>/run/user/1000 bypasses /run's <code>noexec</code> as it is its own mount point. We might want to look into restricting that too.</blockquote>
 
-<code>/run/user/<uid></code> (<code>XDG_RUNTIME_DIR</code>) is a separate per-user <code>tmpfs</code> that <code>systemd-logind</code> mounts at each login, AFTER the boot-time remount-secure one-shot has already run. Mount options are per-mount, so it does NOT inherit <code>/run</code>'s <code>noexec</code>. logind hardcodes <code>nosuid,nodev</code> (never <code>noexec</code>) and exposes no option to change it.
+<code>/run/user/&lt;uid&gt;</code> (<code>XDG_RUNTIME_DIR</code>) is a separate per-user <code>tmpfs</code> that <code>systemd-logind</code> mounts at each login, AFTER the boot-time remount-secure one-shot has already run. Mount options are per-mount, so it does NOT inherit <code>/run</code>'s <code>noexec</code>. logind hardcodes <code>nosuid,nodev</code> (never <code>noexec</code>) and exposes no option to change it.
 
-This is handled by a systemd drop-in on <code>user-runtime-dir@.service</code> (the template logind instantiates per login):
+This is handled at login by a PAM hook: <code>pam_exec</code> runs <code>/usr/libexec/security-misc/pam-remount-run-user-noexec</code>, which calls <code>remount-secure --runtime-dir-uid &lt;uid&gt;</code>.
 
-<pre>
-[Service]
-ExecStartPost=-/usr/bin/remount-secure --runtime-dir %i
-</pre>
-
-* <code>ExecStartPost</code> runs after logind has created, mounted and chowned the directory, so there is no race against logind and no "already a mount point" skip.
-* <code>remount-secure --runtime-dir <uid></code> adds <code>noexec</code> only at level &gt;= 2 (the same gating as <code>/run</code>; the shipped default is level 3), and honors the <code>noremountsecure</code> off-switch. It always remounts (the tmpfs is fresh each login), so a logout/login is re-hardened.
-* The leading <code>-</code> makes it best-effort: a remount failure must never block login (fail open).
+* It runs inside the mount namespace of the session, after <code>pam_systemd</code>, so the directory exists already.
+* It adds <code>noexec</code> only at level 2 and above, the same as for <code>/run</code>, and honors <code>noremountsecure</code>.
+* The hook is <code>optional</code>: a failure does not block the login.
 
 App-compat note: <code>XDG_RUNTIME_DIR</code> is used by some applications to drop and execute helper binaries, which is why <code>noexec</code> here is level-gated rather than unconditional. <code>mode=0700</code> already restricts the directory to its owner.
+
+== /run/initramfs exemption ==
+At shutdown, systemd starts <code>/run/initramfs/shutdown</code>, the shutdown initramfs. With <code>noexec</code> on <code>/run</code>, that fails without an error message. The encrypted root disk is then not closed and [[ram-wipe]] does not run.
+
+From level 2, <code>remount-secure</code> therefore bind mounts <code>/run/initramfs</code> onto itself and keeps <code>exec</code> there. A new tmpfs in its place would not work: it would hide the file <code>.need_shutdown</code>, which was created during boot and is required for restoring the initramfs.
 
 == /proc noexec ==
 remount-secure applies the safe subset <code>nosuid,nodev,noexec</code> to <code>/proc</code>. procfs has no suid files, no device nodes and no executable regular files, and <code>/proc/self/exe</code> is a symlink resolved to the real binary's filesystem, so <code>noexec</code> does not block re-exec. <code>hidepid=2,gid=proc</code> is deliberately NOT set here: it breaks pkexec/polkit process lookup, which is why <code>proc-hidepid.service</code> stays a separate, opt-out concern.

@@ -29,14 +29,14 @@ While these measures will provide greater security, they may affect advanced use
 === Configuration ===
 Secure mount options are applied at boot by the <code>remount-secure</code> service from the [[security-misc]] package. It remounts directories at runtime and requires '''no <code>/etc/fstab</code> changes''', so it behaves the same on Qubes and non-Qubes.
 
-By default (level 3, highest) <code>nosuid</code> and <code>nodev</code> are applied wherever applicable, and <code>noexec</code> is applied to directories that should never execute code: structural directories (<code>/boot</code>, <code>/boot/efi</code>, <code>/dev</code>, <code>/var/log</code>), most data directories (<code>/run</code>, <code>/tmp</code>, <code>/dev/shm</code>, <code>/var/tmp</code>, <code>/var/cache</code>, <code>/srv</code>, <code>/media</code>, <code>/mnt</code>), and the home directories (<code>/home</code>, <code>/root</code>). <code>/var</code> keeps exec because <code>dpkg</code> runs package maintainer scripts from <code>/var/lib/dpkg/info</code>; <code>/</code>, <code>/usr</code>, <code>/etc</code> and <code>/opt</code> keep exec too.
+By default (level 3, highest) <code>nosuid</code> and <code>nodev</code> are applied wherever applicable, and <code>noexec</code> is applied to directories that should never execute code: structural directories (<code>/boot</code>, <code>/boot/efi</code>, <code>/dev</code>, <code>/proc</code>, <code>/sys</code>, <code>/var/log</code>), most data directories (<code>/run</code>, <code>/tmp</code>, <code>/dev/shm</code>, <code>/var/tmp</code>, <code>/var/cache</code>, <code>/srv</code>, <code>/media</code>, <code>/mnt</code>), and the home directories (<code>/home</code>, <code>/root</code>). <code>/var</code> keeps exec because <code>dpkg</code> runs package maintainer scripts from <code>/var/lib/dpkg/info</code>; <code>/</code>, <code>/usr</code>, <code>/etc</code> and <code>/opt</code> keep exec too.
 
-The level is selected with the <code>remountsecure=</code> kernel parameter, configured in <code>/etc/default/grub.d/40_remount_secure.cfg</code>:
+There are four levels:
 
-* <code>remountsecure=0</code> - disable.
-* <code>remountsecure=1</code> - <code>nosuid</code> and <code>nodev</code> only, plus <code>noexec</code> on structural directories that never need execution (<code>/boot</code>, <code>/boot/efi</code>, <code>/dev</code>, <code>/var/log</code>).
-* <code>remountsecure=2</code> - also <code>noexec</code> for most data directories, '''excluding''' <code>/home</code> and <code>/root</code>.
-* <code>remountsecure=3</code> - also <code>noexec</code> for <code>/home</code> and <code>/root</code> (default, highest).
+* '''Level 0:''' disabled.
+* '''Level 1:''' <code>nosuid</code> and <code>nodev</code>, plus <code>noexec</code> on directories that never need execution (<code>/boot</code>, <code>/boot/efi</code>, <code>/dev</code>, <code>/proc</code>, <code>/sys</code>, <code>/var/log</code>).
+* '''Level 2:''' also <code>noexec</code> for most data directories, '''excluding''' <code>/home</code> and <code>/root</code>.
+* '''Level 3:''' also <code>noexec</code> for <code>/home</code> and <code>/root</code> (default, highest).
 
 The full per-directory policy:
 
@@ -50,9 +50,15 @@ The full per-directory policy:
 |-
 | <code>/dev</code> <ref name="dev-nodev">No <code>nodev</code>: <code>/dev</code> is where device nodes legitimately live.</ref> || yes || no || yes || yes || yes
 |-
+| <code>/proc</code> || yes || yes || yes || yes || yes
+|-
+| <code>/sys</code> || yes || yes || yes || yes || yes
+|-
 | <code>/var/log</code> || yes || yes || yes || yes || yes
 |-
-| <code>/run</code> || yes || yes || no || yes || yes
+| <code>/run</code> <ref name="run-exceptions"><code>/run/initramfs</code> keeps <code>exec</code>, because systemd starts the shutdown initramfs from there. Without it, [[ram-wipe]] does not run and an encrypted root disk is not closed. In Qubes OS, <code>/run/qubes-rpc</code> keeps <code>exec</code> too.</ref> || yes || yes || no || yes || yes
+|-
+| <code>/run/user/&lt;uid&gt;</code> <ref name="run-user">Mounted at login by systemd-logind, which already sets <code>nosuid</code> and <code>nodev</code>. <code>noexec</code> is added at login.</ref> || yes || yes || no || yes || yes
 |-
 | <code>/dev/shm</code> || yes || yes || no || yes || yes
 |-
@@ -81,15 +87,37 @@ The full per-directory policy:
 | <code>/opt</code> <ref name="opt-exec">Keeps <code>exec</code>: optional software (for example Firefox installed from a tarball) is placed here.</ref> || yes || yes || no || no || no
 |}
 
-The root filesystem <code>/</code> is not remounted. <code>/sys</code> is not remounted either; it is already mounted <code>nosuid,nodev,noexec</code> by default.
+The root filesystem <code>/</code> is not remounted.
 
-For example, to keep hardening but allow execution in <code>/home</code> (and <code>/root</code>), set <code>remountsecure=2</code> in that file, then run:
+==== Change the Level ====
+For example, level <code>2</code> keeps the hardening but allows execution in <code>/home</code> and <code>/root</code>.
 
-<pre>
-sudo update-grub
-</pre>
+{{IconSet|h4|1}} Set the level.
 
-and reboot.
+{{CodeSelect|code=
+sudo remount-secure --set-level 2
+}}
+
+{{IconSet|h4|2}} Reboot.
+
+{{CodeSelect|code=
+sudo reboot
+}}
+
+{{IconSet|h4|3}} Check the level that is in effect.
+
+{{CodeSelect|code=
+remount-secure --print-effective-level
+}}
+
+{{IconSet|h4|4}} Done.
+
+<u>Notes:</u>
+
+* <code>--set-level</code> writes <code>/etc/remount-secure.d/40_managed.conf</code>.
+* For manual configuration, create a file such as <code>/etc/remount-secure.d/50_user.conf</code> with the line <code>remount_secure_level=2</code>. Files in <code>/usr/local/etc/remount-secure.d</code> are read too. The file name must end with <code>.conf</code>. Later files win.
+* To disable <code>remount-secure</code> for a single boot, add <code>noremountsecure</code> to the kernel command line. See [[Grub#Temporary_Kernel_Boot_Parameter_Change|Temporary Kernel Boot Parameter Change]].
+* [[systemcheck]] shows the level in effect and warns if a directory lacks an expected mount option.
 
 == Integration with Security Initiatives ==
 These security improvements are integral to our broader security strategy, including:

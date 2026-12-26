@@ -393,96 +393,16 @@ See also:
 * [[Dev/remount-secure]]
 * [[noexec|Enhanced Security via Mount Options and Compiler Restrictions]]
 
+<code>remount-secure</code> remounts directories with <code>nosuid</code>, <code>nodev</code> and <code>noexec</code> during boot. It is a systemd service, enabled by default at the highest level, <code>3</code>.
+
+The levels, the policy per directory and the configuration are documented on the page [[Noexec#Configuration|noexec]].
+
 Design:
 
 * runs at early boot
 * no user freedom restriction
 * can be disabled
 * manual fstab hardening is possible
-* broken applications? tb-starter?
-
-The Remount Secure feature is currently not ready for use.
-
-'''x.''' Maybe enable dracut module.
-
-The following instructions based on kernel command line modification depend on a dracut module that is currently disabled by default.
-
-/usr/lib/dracut/modules.d-disabled would need to be moved to /usr/lib/dracut/modules.d
-
-{{CodeSelect|code=
-sudo mv usr/lib/dracut/modules.d-disabled/20remount-secure /usr/lib/dracut/modules.d/
-}}
-
-{{CodeSelect|code=
-sudo dracut -f
-}}
-
-'''x.''' Maybe enable systemd unit.
-
-Do this only if not using the dracut module
-
-{{CodeSelect|code=
-sudo systemctl enable remount-secure
-}}
-
-{{CodeSelect|code=
-sudo systemctl start remount-secure
-}}
-
-'''1.''' Create a new configuration file.
-
-You'll need to make changes to the kernel boot parameters (see also [[grub]]).
-
-Only useful if using the dracut module.
-
-{{Open_with_root_rights|
-filename=/etc/default/grub.d/50_user.cfg
-}}
-
-'''2.''' Add the required kernel parameters based on the security level you prefer:
-
-* '''Option A (No Security):''' Disable Remount Secure:
-** {{CodeSelect|code=
-GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX remountsecure=0"
-}}
-* '''Option B (Low Security):''' Re-mount with <code>nodev</code>, <code>nosuid</code>:
-** {{CodeSelect|code=
-GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX remountsecure=1"
-}}
-* '''Option C (Medium Security):''' Re-mount with <code>nodev</code>, <code>nosuid</code>, <code>noexec</code> for most mount points, excluding <code>/home</code>.
-** {{CodeSelect|code=
-GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX remountsecure=2"
-}}
-* '''Option D (Highest Security):''' Re-mount with <code>nodev</code>, <code>nosuid</code>, <code>noexec</code> for all mount points including <code>/home</code>.
-** {{CodeSelect|code=
-GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX remountsecure=3"
-}}
-
-'''3.''' Save the configuration file.
-
-'''4.''' Regenerate the grub configuration:
-{{CodeSelect|code=
-sudo update-grub
-}}
-
-'''5.''' Reboot your system.
-
-A reboot is necessary for the kernel parameter changes to take effect.
-
-'''6.''' Completion.
-
-You have successfully enabled the Remount Secure feature.
-
-For more details and developer information, see the following resources:
-<ref>
-* [https://forums.whonix.org/t/re-mount-home-and-other-with-noexec-and-nosuid-among-other-useful-mount-options-for-better-security/7707/27 Forum discussion]
-* https://github.com/Kicksecure/security-misc/blob/master/usr/bin/remount-secure
-* [https://github.com/Kicksecure/security-misc/tree/master/usr/lib/dracut/modules.d-disabled/20remount-secure remount-secure dracut module]
-* [[Dev/remount-secure]]
-* {{CodeSelect|code=
-ls -la /var/run/remount-secure
-}}
-</ref>
 
 {{Anchor|install}}
 
