@@ -61,7 +61,7 @@ If the user can manage to install VirtualBox according to the instructions of th
 *** <u>Fedora kernel headers:</u> <code>kernel-devel</code> (Fedora)
 *** <u>Fedora DKMS:</u> <code>dkms</code> (Fedora)
 ** <u>Root file edits:</u> Editing files with root permissions, such as <code>/etc/apt/sources.list</code>.
-** <u>Distribution codename:</u> Recognizing the codename of their distribution and replacing <code><mydist></code> with it. Example: <code>deb [arch=amd64 signed-by=/usr/share/keyrings/oracle-virtualbox-2016.gpg] https://download.virtualbox.org/virtualbox/debian <u><mydist></u> contrib</code>
+** <u>Distribution codename:</u> Recognizing the codename of their distribution and replacing <code>&lt;mydist&gt;</code> with it. Example: <code>deb [arch=amd64 signed-by=/usr/share/keyrings/oracle-virtualbox-2016.gpg] https://download.virtualbox.org/virtualbox/debian <u>&lt;mydist&gt;</u> contrib</code>
 ** <u>Avoiding outdated commands:</u> Avoiding the simple copying and pasting of outdated commands, like <code>sudo apt-get install virtualbox-6.1</code>, and replacing <code>virtualbox-6.1</code> with <code>virtualbox-7.1</code>
 ** <u>Repository awareness:</u> Being aware of the existence of Debian backports or fasttrack.
 ** <u>vboxusers group:</u> Adding a Linux user account to the Linux user group [https://www.virtualbox.org/manual/ch02.html#install-linux-vboxusersarchive.or <code>vboxusers</code>] (otherwise, using USB devices from VirtualBox VMs will not work).

@@ -119,8 +119,8 @@ Due to technical limitations, an easier to understand presentation like <code>{{
 The <code>login</code> program unfortunately does not provide this option.
 </ref>
 
-# Enter your username (this is most likely <code>user</code>) and press <code><enter></code>.
-# Enter your password and press <code><enter></code>.
+# Enter your username (this is most likely <code>user</code>) and press <code>&lt;enter&gt;</code>.
+# Enter your password and press <code>&lt;enter&gt;</code>.
 {{Default_Passwords}}
 
 === Disable Virtual Console Banner ===

@@ -347,7 +347,7 @@ Part of usability-misc package and in the future will probably be moved to helpe
 
 Setting the user accounts's shell to <code>nologin</code> might be a good additional measurement for preventing logins to get a shell. This can be done with the following command.
 
-<u>Note:</u> Replace <code><username></code> with the actual account name.
+<u>Note:</u> Replace <code>&lt;username&gt;</code> with the actual account name.
 
 {{CodeSelect|code=
 sudo chsh --shell /usr/sbin/nologin <username>

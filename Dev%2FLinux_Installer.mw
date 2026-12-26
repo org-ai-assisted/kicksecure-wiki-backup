@@ -206,7 +206,7 @@ Exit code 0 does not guarantee that the script did what was expected to be done,
 **** radio option
 ***** example: <code>--log-level=debug</code>, <code>info</code>, <code>notice</code> (default), <code>warn</code>, <code>error</code>
 **** free text option
-***** example: <code>--socks-proxy=<proxy></code>
+***** example: <code>--socks-proxy=&lt;proxy&gt;</code>
 *** parse help text for option
 * if dist-installer-cli-gui is given a command line option such as <code>dist-installer-cli-gui --dev</code> then preselect that option in the GUI and pass it on to <code>dist-installer-cli</code>.
 * pages:

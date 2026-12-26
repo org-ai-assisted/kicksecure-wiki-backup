@@ -35,7 +35,7 @@ This guide provides steps to install SignTool on Windows 11 (stable release). If
 
 '''2.''' Specify Installation Path:
 Upon the installer's launch:
-* <code>Continue</code> &rarr; set the installation path to <code>C:\Users\<user_name>\Downloads\Windows Kits\<windows_version>\WindowsSDK</code> &rarr; <code>Next</code>.
+* <code>Continue</code> &rarr; set the installation path to <code>C:\Users\&lt;user_name&gt;\Downloads\Windows Kits\&lt;windows_version&gt;\WindowsSDK</code> &rarr; <code>Next</code>.
 
 '''Figure:''' ''Choose SDK Installation Path''
 

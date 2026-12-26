@@ -124,7 +124,7 @@ Run a test command with [[root|administrative ("<code>root</code>") rights]] by 
 
 This is only a simple test to confirm that the user can currently escalate to administrative rights. <ref>
 This is to avoid falsely suspecting <code>pwchange</code> as the cause of issues, while in fact the issue lies with <code>sudo</code> authentication.
-</ref> Type the following command in the terminal and press <code><Enter></code>.
+</ref> Type the following command in the terminal and press <code>&lt;Enter&gt;</code>.
 
 {{CodeSelect|code=
 sudo whoami
@@ -156,7 +156,7 @@ sudo pwchange
 What user's password do you want to change?
 </pre>
 
-Type the account name such as <code>user</code> or <code>sysmaint</code> and then press <code><Enter></code>.
+Type the account name such as <code>user</code> or <code>sysmaint</code> and then press <code>&lt;Enter&gt;</code>.
 
 Follow the instructions by <code>pwchange</code>.
 

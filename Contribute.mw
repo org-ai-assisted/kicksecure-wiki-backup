@@ -124,7 +124,7 @@ One example ticket:
 ===== Documentation =====
 Want to improve {{project_name_short}} wiki, this or any wiki page? Help is welcome and volunteer contributions are happily <u>considered</u>!
 
-Short summary: the {{project_name_short}} wiki is maintained as MediaWiki source files (one <code><PageName>.mw</code> file per page) in a git repository. To contribute, edit the page's source file and submit the change via git.
+Short summary: the {{project_name_short}} wiki is maintained as MediaWiki source files (one <code>&lt;PageName&gt;.mw</code> file per page) in a git repository. To contribute, edit the page's source file and submit the change via git.
 
 '''1.''' Any major modification should be discussed in {{project_name_short}} forums beforehand. Smaller changes (such as fixing links, typos, grammar, and small enhancements) do not require prior discussion. It is recommended to start with small changes first before taking on major rewrites.
 

@@ -263,7 +263,7 @@ grub-mkpasswd-pbkdf2
 
 {{IconSet|h1|3}} The output will look similar to the following: (copy the part starting with '''grub.pbkdf2.sha512.10000.<hashed-password>''')
 
-<code>PBKDF2 hash of your password is grub.pbkdf2.sha512.10000.<The-hashed-password></code>
+<code>PBKDF2 hash of your password is grub.pbkdf2.sha512.10000.&lt;The-hashed-password&gt;</code>
 
 {{IconSet|h1|4}} Open the custom GRUB configuration file at <code>/etc/grub.d/40_custom</code> (using a text editor like nano).
 
