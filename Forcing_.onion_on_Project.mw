@@ -27,7 +27,7 @@ The onion domain of {{project_name_short}} is <code>{{project_onion}}</code>.
 {{project_onion}}
 }}
 
-Or, in machine-readable format ([[API]]), here is the endpoint that returns only the onion domain: <code><a href="/wiki/api/www-onion">/wiki/api/www-onion</a></code>
+Or, in machine-readable format ([[API]]), here is the endpoint that returns only the onion domain: <code><a href="/wiki/api/www-onion.txt">/wiki/api/www-onion.txt</a></code>
 
 To use <code>.onion</code> services when browsing <code>{{project_clearnet}}</code>, follow the links below to the {{project_name_short}} homepage, forums, download, Debian repository, issue tracker, or the {{project_name_short}} Debian repository.
 

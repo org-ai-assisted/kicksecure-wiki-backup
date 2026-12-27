@@ -21,10 +21,10 @@ Other information might already be available (since the wiki or forum software h
 = API v2 =
 Recommended. Clean endpoints that return the bare value only, with nothing to strip:
 
-* stable version number: <code><a href="/wiki/api/version-stable">/wiki/api/version-stable</a></code>
-* testers version number: <code><a href="/wiki/api/version-testers">/wiki/api/version-testers</a></code>
-* onion domain: <code><a href="/wiki/api/www-onion">/wiki/api/www-onion</a></code>
-* clearnet domain: <code><a href="/wiki/api/www-clearnet">/wiki/api/www-clearnet</a></code>
+* stable version number: <code><a href="/wiki/api/version-stable.txt">/wiki/api/version-stable.txt</a></code>
+* testers version number: <code><a href="/wiki/api/version-testers.txt">/wiki/api/version-testers.txt</a></code>
+* onion domain: <code><a href="/wiki/api/www-onion.txt">/wiki/api/www-onion.txt</a></code>
+* clearnet domain: <code><a href="/wiki/api/www-clearnet.txt">/wiki/api/www-clearnet.txt</a></code>
 
 = API v1 =
 Legacy. MediaWiki <code>action=raw</code> endpoints. Their result has a trailing <code><nowiki><noinclude>[[Category:MultiWiki]]</noinclude></nowiki></code> which must be searched and replaced with nothing; API v2 above avoids this.
