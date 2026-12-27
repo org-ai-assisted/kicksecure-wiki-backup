@@ -41,8 +41,10 @@ Note: See also the dedicated wiki page for [[User_Namespace|Unprivileged User Na
 
 <u>Note:</u> This is because this file in <code>/etc</code> folder will remain unmodified by the package manager APT.
 
+<u>Note:</u> The file name matters. If several files contain the same setting, the file sorted last by name wins. <code>999_user.conf</code> is sorted after <code>990-security-misc.conf</code>. A file such as <code>50_user.conf</code> would have no effect on settings which <code>security-misc</code> sets as well.
+
 {{Open with root rights|filename=
-/etc/sysctl.d/50_user.conf
+/etc/sysctl.d/999_user.conf
 }}
 
 '''6.''' Paste sysctl settings.
@@ -405,6 +407,60 @@ Design:
 * no user freedom restriction
 * can be disabled
 * manual fstab hardening is possible
+
+= Known Issues =
+{{Anchor|Docker}}
+== Docker ==
+Docker cannot start any container while <code>vm.memfd_noexec</code> is set to <code>2</code>, which is the default set by <code>security-misc</code>. Commands in containers that are already running (<code>docker exec</code>) fail as well. Reproduced with <code>runc</code> version <code>1.1.15</code> from Debian <code>trixie</code>.
+
+Example error messages:
+
+<pre>
+OCI runtime exec failed: exec failed: unable to start container process: waiting for init preliminary setup: read init-p: connection reset by peer: unknown
+</pre>
+
+<pre>
+runc create failed: [...] can't copy bootstrap data to pipe: write init-p: broken pipe
+</pre>
+
+<u>Cause:</u> This setting forbids programs to run code from an executable memory file (memfd). This makes it harder for [[Malware|malware]] to run without leaving a file on the disk. However, <code>runc</code>, which Docker uses to start containers, starts itself from such a memory file. <ref>
+<code>runc</code> <code>1.1.15</code> [https://github.com/opencontainers/runc/blob/bc20cb4497af9af01bea4a8044f1678ffca2745c/libcontainer/nsenter/cloned_binary.c creates its memory file] without the flag <code>MFD_NOEXEC_SEAL</code>.
+
+{{quotation
+|quote=memfd_create() without MFD_NOEXEC_SEAL will be rejected.
+|source=[https://docs.kernel.org/userspace-api/mfd_noexec.html Linux kernel documentation: Introduction of non-executable mfd], on value <code>2</code>
+}}
+
+Value <code>1</code> was tested too and does not help: the memory file is then created, but cannot be executed.
+</ref>
+
+To use Docker, the setting needs to be disabled.
+
+<u>Note:</u> This weakens the protection for the whole system, not only for Docker. It is only recommended for users who need Docker.
+
+{{IconSet|h1|1}} {{sysmaint_notice}}
+
+{{IconSet|h1|2}} {{Open with root rights|filename=
+/etc/sysctl.d/999_user.conf
+}}
+
+{{IconSet|h1|3}} Paste the following.
+
+{{CodeSelect|code=
+vm.memfd_noexec=0
+}}
+
+{{IconSet|h1|4}} Save.
+
+{{IconSet|h1|5}} Apply the setting. A reboot is not required.
+
+{{CodeSelect|code=
+sudo sysctl --load=/etc/sysctl.d/999_user.conf
+}}
+
+{{IconSet|h1|6}} Done.
+
+Docker can start containers again. To restore the default, remove the line from the file and reboot.
 
 {{Anchor|install}}
 

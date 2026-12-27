@@ -230,7 +230,7 @@ sudo sysctl -w lkrg.pcfi_validate=1
 | To enable any (LKRG) sysctl persistently after reboot.
 
 {{Open_with_root_rights|filename=
-/etc/sysctl.d/50_user.conf
+/etc/sysctl.d/999_user.conf
 }}
 
 Paste (LKRG) sysctl settings such as.

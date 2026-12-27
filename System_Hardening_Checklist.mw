@@ -265,10 +265,17 @@ For example, [https://www.jwz.org/xscreensaver/faq.html#popup-windows sensitive 
 * Disable [https://en.wikipedia.org/wiki/TCP_SACK#Selective_acknowledgments TCP Selective Acknowledgement (SACK)] unless it is required, since it is a commonly exploited option in the TCP protocol and not needed for many people; see footnotes. <ref>For example, it has been used for [https://en.wikipedia.org/wiki/SACK_Panic#SACK_Panic remote denial of service attacks] and can even lead to a Linux kernel panic.</ref>  <ref>
 {{Box|text=
 '''1.''' {{Open with root rights|filename=
-/etc/sysctl.d/30_security-misc.conf
+/etc/sysctl.d/999_user.conf
 }}
 
-'''2.''' Uncomment all lines starting with <code>net.ipv4</code>.
+'''2.''' Paste the following.
+
+{{CodeSelect|code=
+net.ipv4.tcp_sack=0
+net.ipv4.tcp_dsack=0
+}}
+
+'''3.''' Save and reboot.
 
 Note: This procedure can also be repeated in {{project_name_gateway_short}}.
 
