@@ -14,13 +14,13 @@ Create a backup of Website and Source Code of the {{project_name_short}}
 
 * [https://github.com/{{project_name_short}}/{{project_name_short}}-wiki-backup github {{project_name_short}}-wiki-backup], [https://gitlab.com/{{project_name_short}}/{{project_name_short}}-wiki-backup gitlab {{project_name_short}}-wiki-backup].
 * https://github.com/{{project_name_short}}/{{project_name_short_lowercase}}-wiki-static
-* https://github.com/Kicksecure/{{project_name_short}}-discourse-html-backup
+* https://github.com/{{project_name_short}}/{{project_name_short_lowercase}}-discourse-html-backup
 
 = Automated Backup Script =
-To create a backup of the {{project_name_short}} website and source code, please run the {{project_name_short}} backup script (https://github.com/Kicksecure/usability-misc/blob/master/usr/bin/{{project_name_short_lowercase}}-dev-backup) every now and then.
+To create a backup of the source code, please run the backup script (https://github.com/Kicksecure/usability-misc/blob/master/usr/bin/whonix-dev-backup) every now and then. The same script covers both Kicksecure and Whonix. Its separate wiki download is an outdated wiki backup. For the current wiki, use the <code>{{project_name_short_lowercase}}-wiki-static</code> repository listed above.
 
 {{CodeSelect|code=
-{{project_name_short_lowercase}}-dev-backup
+whonix-dev-backup
 }}
 
 = Related =
