@@ -27,7 +27,7 @@ Recommended. Clean endpoints that return the bare value only, with nothing to st
 * clearnet domain: <code><a href="/wiki/api/www-clearnet.txt">/wiki/api/www-clearnet.txt</a></code>
 
 = API v1 =
-Legacy. MediaWiki <code>action=raw</code> endpoints. Their result has a trailing <code><nowiki><noinclude>[[Category:MultiWiki]]</noinclude></nowiki></code> which must be searched and replaced with nothing; API v2 above avoids this.
+Legacy. These URLs return the same bare value as API v2 above. New software should use API v2.
 
 == VirtualBox Stable Version Number ==
 * <code>/w/index.php?title=Template:VersionNew&stable=0&action=raw</code>
