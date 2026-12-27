@@ -303,6 +303,7 @@ Disadvantages:
 **** todo: kernel feature request
 
 = Default Mount Option Policy =
+<u>Version:</u> This describes <code>security-misc-shared</code> versions newer than <code>3:54.3-1</code>. As of December 2026, no such version has been released yet. In earlier versions, <code>remount-secure</code> is disabled by default.
 
 Defaults (maximum hardening):
 

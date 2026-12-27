@@ -168,11 +168,41 @@ Through testing of ram-wipe has been performed by 3MDEB.
 ** The LUKS key was not found after a clean reboot. Some user space data was still found.
 
 == Memory Dump Test Results ==
-Tested in December 2026 with <code>ram-wipe</code> 4.6 plus the changes that clear the keyring, <code>/run</code> and <code>/dev/shm</code>. These changes might not have reached the stable repository yet.
+<u>Tested by AI:</u> These tests were written, run and evaluated by an AI (Claude Code) in December 2026. They have not been reproduced independently. This is separate from the research by 3MDEB above.
+
+Result, in a KVM virtual machine:
+
+* '''Development version of <code>ram-wipe</code>:''' after power off and after reboot, neither the LUKS key, the LUKS passphrase nor any of the test data was found in RAM.
+* '''Released version <code>3:4.6-1</code>:''' files in <code>/run</code> and in the system's <code>/dev/shm</code> and one copy of the LUKS passphrase remained in RAM. This was tested together with the development version of <code>security-misc</code>.
+
+Physical hardware was not tested.
+
+<div class="toccolours mw-collapsible mw-collapsed" data-expandtext="Learn More" data-collapsetext="Show Less">
+Tested versions, method, detailed results and limitations of the tests by AI
+<div class="mw-collapsible-content">
+'''Tested versions'''
+
+{| class="wikitable"
+! Software !! Version
+|-
+| <code>ram-wipe</code> || development version, commit <code>233fd668</code> (based on <code>3:4.6-1</code>)
+|-
+| <code>security-misc</code> || development version, commit <code>c86103d4</code> (based on <code>3:54.3-1</code>)
+|-
+| Linux kernel || <code>6.12.122+deb13-amd64</code>
+|-
+| QEMU (host) || <code>10.0.13</code>
+|}
+
+The development versions are on the <code>ai</code> branches of https://github.com/org-ai-assisted/ram-wipe and https://github.com/org-ai-assisted/security-misc. As of December 2026, they have not been released yet.
+
+'''Method'''
 
 Test system: a {{project_name_short}} LXQt installation with LUKS full disk encryption in a KVM virtual machine with 2 GB RAM, with [[Dev/remount-secure|remount-secure]] and [[Dev/pam_namespace|pam_namespace]] enabled and a user logged in.
 
-Method: write unique markers, shut down, pause the virtual machine at the moment of power off or reset, dump its whole RAM and search it. Before each shutdown, the same search had to find the markers and the LUKS key in the running system.
+Write unique markers, shut down, pause the virtual machine at the moment of power off or reset, dump its whole RAM and search it. Before each shutdown, the same search had to find the markers and the LUKS key in the running system.
+
+'''Detailed results'''
 
 {| class="wikitable"
 |+ Found in RAM after shutdown (3 repetitions each)
@@ -193,14 +223,15 @@ Method: write unique markers, shut down, pause the virtual machine at the moment
 
 ram-wipe also passed the power off test at each of the <code>remount-secure</code> levels 0, 1, 2 and 3 (one repetition each).
 
-Limitations of this test:
+'''Limitations'''
 
 * It searched for known markers and keys. About 10% of the RAM was not zero afterwards, because the kernel and the shutdown initramfs are still running at that time. That remaining content was not analyzed.
 * It says nothing about how long physical RAM keeps its content without power, about RAM used by the firmware, or about video RAM. Physical hardware was not tested. For that, see the research by 3MDEB above. <code>ram-dump-efi</code> (https://github.com/zarhus/ram-dump-efi) can be used to test a warm reboot on physical hardware.
 * It does not cover a loss of power or a hard reset, where ram-wipe cannot run.
-* It does not apply to the first shutdown after an upgrade. When upgrading from an older version of <code>security-misc</code>, that shutdown did not wipe RAM.
 
 The test is <code>ram-wipe-residue-test</code> in https://github.com/org-ai-assisted/dist-ai.
+</div>
+</div>
 
 = ram-wipe improvements =
 

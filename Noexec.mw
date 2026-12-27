@@ -27,6 +27,8 @@ Access to compilers and interpreters will also be restricted to minimize the ris
 While these measures will provide greater security, they may affect advanced users who rely on script execution in their home directories. We understand the potential for disruption and of course will provide options to opt-out.
 
 === Configuration ===
+<u>Version:</u> This describes <code>security-misc-shared</code> versions newer than <code>3:54.3-1</code>. As of December 2026, no such version has been released yet. In earlier versions, <code>remount-secure</code> is disabled by default.
+
 Secure mount options are applied at boot by the <code>remount-secure</code> service from the [[security-misc]] package. It remounts directories at runtime and requires '''no <code>/etc/fstab</code> changes''', so it behaves the same on Qubes and non-Qubes.
 
 By default (level 3, highest) <code>nosuid</code> and <code>nodev</code> are applied wherever applicable, and <code>noexec</code> is applied to directories that should never execute code: structural directories (<code>/boot</code>, <code>/boot/efi</code>, <code>/dev</code>, <code>/proc</code>, <code>/sys</code>, <code>/var/log</code>), most data directories (<code>/run</code>, <code>/tmp</code>, <code>/dev/shm</code>, <code>/var/tmp</code>, <code>/var/cache</code>, <code>/srv</code>, <code>/media</code>, <code>/mnt</code>), and the home directories (<code>/home</code>, <code>/root</code>). <code>/var</code> keeps exec because <code>dpkg</code> runs package maintainer scripts from <code>/var/lib/dpkg/info</code>; <code>/</code>, <code>/usr</code>, <code>/etc</code> and <code>/opt</code> keep exec too.

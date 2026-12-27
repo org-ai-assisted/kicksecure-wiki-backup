@@ -395,6 +395,8 @@ See also:
 
 <code>remount-secure</code> remounts directories with <code>nosuid</code>, <code>nodev</code> and <code>noexec</code> during boot. It is a systemd service, enabled by default at the highest level, <code>3</code>.
 
+<u>Version:</u> This describes <code>security-misc-shared</code> versions newer than <code>3:54.3-1</code>. As of December 2026, no such version has been released yet. In earlier versions, <code>remount-secure</code> is disabled by default.
+
 The levels, the policy per directory and the configuration are documented on the page [[Noexec#Configuration|noexec]].
 
 Design:

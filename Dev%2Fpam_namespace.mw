@@ -10,6 +10,7 @@ Per-user polyinstantiation of <code>/tmp</code>, <code>/var/tmp</code> and <code
 }}
 
 = Introduction =
+<u>Version:</u> This describes <code>security-misc-shared</code> versions newer than <code>3:54.3-1</code>. As of December 2026, no such version has been released yet.
 
 {{project_name_short}} gives every user account its own private instance of <code>/tmp</code>, <code>/var/tmp</code> and <code>/dev/shm</code> using the PAM module <code>pam_namespace</code>. One user cannot see, read or tamper with another user's temporary files or shared memory. All login sessions belonging to the same user share the same instance, so the isolation is between users, not between a user's own sessions.
 

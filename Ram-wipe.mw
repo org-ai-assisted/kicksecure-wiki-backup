@@ -159,7 +159,8 @@ ram-wipe attempts to check if encrypted root disks have been closed at the end o
 
 = Status =
 * ram-wipe is installed by default in Kicksecure 18 (and above) for physical hardware (packages <code>kicksecure-baremetal-cli</code>, <code>kicksecure-baremetal-server</code> and <code>kicksecure-baremetal-gui-lxqt</code>). It is not installed by default in VM images.
-* What has been tested: [[Dev/RAM_Wipe#Memory Dump Test Results]]
+* The latest released version, as of December 2026, is <code>3:4.6-1</code>. Clearing files in <code>/run</code> and <code>/dev/shm</code> and the cached disk passphrase requires a newer version, which has not been released yet.
+* What has been tested, by 3MDEB and by AI: [[Dev/RAM_Wipe#ram-wipe Functionality Testing]]
 
 = Development =
 
