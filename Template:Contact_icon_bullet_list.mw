@@ -1,6 +1,6 @@
 {{#iconbulletlist:span=true
 |item=fa-solid fa-lock cs-yellow,<u>Private Contact:</u> Please avoid e-mail whenever possible. ([[Contact#Private_Communications_Policy|Private Communications Policy]])
-|item=fas fa-headset cs-red,<u>User Support Questions:</u> No. (See [[Support|Support]].)
+|item=fa-solid fa-headset cs-red,<u>User Support Questions:</u> No. (See [[Support|Support]].)
 |item=fa-solid fa-droplet cs-red,<u>Leaks Submissions:</u> No. ([[Contact#No_Leaks_Policy|No Leaks Policy]])
 |item=fa-solid fa-ban cs-red,<u>Sponsored posts:</u> No.
 |item=fa-solid fa-link cs-red,<u>Paid links:</u> No.
