@@ -167,11 +167,11 @@ Take note that Open GApps does not provide you with any license for Google's APK
 ** These anti-features might also apply numerous other AOSP based operating systems such as CalyxOS, /e/OS, LineageOS, and CopperheadOS.
 * Argues that allowing users to gain root (administrative rights / superuser) access would inevitably break the security model and that there is no conceivable solution that can uphold both user security and freedom.
 ** Quote [https://www.reddit.com/r/GrapheneOS/comments/du23la/rooted_or_root/?sort=old GrapheneOS lead developer] <ref>
-https://archive.ph/94YVQ
+https://{{archive_today_domain}}/94YVQ
 </ref>:
 *** <blockquote>It doesn't sound like you want GrapheneOS since you don't care about the core security goals. I recommend using something else.</blockquote>
 *** <blockquote>GrapheneOS is not aimed at power users or hobbyists aiming to tinker with their devices more than they can via the stock OS or AOSP.</blockquote>
-** https://archive.ph/2sYur
+** https://{{archive_today_domain}}/2sYur
 ** Related: [[Verified_Boot#Ideological_Considerations|verified boot, ideological considerations]]
 ** Rooting is a very popular feature request generally for Android. <ref>
 search term examples:
@@ -187,7 +187,7 @@ search term examples:
 * Sometimes when they use the word "security" in connection with GrapheneOS, they do not mean what is normally understand normally mean by that word: protecting your machine from things you do not want. They mean upholding the much praised "Android Security Model", which includes providing guarantees to app developers that the operating system will behave in a certain way at the expense of user freedom (anti-features).
 ** As a user of Hacker News pointed out <ref>
 * https://news.ycombinator.com/item?id=28096914
-* https://archive.ph/jiGLm
+* https://{{archive_today_domain}}/jiGLm
 </ref>: <blockquote>Security is very important. Why? In order to not be exploited by strangers (criminals, spys...) against my interests. If security enables exploitation against my interests (by whomever, be it the OS vendor, the movie industry, or the government), it is not the security I want.</blockquote>
 * Supports DRM ([https://www.defectivebydesign.org/ <u>D</u>igital <u>R</u>estrictions <u>M</u>anagement]) / walled garden / anti-freedom / [[Miscellaneous_Threats_to_User_Freedom#SafetyNet|Google SafetyNet style hardware attestation]] where developers can configure their applications to only run on devices on certified firmware which are a technologies that are part of the [[Miscellaneous_Threats_to_User_Freedom#War_on_General_Purpose_Computing|War on General Purpose Computing]]. <ref>
 * Quote https://grapheneos.org/usage#sandboxed-play-services <blockquote>The hardware attestation feature is part of the Android Open Source Project and is fully supported by GrapheneOS. SafetyNet attestation chooses to use it to enforce using Google certified operating systems. However, app developers can use it directly and permit other properly signed operating systems upholding the security model. GrapheneOS has [https://grapheneos.org/articles/attestation-compatibility-guide a detailed guide] for app developers on how to support GrapheneOS with the hardware attestation API. Direct use of the hardware attestation API provides much higher assurance than using SafetyNet so these apps have nothing to lose by using a more meaningful API and supporting a more secure OS.</blockquote>
@@ -213,7 +213,7 @@ search term examples:
 
 | Freedom Software? || [https://github.com/GrapheneOS/os_issue_tracker/issues/109 See this.]
 
-https://archive.md/zarQH
+https://{{archive_today_domain}}/zarQH
 |-
 
 | Does not prioritizes power of developers over users. || {{No}}
@@ -659,7 +659,7 @@ Contact sales@copperhead.co for obtaining commercial licensing for the source co
 ** Being discussed by Tor Project as well: https://blog.torproject.org/mission-improbable-hardening-android-security-and-privacy
 ** Using the Tor Project Copperhead version requires patience and technical skills
 ** Probably not suitable for average daily usage
-* Freedom restricted by software vendor: [https://archive.li/2sYur root access refused]!
+* Freedom restricted by software vendor: [https://{{archive_today_domain}}/2sYur root access refused]!
 ** su is only available in user debug builds, so very few users are actually capable of obtaining root on their own devices.
 ** [https://forums.whonix.org/t/overview-of-libre-software-related-mobile-projects/4557/6 detail discussion]
 * Hardware: Google Pixel Series phones including, Pixel 1, 2, 3, 3a and all XL models.

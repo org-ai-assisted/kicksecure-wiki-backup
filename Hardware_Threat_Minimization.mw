@@ -234,7 +234,7 @@ The implication is that virtually any purchased hardware, particularly from non-
 
 Recent research suggests that advanced hardware trojans may not be detectable by existing means if they are implemented below the gate level: <ref>
 * [https://www.iacr.org/archive/ches2013/80860203/80860203.pdf Stealthy Dopant-Level Hardware Trojans]
-* [https://archive.ph/eGWI7 archive.ph]
+* [https://{{archive_today_domain}}/eGWI7 {{archive_today_domain}}]
 </ref>
 <blockquote>Instead of adding additional circuitry to the target design, we insert our hardware Trojans by changing the dopant polarity of existing transistors.  Since  the  modified  circuit  appears  legitimate on  all  wiring  layers  (including  all  metal  and  polysilicon), our family of Trojans is resistant to most detection techniques, including fine-grain optical inspection and checking against "golden chips".</blockquote>
 

@@ -1660,7 +1660,7 @@ The modal also has a '''toggle button''' at the top now which de/actives the coo
 {{!}}text=Whonix Clearnet
 {{!}}https://www.whonix.org
 {{!}}https://web.archive.org/https://www.whonix.org
-{{!}}https://archive.today/https://www.whonix.org
+{{!}}https://{{archive_today_domain}}/https://www.whonix.org
 {{!}}http://www.dds6qkxpwdeubwucdiaord2xgbbeyds25rbsgr73tbfpqpt4a6vjwsyd.onion/
 }}}}
 # Example Usage for a plain external link {{CodeSelect|code=

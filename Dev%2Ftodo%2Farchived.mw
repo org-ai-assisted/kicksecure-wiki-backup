@@ -6175,7 +6175,7 @@ This catches major issues such as localhost issue.
 ** post a feature request if not
 ** if such a feature does not exist, then mass wiki editing will be required to append links to our self-hosted archivebox (or alternative)
 *** wiki mass editing is best avoided. Either we would use a different self-hosted archival tool or perhaps contribute such a feature upstream, if feasible?
-**** A URL-encoded URL can be passed as a search query, similar to how archive.today allows searching for archives of a site with <code>https://archive.today/https://google.com</code>. This takes a bit more effort due to the URL encoding being mandatory, but it is doable it appears.
+**** A URL-encoded URL can be passed as a search query, similar to how archive.today allows searching for archives of a site with <code>https://{{archive_today_domain}}/https://google.com</code>. This takes a bit more effort due to the URL encoding being mandatory, but it is doable it appears.
 **** Feature request for archive.org style links (originally filed by the primary ArchiveBox author, commented on by me): https://github.com/ArchiveBox/ArchiveBox/issues/1085
 **** The feature already exists and is usable upstream: https://github.com/ArchiveBox/ArchiveBox/issues/1085#issuecomment-2487121890
 * public archive issue
@@ -6404,13 +6404,13 @@ build machine:
 * todo: implement and execute archival of all links using archive.today CLI, create a list of links and archived links (extendible format original-link, archive.today, archivebox, ...)
 * todo: mass edit the wiki to add the archived links.
 ** Should we use a wiki template such as <code><nowiki>[[Template:Archive_link]]</nowiki></code>?
-*** This might require a custom plugin, but I believe it should work. Archive.today works with links such as <code>https://archive.today/https://google.com</code> - clicking a link such as this will take you to a search page showing all of the archived copies archive.today has of that particular link so far. The user is then free to choose which version to look at
+*** This might require a custom plugin, but I believe it should work. Archive.today works with links such as <code>https://{{archive_today_domain}}/https://google.com</code> - clicking a link such as this will take you to a search page showing all of the archived copies archive.today has of that particular link so far. The user is then free to choose which version to look at
 *** Custom mediawiki extension already existing: https://github.com/Kicksecure/mediawiki-link-to-archive
 **** Moved to separate task.
 **** It's already adding the web archive links.
 **** Could be extended to add the archive.today links.
 ** Or only append the archive.today link behind the link?
-*** Requires lots of manual work. The code I had that was rendering a fairly nice-looking archive "button" was something along the lines of <code><nowiki>[https://www.freedos.org/books/cprogramming/part5/ C Programming for DOS tutorial, part 5] [[Image:Archive-today-favicon.png|frameless|16px|link=https://archive.ph/https://archive.ph/https://www.freedos.org/books/cprogramming/part5/|text-top|Link to archive.today version]]</nowiki></code>. Using a plugin to automate that would be very valuable. Additionally, by doing this, we don't have to automatically archive every link someone adds (which CAPTCHAs make nearly impossible). People can simply archive the links as they add them, and people who find an unarchived link can archive it right then and there.
+*** Requires lots of manual work. The code I had that was rendering a fairly nice-looking archive "button" was something along the lines of <code><nowiki>[https://www.freedos.org/books/cprogramming/part5/ C Programming for DOS tutorial, part 5] [[Image:Archive-today-favicon.png|frameless|16px|link=https://archive.today/https://archive.today/https://www.freedos.org/books/cprogramming/part5/|text-top|Link to archive.today version]]</nowiki></code>. Using a plugin to automate that would be very valuable. Additionally, by doing this, we don't have to automatically archive every link someone adds (which CAPTCHAs make nearly impossible). People can simply archive the links as they add them, and people who find an unarchived link can archive it right then and there.
 ** To be kept in mind: if archive.today goes down one day, we might need to mass wiki edit to remove these links.
 *** Use of a plugin like what we're using for the archive.org links should hopefully make that easy.
 

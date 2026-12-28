@@ -74,7 +74,7 @@ https://marc.info/?l=openbsd-misc&m=152872551609819&w=2
 
 PaXTeam/Pipacs of GRsecurity:
 
-https://archive.fo/9aBLk
+https://{{archive_today_domain}}/9aBLk
 
 == Chromium Debian Package Security ==
 Contributed by @madaidan.
