@@ -1,4 +1,4 @@
-{{#ifexpr: {{#replace: {{VersionTesters}} | . | }} = {{#replace: {{VersionNew}} | . | }} |
+{{#ifeq: {{VersionTesters}} | {{VersionNew}} |
 {{mbox
 | image   = [[File:Ambox_warning_pn.svg.png|40px|link=]]
 | text    =
