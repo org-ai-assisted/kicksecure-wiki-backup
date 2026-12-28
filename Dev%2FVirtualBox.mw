@@ -411,6 +411,29 @@ Include as many information as possible.
 * https://www.virtualbox.org/wiki/Bugtracker
 * https://www.virtualbox.org/newticket
 
+== AI-Assisted Posts ==
+Status: December 2026.
+
+* '''VirtualBox:''' No rule on AI-assisted issues or comments was found in its [https://github.com/VirtualBox/virtualbox/blob/f71fb52910cdf8955c8adad3539fcc4bbdd7da81/CONTRIBUTING.md contribution guide], bug report form or website. Its [https://github.com/VirtualBox/virtualbox/blob/acdeb3527cd4a1f83004ca06fbbe21ccac6a0cbf/AGENTS.md AGENTS.md] has rules for AI coding agents.
+* '''Oracle:''' AI-assisted contributions are allowed. Commit messages need a <code>Generated-by:</code> or <code>Assisted-by:</code> tag. Individual projects may have their own policy.
+
+{{quotation
+|quote=Yes, you may use AI to assist you in authoring your contributions. [...] But the general rule is that the use of AI is acceptable, subject to proper tagging in your commit message as described here.
+|source=[https://oca.opensource.oracle.com/?ojr=faq Oracle Contributor Agreement FAQ]
+|author=Oracle
+}}
+
+In practice, developers object to unverified AI output. One [https://github.com/VirtualBox/virtualbox/pull/50#issuecomment-2993627768 rejected an untested AI-generated pull request] in 2025. Another wrote in 2026:
+
+{{quotation
+|quote=[...] throwing around unverified AI output is actually the superlative of unhelpful. [...] The PRs have been lately OK, even AI assisted ones [...]
+|source=[https://github.com/VirtualBox/virtualbox/issues/170#issuecomment-4929740497 VirtualBox issue 170]
+|author=klaus-vb
+|role=VirtualBox developer
+}}
+
+Therefore: test every claim, state what was not tested, and disclose AI assistance. See also {{project_name_short}} [[Policy_On_Artificial_Intelligence|Policy on Artificial Intelligence]].
+
 == Resize Issues ==
 === Notes ===
 * https://www.virtualbox.org/wiki/Guest_resizing
