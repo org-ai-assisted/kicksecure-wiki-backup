@@ -352,6 +352,18 @@ Confusing error message due to our use of a SAS virtual hard drive controller no
 * https://web.archive.org/web/20210122015240/https://github.com/Whonix/Whonix/issues/274
 * https://www.virtualbox.org/ticket/10031
 
+== WARNING: CPU at kernel/rcu/tree_plugin.h rcu_sched_clock_irq ==
+<pre>
+WARNING: CPU: 0 PID: 335 at kernel/rcu/tree_plugin.h:826 rcu_sched_clock_irq+0x7cb/0xb60
+</pre>
+
+Bug in the VirtualBox Guest Additions driver <code>vboxguest</code>. It releases a kernel lock (RCU) that it never took. The warning shows up early during boot, often in a <code>(udev-worker)</code> process.
+
+* Usually the VM keeps working. Rarely, boot hangs. Tests of Whonix-Gateway CLI with Guest Additions 7.2.12: the warning in about half of the boots, 2 hangs in 136 boots.
+* Workaround after a hang: power off the VM and start it again.
+* Status December 2026: not fixed in Guest Additions 7.2.24.
+* https://github.com/VirtualBox/virtualbox/issues/940
+
 {{Anchor|VirtualBox Guest Additions Bugs}}
 
 = Core Dump =

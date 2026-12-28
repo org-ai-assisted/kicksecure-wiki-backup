@@ -515,6 +515,11 @@ See below.
 
 In this case, see [[VirtualBox/Green Turtle Issue|VirtualBox Green Turtle Issue]].
 
+== Virtual Machine rarely hangs during boot ==
+If the virtual machine usually starts but in rare cases hangs early during boot, this might be a bug in the VirtualBox Guest Additions: [https://github.com/VirtualBox/virtualbox/issues/940 VirtualBox issue 940].
+
+Power off the virtual machine and start it again. For details, see [[Dev/VirtualBox#WARNING: CPU at kernel/rcu/tree_plugin.h rcu_sched_clock_irq|Dev/VirtualBox]].
+
 == Assign Less Virtual CPUs ==
 
 Try assigning less virtual CPUs. <ref>
