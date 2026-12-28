@@ -244,7 +244,6 @@ This approach ships a hardened <code>/etc/fstab</code> by default (for new build
 
 * Shipping a hardened by default /etc/fstab in new Kicksecure builds.
 * Upgrading existing Kicksecure builds is possible too, can be considered later.
-* https://github.com/Kicksecure/security-misc/blob/master/usr/share/doc/security-misc/fstab-vm
 * https://github.com/Kicksecure/security-misc/issues/157
 
 Advantages:
