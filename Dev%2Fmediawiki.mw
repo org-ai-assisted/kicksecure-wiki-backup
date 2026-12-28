@@ -1241,12 +1241,9 @@ In the above example icon and image are both used which is not very sensible. Mo
 ## '''buttonImage''' (optional, string) : We introduced a mode to now make CodeSelect a simple button to copy code or text to the clipboard. Use buttonImage and the code box changes to a simple button. Add the buttonImage-parameter specifying the image source url.
 ##* Note: Don't use the <code><nowiki>[[File:...]]</nowiki></code> call, just a url, for example a relative url like <code>/w/images/a/bc/def.jpg</code>
 ##* Note: The image gets an automatic hover effect (= -3% brightness), but all is controllable via CSS
-##* Note: buttonImage is usually loaded lazily, meaning the image has the attributes <code>decoding="async" loading="lazy"</code>. If you want to prevent this use the parameter buttonImageEager
 ##* Example : <code><nowiki>{{CodeSelect|code=echo "Hello World"|buttonImage=/w/images/8/8c/Supermenu3.png}}</nowiki></code> renders to {{CodeSelect|code=echo "Hello World"|buttonImage=/w/images/8/8c/Supermenu3.png}}
 ##* Note: buttonImage can also be used with an empty String or just as an empty attribute. In this case the usual copy icon will be shown.
 ##** Example : <code><nowiki>{{CodeSelect|code=echo "Hello World"|buttonImage=}}</nowiki></code> renders to {{CodeSelect|code=echo "Hello World"|buttonImage=}}
-## '''buttonImageEager''' (optional, boolean) : Normally buttonImages are loaded lazily. Use this parameter to force eager loading (this omits the attributes <code>decoding="async" loading="lazy"</code>
-##* Example : <code><nowiki>{{CodeSelect|code=echo "Hello World"|buttonImage=/w/images/8/8c/Supermenu3.png|buttonImageEager=true}}</nowiki></code> renders to {{CodeSelect|code=echo "Hello World"|buttonImage=/w/images/8/8c/Supermenu3.png|buttonImageEager=true}}
 ## '''target''' (optional, string) : This parameter takes a selector of an element in the DOM (id, class, complex selector). If the element is found then CodeSelect will become a button to copy this elements content to clipboard. '''NOTE''': Always be sure to select a specific target where the selector only finds 1 element. Otherwise the first element which is found will be chosen by the algorithm.
 ##* Detailed functionality
 ##** CodeSelect will be MOVED from its current location in the DOM BELOW the target and inside a helper DIV.
