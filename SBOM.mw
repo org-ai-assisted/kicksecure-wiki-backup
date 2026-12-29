@@ -31,12 +31,12 @@ SBOMs are created at three levels.
 | Source code
 | what the source code of a package declares
 | no
-| not published; can be generated from the source code
+| planned location: GitHub repository [https://github.com/Kicksecure/dist-sbom-packages Kicksecure/dist-sbom-packages] ([[#Repository|status]]); can be generated from the source code
 |-
 | Package
 | one built <code>.deb</code> package
 | not applicable
-| not published
+| planned location: same GitHub repository as the source code SBOMs ([[#Repository|status]])
 |-
 | Image
 | all software installed in an image
@@ -58,7 +58,7 @@ Build dependencies -- the tools needed to build a package, which are not part of
 
 The licenses are those of the whole source tree. If one source package builds several binary packages, each of their SBOMs lists the same licenses.
 
-Source code SBOMs are generated when {{project_name_short}} developers build a package. They are kept in an archive by the developers. They are neither part of the source code repository nor installed by the package. To generate one, run the following command inside the source code folder of a package. This requires <code>genmkfile</code>.
+Source code SBOMs are generated when {{project_name_short}} developers build a package. They are kept in an [[#Repository|archive]]. They are neither part of the source code repository nor installed by the package. To generate one, run the following command inside the source code folder of a package. This requires <code>genmkfile</code>.
 
 {{CodeSelect|code=
 genmkfile sbom
@@ -75,7 +75,7 @@ The file has the same name as the <code>.deb</code> package, except for the file
 
 <code>&lt;package&gt;_&lt;version&gt;_&lt;architecture&gt;.cdx.json</code>
 
-Package SBOMs are kept in the same developer archive as the source code SBOMs. They are not published in the {{project_name_short}} APT repository.
+Package SBOMs are kept in the same [[#Repository|archive]] as the source code SBOMs. They are not published in the {{project_name_short}} APT repository.
 
 The exact versions of the packages that were installed while building a package are recorded separately, in the Debian <code>.buildinfo</code> file of that build.
 
@@ -83,6 +83,18 @@ The exact versions of the packages that were installed while building a package 
 |quote=The list of installed and configured packages that might affect the package build process.
 |source=[https://manpages.debian.org/unstable/dpkg-dev/deb-buildinfo.5.en.html deb-buildinfo(5)] -- <code>Installed-Build-Depends</code> field
 }}
+
+= Repository =
+Source code SBOMs and package SBOMs are kept together in one git repository. Its expected location is:
+
+https://github.com/Kicksecure/dist-sbom-packages
+
+* It holds the SBOMs of both Kicksecure and Whonix packages.
+* All files are in the top-level folder. Source code SBOMs end in <code>_source.cdx.json</code>, package SBOMs in <code>_&lt;architecture&gt;.cdx.json</code>.
+* The commits are signed.
+* Status: not published yet. The packaging script is prepared to push new SBOMs to this repository after each package build. Until then, the archive exists only locally, on the build machine of the developers.
+
+Image SBOMs are not part of this repository. They are published next to the image download, see [[#Image SBOM|Image SBOM]].
 
 = Image SBOM =
 The image SBOM lists the complete set of software installed in an image. It is created by <code>derivative-sbom</code> during the image build and combines:
