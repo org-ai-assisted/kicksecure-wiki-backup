@@ -334,6 +334,46 @@ Where the mount options of the instances come from:
 * '''<code>/tmp</code> and <code>/dev/shm</code>:''' from the tmpfs at <code>/run/pam_namespace</code>, which is always mounted <code>nosuid,nodev,noexec</code>. Therefore <code>noexec</code> applies there in user sessions at every <code>remount-secure</code> level, even at level 0.
 * '''<code>/var/tmp</code>:''' from <code>/var/tmp</code> itself, as set by Remount Secure. <code>noexec</code> from level 2.
 
+== Remounting does not reach other mount namespaces ==
+
+Changing <code>nosuid</code>, <code>nodev</code> or <code>noexec</code> on an existing mount only applies in the mount namespace where the remount is run. A session that already has its own mount namespace, for example through <code>pam_namespace</code>, keeps the old options. This is the case even if the mount is <code>shared</code> or <code>slave</code>.
+
+Reason: these options belong to each individual mount, and each mount namespace has its own copy of the mount.
+
+{{quotation
+|quote=MS_NODEV, MS_NOEXEC, and MS_NOSUID flags are settable on a per-mount-point basis.
+|source=[https://web.archive.org/web/20261221151719/https://man7.org/linux/man-pages/man2/mount.2.html mount(2)]
+}}
+
+What is propagated between mount namespaces is mounting and unmounting, not a change of options.
+
+{{quotation
+|quote=This feature allows for automatic, controlled propagation of mount(2) and umount(2) events between namespaces
+|source=[https://web.archive.org/web/20261201113419/https://man7.org/linux/man-pages/man7/mount_namespaces.7.html mount_namespaces(7)]
+}}
+
+Tested on Linux 6.18 with util-linux 2.41.5. A directory was mounted <code>noexec</code>, a second mount namespace was created, and then <code>exec</code> was set from the first one. Could a program in that directory be run from the second mount namespace?
+
+{| class="wikitable"
+|+ Effect in an already existing second mount namespace
+! Command run in the first mount namespace !! <code>shared</code> !! <code>slave</code> !! <code>private</code>
+|-
+| <code>mount -o remount,exec</code> || no || no || no
+|-
+| <code>mount -o remount,bind,exec</code> || no || no || no
+|-
+| <code>mount --bind</code>, then <code>mount -o remount,bind,exec</code> || no || no || no
+|-
+| <code>mount -o bind,exec</code> (new mount, single command) || yes || yes || no
+|}
+
+The last row is a new mount, not a remount. It is propagated together with its options, but only if the parent mount in the other mount namespace is <code>shared</code> or <code>slave</code>.
+
+Consequences:
+
+* A privileged helper outside the session cannot loosen or tighten these options for a mount inside the session by remounting it.
+* These options should be set before the session starts. Remount Secure does this at boot. After changing the level, a reboot applies it to all sessions.
+
 = Towards Write-xor-Execute (W^X) =
 
 <code>noexec</code> is a useful building block but is '''not''' write-xor-execute (W^X) on its own. What it does and does not stop was tested, not assumed (reproduced on Linux 6.18 / glibc 2.41; see [[#Reproduction]] below).
