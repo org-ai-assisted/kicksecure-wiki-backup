@@ -1935,9 +1935,9 @@ File:Example.jpg|Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed di
 #** [[Template:Intro]]
 #** {{CustomRepo|Utility.css}}
 #* '''USAGE'''
-#** Normal usage where the text is shown {{CodeSelect|code={{intro{{!}}Your intro text with wikitext and newlines}}}}
-#** '''hidden=true''': Hidden usage where the text is not know. NOTE: The named parameter can be used everywhere as named parameters in Mediawiki do not affect the referencing of unnamed parameters. {{CodeSelect|code={{intro{{!}}hidden=true{{!}}Your intro text with wikitext and newlines}}}}
-#** '''thumb=[wiki-image-name]''': thumb is optinal and gets a name from an image file that is uploaded to the wiki. The thumb will always be hidden not matter if intro is hidden or not. This is because thumb (specifically the thumb for Extension:Popups) is never intended for the user to see. If the page needs a thumb that the user can also see, then the author can insert a regular thumb as these will also work with Extension:Popups. {{CodeSelect|code={{intro{{!}}hidden=true{{!}}thumb=Kicksecure-icon-logo.png{{!}}Your intro text with wikitext and newlines}}}}
+#** Normal usage where the text is shown {{CodeSelect|code=<nowiki>{{intro|Your intro text with wikitext and newlines}}</nowiki>}}
+#** '''hidden=true''': Hidden usage where the text is not know. NOTE: The named parameter can be used everywhere as named parameters in Mediawiki do not affect the referencing of unnamed parameters. {{CodeSelect|code=<nowiki>{{intro|hidden=true|Your intro text with wikitext and newlines}}</nowiki>}}
+#** '''thumb=[wiki-image-name]''': thumb is optinal and gets a name from an image file that is uploaded to the wiki. The thumb will always be hidden not matter if intro is hidden or not. This is because thumb (specifically the thumb for Extension:Popups) is never intended for the user to see. If the page needs a thumb that the user can also see, then the author can insert a regular thumb as these will also work with Extension:Popups. {{CodeSelect|code=<nowiki>{{intro|hidden=true|thumb=Kicksecure-icon-logo.png|Your intro text with wikitext and newlines}}</nowiki>}}
 # [[Template:Intro|'''introLike''']] is a template to use if the style of intro paragraph is desired but it's not actually the function of a page intro
 #* Relevant files
 #** [[Template:IntroLike]]
@@ -2608,13 +2608,11 @@ Section 2 content
 ** '''mode | string, optional''' : Currently only <code>gallery</code> is available as mode. Turns the thumbnail collection into a gallery at ALL sizes. Normally only on smaller mobile devices it is rendered as a gallery
 * '''USAGE'''
 ** This can be easily achieved using the Template ThumbGallery. Simply wrap you thumbs into the template and below 540px display width these thumbnails will become a gallery
-** Example {{CodeSelect|code=
-{{ThumbGallery{{!}}justify=left{{!}}mode=gallery{{!}}
-[[File:Kicksecure-basic-logo.png|thumb|100px|[[Dev/Logo|{{project_name_short}} logo]]|alt=]]
+** Example {{CodeSelect|code=<nowiki>{{ThumbGallery|justify=left|mode=gallery|
+[[File:Kicksecure-basic-logo.png|thumb|100px|[[Dev/Logo|Kicksecure logo]]|alt=]]
 [[File:Debian.png|thumb|100px|Debian logo|alt=]]
 [[File:Linuxkerneltux.png|thumb|100px|Linux logo|alt=]]
-}}
-}}
+}}</nowiki>}}
 * '''Tests''' : [[Dev/wikitest#ThumbGallery_.28Template.29|ThumbGallery (Template)]]
 * Relevant Files
 ** [[Template:ThumbGallery]]
