@@ -59,7 +59,7 @@ Contact {{project_name_short}} Developer Patrick Schleizer.
 
 Contact {{project_name_short}} Developer Patrick Schleizer.
 
-* Read first: [[Reporting_Bugs#Security_Vulnerabilities|Security Vulnerabilities Reporting]]
+* Read first: [[Vulnerability_Reporting_and_Handling_Process|Reporting a Security Vulnerability in {{project_name_short}}]]
 * [[Verify the images|Digital signature (gpg) verification of {{project_name_short}}]] issues are not considered security issues but user support issues. See [[Support]] instead.
 * '''email''': {{Name-email}}
 * [[#Encrypted Communications Policy|OpenPGP]]

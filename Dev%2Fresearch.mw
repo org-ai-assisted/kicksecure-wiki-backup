@@ -15,7 +15,7 @@ This page tracks security research and vulnerability reports contributed by {{pr
 Security issue reports filed at other projects.
 }}
 
-Related: [[Vulnerability_Disclosure_Policy|{{project_name_short}} Vulnerability Disclosure Policy]]
+Related: [[Third-Party_Vulnerability_Disclosure_Policy|{{project_name_short}} Third-Party Vulnerability Disclosure Policy]]
 
 == Public ==
 {{IntroLike|

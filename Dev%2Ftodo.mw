@@ -2449,8 +2449,8 @@ kloak[1895]: WARNING: Could not get Wayland display, will await escape key combo
 * https://github.com/QubesOS/qubes-issues/issues/2238#issuecomment-2692861603
 ** Aaron: Updated.
 
-== review and improve - Vulnerability Disclosure Policy ==
-* [[Vulnerability_Disclosure_Policy|Kicksecure Vulnerability Disclosure Policy]]
+== review and improve - Third-Party Vulnerability Disclosure Policy ==
+* [[Third-Party_Vulnerability_Disclosure_Policy|Kicksecure Third-Party Vulnerability Disclosure Policy]]
 ** Aaron: Reviewed, shared notes in chat.
 
 == kloak wiki review ==
