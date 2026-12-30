@@ -267,9 +267,6 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 *** Example : <code><nowiki>{{CodeSelect|breaklines=true|code=abcdefghijklmnopqrstuvwxyzabc...}}</nowiki></code> renders to {{CodeSelect|breaklines=true|code=abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz}}
 ** '''lang | string, optional, default: bash''' : The language for syntax highlighting: <code>bash</code>, <code>sh</code>, <code>shell</code>, <code>html</code>, <code>markup</code>, <code>shell session</code> or <code>console</code>. <code>none</code> switches it off.
 *** Example : <code><nowiki>{{CodeSelect|code=echo "Hello World"|lang=none}}</nowiki></code> renders to {{CodeSelect|code=echo "Hello World"|lang=none}}
-* '''No effect at present'''
-** '''target''' : A copy button for another element on the page.
-** '''buttonImage''' : Only a copy button, without the code. The code is still shown.
 * Syntax highlighting is done at build time with Pygments and needs no JavaScript.
 * Relevant files
 ** [[Template:CodeSelect]]
@@ -348,7 +345,7 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** '''link | string, optional''' : A URL. The image becomes a link.
 ** '''date | string, optional''' : Date of the donation.
 ** '''message | string, optional''' : Usually a thank you message.
-** '''project | string, optional''' : '''No effect at present'''. Meant to show the card only in the wiki of the named project.
+** '''project | string, optional''' : <code>kicksecure</code> or <code>whonix</code>. Shows the card only in that wiki. Without it the card is shown in both.
 * '''Syntax'''
 ** {{CodeSelect|code={{DonorCard
 {{!}}name=John Doe
@@ -400,8 +397,8 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** '''addToClass | string, optional''' : An additional class which will be added to the class attribute
 ** '''alt | string, optional''' : An alt description for the image
 * '''Example'''
-** Syntax: <code><nowiki>{{#eagerimage:src=...|addToClass=img-height-50|alt=GitHub logo example}}</nowiki></code>
-** Result {{#eagerimage:src=/w/images/a/af/Github-mark.svg.png|addToClass=img-height-50|alt=GitHub logo example}}
+** Syntax: <code><nowiki>{{#eagerimage:src=...|addToClass=img-height-50|alt=Firefox logo example}}</nowiki></code>
+** Result {{#eagerimage:src=/w/images/6/66/Firefox_logo.png|addToClass=img-height-50|alt=Firefox logo example}}
 
 == Expand alternative labels (Technique) ==
 
@@ -753,7 +750,7 @@ Result
 
 <div id="my-anchor-id">'''/// Example reference element with id="my-anchor-id" ///'''</div>
 
-* '''No effect at present''': [[Template:PreventEnhanceHeadlines]], meant to remove the edit links and share menus from the headlines of a page.
+* [[Template:PreventEnhanceHeadlines]] on a page removes the edit links and share menus from all its headlines.
 
 == SiteNotice Info and Donation Banners ==
 
@@ -824,7 +821,6 @@ Result
 * '''No effect at present'''
 ** '''lines''' : Meant to reserve space for 2 to 4 lines of tabs.
 ** The class <code>tcc-indent</code>, meant to indent nested controllers.
-** A section with only a link as content. Meant to turn the tab into that link. The link is shown as content instead.
 * Relevant files
 ** [[Template:Tab]]
 * '''Full example'''
@@ -996,7 +992,7 @@ Section 2 content
 
 * The site works without JavaScript. JavaScript only adds comfort.
 * <code>show-for-nojs-only</code> shows content only when JavaScript is switched off. Example: <code><nowiki><div class="show-for-nojs-only">Text</div></nowiki></code>
-* '''No effect at present''': the classes <code>show-for-js-only</code>, <code>hide-for-nojs-only</code> and <code>hide-for-js-only</code>. The content is always visible.
+* <code>show-for-js-only</code> shows content only when JavaScript is available.
 * In <code>style.css</code>, use <code>html.client-js</code> for users with JavaScript and <code>html:not(.client-js)</code> for users without. The class is set by <code>theme-init.js</code> before the page is painted.
 
 = Development Rules =
