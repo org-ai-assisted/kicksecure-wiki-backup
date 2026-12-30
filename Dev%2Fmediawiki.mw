@@ -1320,9 +1320,7 @@ $ sudo apt "example1"
 ** [[Template:ComingSoon]]
 ** {{CustomRepo|Utility.css}}
 
-Example 1 Syntax {{CodeSelect|code=
-{{Box{{!}}addToClass=coming-soon-badge{{!}}text=text box<br>for coming<br>soon testing}}
-}}
+Example 1 Syntax {{CodeSelect|code=<nowiki>{{Box|addToClass=coming-soon-badge|text=text box<br>for coming<br>soon testing}}</nowiki>}}
 Example 1 Result {{Box|addToClass=coming-soon-badge|text=text box<br>for coming<br>soon testing}}
 Example 2 Syntax <code><nowiki>{{Box|addToClass=position-relative|text={{ComingSoon}}text box<br>for coming<br>soon testing}}</nowiki></code>
 Example 2 Result {{Box|addToClass=position-relative|text={{ComingSoon}}text box<br>for coming<br>soon testing}}
@@ -2477,12 +2475,8 @@ Deprecated upstream? Problem?
 **#* '''NOTE - different numbers''': If there is not the same number of sections in both controllers they will only be synchronized as far as numbers are equal. If you click tab 6 and the other controller only has 3 tabs then the controller with 3 tabs remains unchanged
 **#* '''NOTE - link-tabs''': If a tab is a link tab then clicking it will not change the other controller
 ** Code Examples
-**# '''create the controller''' using Tab template with type controller and content {{CodeSelect|code=
-{{Tab{{!}}type=controller{{!}}content=...}}
-}}
-**# '''Create a sections''' by using Tab template with title and content {{CodeSelect|code=
-{{Tab{{!}}title= ==section1=={{!}}content=Section 1 content}}
-}}
+**# '''create the controller''' using Tab template with type controller and content {{CodeSelect|code=<nowiki>{{Tab|type=controller|content=...}}</nowiki>}}
+**# '''Create a sections''' by using Tab template with title and content {{CodeSelect|code=<nowiki>{{Tab|title= ==section1==|content=Section 1 content}}</nowiki>}}
 ** Further features
 *** '''.tcc-indent CSS class''' : Special CSS class that needs to be added to a controller via <code>"|addToClass=tcc-indent"</code> to take effect. Every tab content controller with this class will have a white border on the left to indent the content. This is especially useful if tab-content-controllers are nested inside each other and the user still needs to realise the different levels
 *** '''Linked to URL hash'''
