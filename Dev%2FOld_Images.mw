@@ -1,0 +1,33 @@
+{{Header}}
+{{Title|title=
+Old Images
+}}
+{{#seo:
+|description=Images that no other page of the {{project_name_short}} wiki shows. Kept because forum posts still show them.
+}}
+{{intro|
+Images that no other page of this wiki shows. Kept because forum posts still show them.
+}}
+= Purpose =
+* The website publishes an image only if a wiki page shows it. This page shows those that only forum posts or the design of the forum use.
+* The web server redirects an old image address, such as <code>/w/images/a/ab/Example.png</code>, to the image published here.
+* Do not remove an image from this page. That breaks the forum posts that show it.
+* When an image is removed from its last other page and a forum post shows it: add it here.
+* Do not use these images for new content. Many show old versions of the software.
+
+= Images =
+<gallery widths=100px heights=100px>
+File:Archive-today-logo-homage.svg.png
+File:End-of-year-blue.jpg
+File:End-of-year-green.jpg
+File:End-of-year-pause.png
+File:End-of-year-play.png
+File:End-of-year-times.png
+File:End-of-year-yellow.jpg
+File:Invidious-logo.png
+File:Video-general-icon.svg.png
+File:Youtube-logo.png
+</gallery>
+
+[[Category:Documentation]]
+{{Footer}}
