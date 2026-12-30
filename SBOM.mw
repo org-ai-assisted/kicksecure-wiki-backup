@@ -31,12 +31,12 @@ SBOMs are created at three levels.
 | Source code
 | what the source code of a package declares
 | no
-| planned location: GitHub repository [https://github.com/Kicksecure/dist-sbom-packages Kicksecure/dist-sbom-packages] ([[#Repository|status]]); can be generated from the source code
+| GitHub repository [https://github.com/Kicksecure/dist-sbom-packages Kicksecure/dist-sbom-packages]; can be generated from the source code
 |-
 | Package
 | one built <code>.deb</code> package
 | not applicable
-| planned location: same GitHub repository as the source code SBOMs ([[#Repository|status]])
+| same GitHub repository as the source code SBOMs
 |-
 | Image
 | all software installed in an image
@@ -85,14 +85,14 @@ The exact versions of the packages that were installed while building a package 
 }}
 
 = Repository =
-Source code SBOMs and package SBOMs are kept together in one git repository. Its expected location is:
+Source code SBOMs and package SBOMs are kept together in one git repository:
 
 https://github.com/Kicksecure/dist-sbom-packages
 
 * It holds the SBOMs of both Kicksecure and Whonix packages.
 * All files are in the top-level folder. Source code SBOMs end in <code>_source.cdx.json</code>, package SBOMs in <code>_&lt;architecture&gt;.cdx.json</code>.
 * The commits are signed.
-* Status: not published yet. The packaging script is prepared to push new SBOMs to this repository after each package build. Until then, the archive exists only locally, on the build machine of the developers.
+* The packaging script pushes new SBOMs to this repository after each package build.
 
 Image SBOMs are not part of this repository. They are published next to the image download, see [[#Image SBOM|Image SBOM]].
 
