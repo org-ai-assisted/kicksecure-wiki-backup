@@ -5735,7 +5735,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 *** load css file via ajax
 *** new crypto icons and more tag
 *** fine tuning + update download button documentation
-** documentation for new ajax method [[Dev/mediawiki#JavaScript_Ajax_Loading_for_special_cases|JavaScript Ajax Loading for special cases]]
+** documentation for new ajax method [[Dev/mediawiki|JavaScript Ajax Loading for special cases]]
 ** new coming soon icon
 ** Tronix payment added to payments page
 
@@ -6036,7 +6036,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 *** the new parameter "project" was introduced
 *** The parameter range was extended with a "dis" value for discreet donors and implemented / styled
 *** and documentation was updated: [[Dev/mediawiki#DonorCard|DonorCard]]
-** New chapter in Documentation [[Dev/mediawiki#Parser_Function_Special_constructions_for_if.2C_ifeq.2C_ifexpr_and_more|Parser Function Special constructions for if, ifeq, ifexpr and more]]
+** New chapter in Documentation [[Dev/mediawiki#Parser_Function_Special_constructions_for_if,_ifeq_and_more|Parser Function Special constructions for if, ifeq, ifexpr and more]]
 ** On [[Testpage_Donors]]
 *** we have a new section for discreet donors with the respective new cards
 *** and we have a new section for testing of the project specific cards
@@ -6069,7 +6069,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 *** Added test to [[Dev/wikitest]]
 *** documentation
 ** Improved hashcontroller with new feature + performance improvement on js client + documentation
-** Documentation for custom scrollbar [[Dev/mediawiki#CustomScollbar|CustomScollbar]]
+** Documentation for custom scrollbar [[Dev/mediawiki#ScrollAutoWrapper|CustomScollbar]]
 
 * 2024-08-24
 ** Footer PUP section discussion
@@ -6079,7 +6079,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 * 2024-08-23
 ** CustomRepo Template created
 *** Replace all occurrences with the new template
-*** documentation [[Dev/mediawiki#CustomRepo_.28Template.29|CustomRepo (Template)]]
+*** documentation [[Dev/mediawiki|CustomRepo (Template)]]
 ** Discussion ToDo
 ** Donor Card message parameter introduced
 *** styling
@@ -6090,7 +6090,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 *** thumbnail table float width correction bugfix (was hidden before, eg on page [[Dev/wikitest]] on top right)
 *** firefox perfect no content shift fixing
 *** strong code reduction (not needed due to unification)
-*** documentation [[Dev/mediawiki#WikitableAutoWrapper_and_ScrollableIndicator|WikitableAutoWrapper and ScrollableIndicator]]
+*** documentation [[Dev/mediawiki#ScrollAutoWrapper|WikitableAutoWrapper and ScrollableIndicator]]
 ** codeSelect
 *** scrollbar solid implementation (works for mobile and desktop)
 *** bugfix buttonimage (was not shown for empty string parameter)
@@ -6161,16 +6161,16 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 ** Evaluation + rejection of keyboard shortcuts idea for editor
 ** Prevention of Firefox's hidden scrollbar behavior research + lib research (overlayscollbars, simplebar, slimbar, minibar, tinyscollbar) + implementation test + rejection documentation
 ** CodeSelect new feature parameter breaklines + multiwiki + documentation + bugfixes in wikitable wrapper occuring
-** Homepages hero image Pagespeed solution documentation [[Dev/mediawiki#Homepage_.28.2Fwiki.2FHomepage.29|Homepage (/wiki/Homepage)]]
+** Homepages hero image Pagespeed solution documentation [[Dev/mediawiki#Homepage|Homepage (/wiki/Homepage)]]
 
 * 2024-08-13
 ** New Editor Button implementation 100%
 *** CSS styling
 *** 3 svg images
-*** documentation + multiwiki + testing [[Dev/mediawiki#EditorAddNewEditButtons|EditorAddNewEditButtons]]
+*** documentation + multiwiki + testing [[Dev/mediawiki|EditorAddNewEditButtons]]
 ** Discussion wikitable wrapper scroll indicator for desktop
 *** implementation top scollbar
-*** documentation [[Dev/mediawiki#WikitableAutoWrapper_and_ScrollableIndicator|WikitableAutoWrapper and ScrollableIndicator]]
+*** documentation [[Dev/mediawiki#ScrollAutoWrapper|WikitableAutoWrapper and ScrollableIndicator]]
 
 * 2024-08-12
 ** Vector Skin Doc Update and rewrite at 3 chapters
@@ -6246,7 +6246,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 *** Improved Homepage styling in general and specifically sliders, unified styling (less code)
 *** Unified hover transform for all slides
 *** Special slider style for dark sections (auto-detect with CSS)
-*** Updated [[Dev/mediawiki#Splide_homepage_sliders]]
+*** Updated [[Dev/mediawiki]]
 
 * 2024-01-31
 ** Trademark Register fine tuning
@@ -6616,7 +6616,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 * 2023-06-08
 ** Reserach TOC Tab Feature
 ** Todo Discussion
-** Created new feature Hash controller, documentation see [[Dev/mediawiki#Hash_Controller]]
+** Created new feature Hash controller, documentation see [[Dev/mediawiki]]
 ** Tab Controller Feature : react to TOC
 ** Tab Controller Feature : write to Hash
 
@@ -6776,7 +6776,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 ** thumbnail content shift research
 ** blockquote css
 ** Google Off template and documentation [[Dev/mediawiki#GoogleOff_Template]]
-** HtmlComment widget and documentation [[Dev/mediawiki#HtmlComment_Widget]]
+** HtmlComment widget and documentation [[Dev/mediawiki]]
 ** FlyinNotificationTestpage and documentation [[Dev/mediawiki#FlyInNotification_Module]]
 
 * 2023-04-25
@@ -6940,7 +6940,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 * 2023-03-07
 ** Bugfix PayViaPayPal + upgrade design
 ** Research image thumb generation mediawiki
-** [[Template:intro]] CSS Firefox fix + upgrade hidden thumbnail thumb parameter + documentation [[Dev/mediawiki#Intro_paragraph]]
+** [[Template:intro]] CSS Firefox fix + upgrade hidden thumbnail thumb parameter + documentation [[Dev/mediawiki#Intro_paragraph_and_IntroLike]]
 ** Donors Wiki page related tasks
 
 * 2023-03-04
@@ -7007,7 +7007,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 *** Text can now again be marked and individually copied
 *** Highlighting of selected card via url hash + extending hidden areas if needed + open modal if available + back button can be used to return from modal
 *** CSS reduction + Firefox fixes
-*** MiniModal upgrades + documentation [[Dev/mediawiki#Mini_Modal]]
+*** MiniModal upgrades + documentation [[Dev/mediawiki]]
 
 * 2023-02-06
 ** Discussion ToDo
@@ -7051,7 +7051,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 * 2023-01-27
 ** push to the mediawiki-extensions-CookieToBodyClass git repository
 ** headscript fail open investigation, research, testing
-** New Feature SiteNotice replacement for DismissableSitenotice + documentation [[Dev/mediawiki#SiteNotice_Donation_Banner]]
+** New Feature SiteNotice replacement for DismissableSitenotice + documentation [[Dev/mediawiki#SiteNotice_Info_and_Donation_Banners]]
 
 * 2023-01-26
 ** Tor Browser noscript optical bug fix + documentation
@@ -7349,11 +7349,11 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 ** Virtualbox and Whonix testing on Ubuntu
 ** Stage Server discussion
 ** Git deploy call
-** Dark Mode Extension Fork + documentation [[Dev/mediawiki#Extension_Dark_Mode_.28Fork.29]]
+** Dark Mode Extension Fork + documentation [[Dev/mediawiki#Dark_Mode]]
 
 * 2022-10-24
 ** Multiwiki/LocalWiki refactoring + documentation
-** EditorMultiwikiNotice new + onion feature + documentation see [[Dev/mediawiki#EditorMultiwikiNotice]]
+** EditorMultiwikiNotice new + onion feature + documentation see [[Dev/mediawiki]]
 ** Whonix wiki old mw-combine quickfix, later revert to stable
 ** Whonix outreach campaign communication
 
@@ -7363,7 +7363,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 
 * 2022-10-22
 ** Mw-combine php notice fix
-** new feature TabContentController js, css, nojs, content shift prevention and documentation [[Dev/mediawiki#Tab_Content_Controller]]
+** new feature TabContentController js, css, nojs, content shift prevention and documentation [[Dev/mediawiki#Tab_Template_/_Tab_Content_Controller]]
 ** Refactoring of [[Template:VirtualBox_Host_Software_Installation]] with TabContentController
 
 * 2022-10-21
@@ -7382,14 +7382,14 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 
 * 2022-10-19
 ** Whonix outreach campaign communication
-** prevent Sitenotice Content Shift banner and documentation, see [[Dev/mediawiki#SiteNotice_Donation_Banner]]
+** prevent Sitenotice Content Shift banner and documentation, see [[Dev/mediawiki#SiteNotice_Info_and_Donation_Banners]]
 ** CodeSelect Image Button Version and documentation, see [[Dev/mediawiki#CodeSelect]]
 ** Multiwiki deploy of new features to Whonix and testing
 
 * 2022-10-15
-** Research on how to prevent content jumps for Sitenotice. New documentation in [[Dev/mediawiki#SiteNotice_Donation_Banner]] under "Sitenotice display cycle"
+** Research on how to prevent content jumps for Sitenotice. New documentation in [[Dev/mediawiki#SiteNotice_Info_and_Donation_Banners]] under "Sitenotice display cycle"
 ** Pageload timing method and pageload url param in {{CustomRepo|MwCombineJsWrapper.js}}
-** Performance testing documentation: [[Dev/mediawiki#Performance_Testing]]
+** Performance testing documentation: [[Dev/mediawiki#Pagespeed_and_Lighthouse]]
 ** Whonix outreach campaign communication
 
 * 2022-10-14
@@ -7410,11 +7410,11 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 ** Kicksecure HP Features + Upgrade 50%
 
 * 2022-10-11
-** new Debug via URL Modal, see [[Dev/mediawiki#Debug-via-url-modal]] + documentation
+** new Debug via URL Modal, see [[Dev/mediawiki]] + documentation
 ** porting to Whonix
 ** mw-combine finalization and dontload options
 ** new {{CustomRepo|MwCombineJsWrapper.js}} for mw-combine. For user transparency
-** Updated Javascript documentation [[Dev/mediawiki#Javascript_specific]]
+** Updated Javascript documentation [[Dev/mediawiki#CSS_and_JavaScript]]
 
 * 2022-10-10
 ** Review outreach storyboard and corrections
@@ -7525,8 +7525,8 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 ** mobile fix for section press
 
 * 2022-08-31
-** Upgraded [[Dev/mediawiki#Mini_Modal]]
-** Upgraded [[Dev/mediawiki#Editor_SaveAndContinue]]
+** Upgraded [[Dev/mediawiki]]
+** Upgraded [[Dev/mediawiki]]
 ** created new Element Col Container see [[Dev/mediawiki#Col_Container]]
 ** Improved Whonix Homepage
 
@@ -7621,14 +7621,14 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 ** Javascript research and development of new include concept with autogenerated JS and CSS
 
 * 2022-07-28
-** [[Dev/mediawiki#Wiki_Js_Loader]] - wikiJsLoader 100%, debug feature and documentation
-** New design and level dependence feature for [[Dev/mediawiki#TOC_Level_Switcher]]
-** [[Dev/mediawiki#Archive_link]] nofollow feature for onion links
-** [[Dev/mediawiki#SearchModal]] was created to outsource the SearchModal from the Header
-** [[Dev/mediawiki#Mini_Modal]] was upgraded with throwing new events
+** [[Dev/mediawiki]] - wikiJsLoader 100%, debug feature and documentation
+** New design and level dependence feature for [[Dev/mediawiki]]
+** [[Dev/mediawiki]] nofollow feature for onion links
+** [[Dev/mediawiki#Search]] was created to outsource the SearchModal from the Header
+** [[Dev/mediawiki]] was upgraded with throwing new events
 
 * 2022-07-27
-** [[Dev/mediawiki#Wiki_Js_Loader]] - wikiJsLoader 95% and documentation
+** [[Dev/mediawiki]] - wikiJsLoader 95% and documentation
 
 * 2022-07-26
 ** Fix [[Template:Box]] and [[Template:Mbox]] if-clauses
@@ -7653,7 +7653,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 
 * 2021-07-20
 ** Fix EditorAutoBackup all buttons working
-** Fix and document Revision Bottom bar, see [[Dev/mediawiki#MediaWiki_limitations]]
+** Fix and document Revision Bottom bar, see [[Dev/mediawiki]]
 
 * 2022-07-18
 ** restructuring of [[Dev/mediawiki]] finalization
@@ -7750,7 +7750,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 ** fixed: header overlaps direct links
 ** Expand/Collapse All button beautified, improved functionality and Javascript rewritten
 ** beautified: [[Documentation]], [[Advanced Documentation]] and [[Design]]
-** introduced: class "use-3-columns" and subclass "keep-together" [[Dev/mediawiki#class_use-3-columns]]
+** introduced: class "use-3-columns" and subclass "keep-together" [[Dev/mediawiki#Columns:_use-2-columns,_use-3-columns]]
 
 * 2022-02-28
 ** improved [[Template:Box]] and [[Template:Mbox]], see [[Dev/mediawiki#Box_and_MBox]]
@@ -7787,7 +7787,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 ** Php Notice Undefined Index fixes
 
 * 2022-02-12
-** realization PayPal module, see [[Dev/mediawiki#PayViaPaypal_module]]
+** realization PayPal module, see [[Dev/mediawiki]]
 
 * 2022-02-11
 ** donation panel Nojs solution
@@ -7798,7 +7798,7 @@ Kloak development. Reported changes and suggested merging them into Whonix's klo
 ** improved donation panel
 
 * 2022-02-09
-** new NoJS classes available: [[Dev/mediawiki#NoJS-Only_classes]]
+** new NoJS classes available: [[Dev/mediawiki#NoJS_classes]]
 
 * 2022-02-08
 ** donation panel crypto section finished

@@ -2,7 +2,7 @@
 {{title|
 title=Archive of Documentation for {{project_name_long}} Wiki Devs
 }}
-{{#seo:may
+{{#seo:
 |description=Old tasks, rejected features
 }}
 {{devwiki}}
@@ -51,7 +51,7 @@ Patrick:
 * SVGs were created
 * Indent buttons were added to the editor
 * Functionality was added and file was cleanup up
-* Documentation here [[Dev/mediawiki#EditorAddNewEditButtons|EditorAddNewEditButtons]]
+* Documentation here [[Dev/mediawiki|EditorAddNewEditButtons]]
 * The document can now be indented left/right with either two spaces, bullet *, hash #
 
 Closed on 2026-05-08
@@ -167,7 +167,7 @@ Patrick:
 ** Semi-blocking means that even in those 1000ms the user can interact with the page nicely because the browser "breathes" between the different scripts loads (work of yesterday) which was not the case before
 ** There are not many drawbacks. The page gradually enriches, but as we focussed on preventing content shift before the content does not shift but only changes slightly in appearance
 ** The only drawback is that currently the timing check is not very meaningful anymore, because it cannot account for the scripts anymore that are individually async
-* Documentation here: [[Dev/mediawiki#Wiki_Load_Cascade_:_HTML.2C_CSS.2C_Javascript|Wiki Load Cascade&nbsp;: HTML, CSS, Javascript]]
+* Documentation here: [[Dev/mediawiki|Wiki Load Cascade&nbsp;: HTML, CSS, Javascript]]
 * '''Todo Admin'''
 ** Check if everything is satisfactory
 ** Should something be done about the now inaccurate timing checks? - Dev could come up with something prob. in about 1-2 hours
@@ -179,7 +179,7 @@ Patrick:
 * DONE
 * Page loading was greatly improved
 * page loading now outputs when the measuring starts and then outputs a detailled report when all expectedEvents are done
-* For more details read updated documentation [[Dev/mediawiki#Performance_Testing|Performance Testing]]
+* For more details read updated documentation [[Dev/mediawiki#Pagespeed_and_Lighthouse|Performance Testing]]
 
 == Instant page download button bug (2024-10-08) ==
 
@@ -816,7 +816,7 @@ update #2:
 
 * question: Does this bug happen with MediaWiki upstream?
 ** If yes: todo: Please write a mediawiki bug report draft that EDIT buttons are indexed and this should be prevented by using something similar to our [[Template:GoogleOff]] (the div tags, not the template).
-** If no: Is this caused by our [[Dev/mediawiki#EnhanceHeadlines|EnhanceHeadlines]]?
+** If no: Is this caused by our [[Dev/mediawiki#Share_Tooltip|EnhanceHeadlines]]?
 
 '''DEV'''
 * As discussed with admin in chat this is a bug that is reproducible in mediawiki also. Google search <code>site:mediawiki.org "Enabling and disabling section links"</code>. There you will find the superfluous "edit" too in the search results
@@ -1194,7 +1194,7 @@ todo:
 * Patrick: Please try using on the homepage.
 
 '''DEV'''
-* Documentation was transfered and adapted for our main documentation [[Dev/mediawiki#SVG_hero_image_preview_creation_with_library_primitive|SVG hero image preview creation with library primitive]]
+* Documentation was transfered and adapted for our main documentation [[Dev/mediawiki|SVG hero image preview creation with library primitive]]
 * New hero image for Whonix and for Kicksecure were created and both are used to replace the old image
 * Note, the preview image in Mediawiki (it's a rendered PNG, e. g. https://www.whonix.org/wiki/File:HP-Hero-image-svg-preview.svg) does look less good than the real image https://www.whonix.org/w/images/a/a5/HP-Hero-image-svg-preview.svg which will be used. So always check real image when dealing with SVG in Mediawiki
 * Dev wanted to save at least 90% against the real hero image, so mode "rect" was chosen to save filesize
@@ -1412,7 +1412,7 @@ The following features are RETIRED
 * '''This feature is retired and replaced by a global setting for all content images'''
 * Content images is a term for images used in the content produced. These images usually occur between text, paragraphs, headlines. Sometimes these images can become too large for small display sizes
 * For images which are expected to be too large for some displays, this wrapper template is ideal. Images inside this wrapper will have max-width:100% and height:auto;
-* '''NOTE''' : Thumbnails DO NOT need to be wrapped in ContentImage, because they already have a max-width of 100%, read more here: [[Dev/mediawiki#Responsive_Thumbnails]]
+* '''NOTE''' : Thumbnails DO NOT need to be wrapped in ContentImage, because they already have a max-width of 100%, read more here: [[Dev/mediawiki#Images,_Files_and_usage_of_thumb]]
 * '''USAGE'''
 ** Simply wrap any image that you suspect could be oversize in this wrapper
 ** Parameter

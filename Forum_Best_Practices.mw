@@ -152,7 +152,7 @@ One exception to this recommendation may be threads that are already several yea
 {{Anchor|Clean Mediawiki Links}}
 == Clean MediaWiki Links ==
 
-Please do not posts links such as <code>{{ExtLink|icons=none|1=https://www.{{project_clearnet}}/w/index.php?title=Documentation&stable=0s}}</code>. This happens when a forum user shares a link to a page that was edited. These links are undesirable because it is interpreted as a [[Dev/mediawiki#MediaWiki_Clean_vs_Unclean_Links|bug (or strange feature) by a MediaWiki extension]]. Instead, post 'clean' links like <code>{{ExtLink|icons=none|1=https://www.{{project_clearnet}}/wiki/Documentation}}</code>. To switch from the 'bad' link to the 'good' link, click the "Page" button on the top left of the screen twice.
+Please do not posts links such as <code>{{ExtLink|icons=none|1=https://www.{{project_clearnet}}/w/index.php?title=Documentation&stable=0s}}</code>. Links of this form are from an older version of the wiki and no longer work. Instead, post 'clean' links like <code>{{ExtLink|icons=none|1=https://www.{{project_clearnet}}/wiki/Documentation}}</code>.
 
 == Clickable Quotes ==
 

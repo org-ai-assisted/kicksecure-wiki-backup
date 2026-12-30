@@ -427,7 +427,7 @@ Or simply have a look at the mediawiki markup for the following example.
 Exec=cat file {{!}} grep something
 }}
 
-related: [[Dev/mediawiki#New_Vector_Skin_and_Skin_Preferences|CodeSelect implementation source code documentation]]
+related: [[Dev/mediawiki#CodeSelect|CodeSelect documentation]]
 
 = pre tag with white spaces =
 

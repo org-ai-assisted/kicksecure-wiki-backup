@@ -16,19 +16,7 @@ This wiki needs performance testing in regular intervals to guarantee optimal pe
 * The date format is usually YYMMDD.HHMM
 * New tests can be added in their respective new chapters (headlines)
 * Use the TOC to navigate to the different tests
-* For implementation details see [[Dev/mediawiki#Performance_Testing]]
-
-= Currently unused testing options =
-
-== ?debug=true ==
-
-* Every page on the wiki can be called with the url parameter ?debug=true
-* This changes how page is loaded. And scripts and CSS are not compressed
-
-== ?dontload=... ==
-
-* Every page can also use the url parameter dontload
-* You can find the complete documentation [[Dev/mediawiki#Debug-via-url-modal|for this here]]
+* For implementation details see [[Dev/mediawiki#Pagespeed and Lighthouse]]
 
 = Actual Test Sets =
 
