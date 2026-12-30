@@ -424,15 +424,19 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 * '''Parameters'''
 ** '''1 (anonymous) | string, mandatory''' : The URL of the link. If the URL is built with other templates, write <code>|1=...</code>.
 ** '''text | string, optional''' : The link text. The default is the URL.
-** '''icons | string, optional''' : Name of a brand icon to show.
-* '''No effect at present'''
-** Further URLs (parameters 2 to 10), meant for icon links to archives and onion addresses. Only the first URL is used.
-** <code>icons=none</code> , meant for a link without any icon.
+** '''2 to 10 (anonymous) | string, optional''' : Further URLs of the same content. Each becomes an icon link behind the text link. The icon shows the kind: onion address, archive.org, archive.today, a known website or another address.
+** '''icons | string, optional''' : Name of a brand icon to show in front of the link. <code>none</code> creates only the text link, without any icon.
+* An archive or onion address that is given replaces the icon that would be added automatically.
 * Example {{CodeSelect|code=
 {{ExtLink
-{{!}}text=Whonix Clearnet
-{{!}}https://www.whonix.org
-}}}}
+{{!}}text=Tor Project
+{{!}}https://www.torproject.org/
+{{!}}http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion/
+}}}} renders to {{ExtLink
+|text=Tor Project
+|https://www.torproject.org/
+|http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion/
+}}
 * More examples: [[Dev/wikitest#ExtLink_.28Template.29|ExtLink (Template)]]
 * Relevant files
 ** [[Template:ExtLink]]
@@ -810,6 +814,7 @@ Result
 * '''Parameters for the controller'''
 ** '''type | mandatory''' : <code>controller</code>
 ** '''content | mandatory''' : The sections, nothing else.
+** '''linkid | optional''' : Any name. Controllers on the page with the same name switch together, by the number of the tab. A controller that has no tab with this number does not change.
 * '''Parameters for a section'''
 ** '''title | mandatory''' : A headline in wikitext, with a level that fits the page.
 ** '''content | mandatory''' : The content.
@@ -817,7 +822,6 @@ Result
 ** '''image | optional''' : A small image in front of the title, for example <code><nowiki>[[File:my-image.png|alt=My image alt text|50px]]</nowiki></code>. Always add the alt parameter.
 * '''addToClass''' adds CSS classes to a controller or a section.
 * '''No effect at present'''
-** '''linkid''' : Meant to switch several controllers together.
 ** '''lines''' : Meant to reserve space for 2 to 4 lines of tabs.
 ** The class <code>tcc-indent</code>, meant to indent nested controllers.
 ** A section with only a link as content. Meant to turn the tab into that link. The link is shown as content instead.

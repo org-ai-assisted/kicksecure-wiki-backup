@@ -305,13 +305,12 @@ upstream bug reports:
 #* Result: [https://web.archive.org/web/https://www.kicksecure.com this link]
 # Technical Background:
 #* This is not based on any wiki template.
-#* This is thanks to [https://github.com/adrelanos/mediawiki-link-to-archive link-to-archive] MediaWiki Extension.
+#* The static site generator adds the archive icon. See [[Dev/mediawiki#External Links|External Links]].
 #* This is the simplest and most common way for wiki editors to write most links.
 
 == Manual External links (archived, onion or plain) ==
 * Technical Background:
 ** This is based on our wiki [[Template:ExtLink]]. (Source code documentation under [[Dev/mediawiki#ExtLink_.28Template.29|ExtLink (Template)]])
-** No MediaWiki extension is involved.
 ** This is for special links, i.e. links which might be archived only (no more clearnet version available), onion only (no clearnet version available) or for links which should not automatically add a link  icon to the web archive. Used for example in special places (header, footer) or for stylistic reasons.
 
 === Use case : plain external link, no icons ===
