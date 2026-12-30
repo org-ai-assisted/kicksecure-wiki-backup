@@ -221,7 +221,7 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** <code>|icon=</code> : A FontAwesome icon instead of an image. Give only the class names, for example <code>fa-solid fa-info</code>, optionally with one of the [[#Color schemes]]. If image and icon are both given, the icon is used.
 ** <code>|type=</code> : The type of the notice.
 * Examples: [[Dev/wikitest#mbox_test|mbox test]]
-* '''No effect at present''': the classes <code>ib-dark</code> (darker background) and <code>ib-for-thumb</code> (own line next to a thumbnail on small screens).
+* '''No effect at present''': the classes <code>ib-dark</code> (darker background) and <code>ib-for-thumb</code>. The second one is not needed: next to a thumbnail a box becomes narrower, and on phones it moves below the thumbnail.
 
 {{CodeSelect|code=
 {{mbox
@@ -288,6 +288,7 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 }}
 * The long form is <code><nowiki><div class="mw-collapsible mw-collapsed">Title<div class="mw-collapsible-content">...</div></div></nowiki></code>.
 * Both become an HTML <code>details</code> element, so they work without JavaScript.
+* Do not put this template into a list item. The list ends in the middle of the box, and the HTML is broken.
 * '''Tests''': [[Dev/wikitest#Collapsible_Template|Collapsible Template]]
 * Relevant files
 ** [[Template:Collapsible]]
@@ -669,7 +670,7 @@ Example Navigation Title
 == Newline (Template) ==
 
 * Outputs a line break as the HTML entity <code>&amp;#10;</code>. This is a real newline character, not a <code><nowiki><br></nowiki></code>.
-* It was made for line breaks inside a template in a list, for example <code><nowiki>* {{PreBox|abc{{Newline}}def}}</nowiki></code>. According to the code of the generator, a plain line break works there too.
+* It was made for line breaks inside a template in a list, for example <code><nowiki>* {{PreBox|abc{{Newline}}def}}</nowiki></code>. A plain line break works there too, so this template is not needed.
 * Relevant files
 ** [[Template:Newline]]
 
@@ -849,6 +850,7 @@ Section 2 content
 == TableExpandModal and Button ==
 
 * A table with a caption (<code>|+</code>) gets a button that opens a copy of the table in a large dialog. It needs JavaScript.
+* A click on a footnote in the dialog closes it and shows the footnote on the page.
 * Examples : [[Dev/wikitest#TableExpandModal_and_Button|TableExpandModal and Button (Wikitest)]]
 
 == ThumbGallery ==
@@ -1053,7 +1055,7 @@ Show the metadata of a file:
 mat2 --show file-name
 }}
 
-Remove it. This creates a new file with <code>.cleaned</code> in its name. '''Caution: This might reduce the quality or break an SVG image.'''
+Remove it. This creates a new file with <code>.cleaned</code> in its name. '''Caution: This might reduce the quality. Do not use it for SVG images''': the result can be an empty image, also with <code>--lightweight</code>, or a larger file.
 
 {{CodeSelect|code=
 mat2 file-name
@@ -1095,9 +1097,9 @@ scour --enable-viewboxing --enable-id-stripping --enable-comment-stripping --sho
 ==== SVG Optimizations - svgo ====
 '''info:'''
 
-SVG Optimizer is a (Node.js-based) tool for optimizing SVG vector graphics files.
+SVGO is a tool for optimizing SVG vector graphics files: https://github.com/svg/svgo
 
-https://github.com/svg/svgo
+Oh My SVG is a graphical program that uses it. It has no command line.
 
 '''install:'''
 
@@ -1113,7 +1115,7 @@ flatpak run re.sonny.OhMySVG
 
 '''usage:'''
 
-https://github.com/svg/svgo#cli-usage
+Open the SVG file. The program shows the result and the new size. Choose what to remove, then press "Save As...".
 
 == Stage / Staging Server Testing ==
 
@@ -1141,7 +1143,8 @@ https://github.com/svg/svgo#cli-usage
 == BIMI Images ==
 
 * BIMI is a standard to show a logo next to an email.
-* '''Note''': the build does not publish SVG files that no page uses. A BIMI logo in the source repository is therefore not available on the website at present.
+* The address of the logo is in the DNS: {{CodeSelect|code=dig +short TXT default._bimi.{{project_clearnet}}}}
+* '''Does not work at present''': the address in the DNS is one of the former MediaWiki and does not exist any more. The build does not publish SVG files that no page uses, so the logo in the source repository is not available on the website either.
 * Resources:
 ** best resource: https://bimigroup.org/creating-bimi-svg-logo-files/
 ** image requirements: https://bimigroup.org/bimi-images-and-resolutions/
@@ -1219,19 +1222,10 @@ Instructions to create a BIMI logo from an Inkscape SVG
 * We strive to reach close to perfect scores for the most important pages of this wiki
 * Each full deploy runs Lighthouse (<code>lighthouse-gate.sh</code>) and checks the size of the pages (<code>check-weight-budget.py</code>) and layout shifts (<code>check-cls.py</code>).
 
-== Error "Links are not crawlable" ==
-
-* A wiki link to the page it is on, for example in a [[#Mini Navigation|Mini Navigation]], is rendered without an address, because it leads nowhere. Lighthouse can report this.
-* These links come from the generator (<code>links.py</code>).
-
 == Error "Links rely on color to be distinguishable." ==
 
 * A link inside a text must differ from the text by more than its color.
 * Options: underline, a different font weight, font style or font size.
-
-== Error "Failed to load resource: net::ERR_ACCESS_DENIED" ==
-
-* This was seen on Pagespeed only, never with a local Lighthouse. The cause is not known, and it is not confirmed whether it still happens.
 
 == Pagespeed "Reduce unused CSS" ==
 
