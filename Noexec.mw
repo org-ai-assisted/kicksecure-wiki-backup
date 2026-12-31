@@ -17,7 +17,7 @@ We are preparing to enhance system security by mounting important directories, s
 * <code>nodev</code>
 * <code>nosuid</code>
 
-These options are designed to prevent the execution of binaries and scripts within these directories, reducing the risk of unauthorized or malicious code execution.
+With <code>noexec</code>, programs and scripts in these directories cannot be started directly. This raises the bar, but it does not stop all code execution. For example, <code>bash script.sh</code> still works. See [[Dev/remount-secure#Threat Model|Threat Model]] and [[Dev/remount-secure#Towards Write-xor-Execute (W^X)|what <code>noexec</code> does and does not stop]].
 
 === Restricting Compiler and Interpreter Access ===
 [[File:Complimit-hp-promo.jpg|thumb|alt=]]
@@ -29,7 +29,7 @@ While these measures will provide greater security, they may affect advanced use
 === Configuration ===
 <u>Version:</u> This describes <code>security-misc-shared</code> versions newer than <code>3:54.3-1</code>. As of December 2026, no such version has been released yet. In earlier versions, <code>remount-secure</code> is disabled by default.
 
-Secure mount options are applied at boot by the <code>remount-secure</code> service from the [[security-misc]] package. It remounts directories at runtime and requires '''no <code>/etc/fstab</code> changes''', so it behaves the same on Qubes and non-Qubes.
+Secure mount options are applied at boot by the <code>remount-secure</code> service from the [[security-misc]] package. It remounts directories at runtime and requires '''no <code>/etc/fstab</code> changes'''. The levels are the same on Qubes and non-Qubes. On Qubes, two more directories are handled: <code>/rw/home</code> and <code>/run/qubes-rpc</code>. See [[Dev/remount-secure#Qubes OS|Qubes OS]].
 
 By default (level 3, highest) <code>nosuid</code> and <code>nodev</code> are applied wherever applicable, and <code>noexec</code> is applied to directories that should never execute code: structural directories (<code>/boot</code>, <code>/boot/efi</code>, <code>/dev</code>, <code>/proc</code>, <code>/sys</code>, <code>/var/log</code>), most data directories (<code>/run</code>, <code>/tmp</code>, <code>/dev/shm</code>, <code>/var/tmp</code>, <code>/var/cache</code>, <code>/srv</code>, <code>/media</code>, <code>/mnt</code>), and the home directories (<code>/home</code>, <code>/root</code>). <code>/var</code> keeps exec because <code>dpkg</code> runs package maintainer scripts from <code>/var/lib/dpkg/info</code>; <code>/</code>, <code>/usr</code>, <code>/etc</code> and <code>/opt</code> keep exec too.
 
@@ -78,6 +78,8 @@ The full per-directory policy:
 |-
 | <code>/home</code> || yes || yes || no || no || yes
 |-
+| <code>/rw/home</code> (Qubes only) <ref name="rw-home">In Qubes OS, <code>/home</code> is a bind mount of <code>/rw/home</code>: the same files at a second path. Mount options belong to a mount, so both paths need them.</ref> || yes || yes || no || no || yes
+|-
 | <code>/root</code> || yes || yes || no || no || yes
 |-
 | <code>/var</code> <ref name="var-exec">Keeps <code>exec</code>: <code>dpkg</code> runs package maintainer scripts from <code>/var/lib/dpkg/info</code>.</ref> || yes || yes || no || no || no
@@ -89,7 +91,7 @@ The full per-directory policy:
 | <code>/opt</code> <ref name="opt-exec">Keeps <code>exec</code>: optional software (for example Firefox installed from a tarball) is placed here.</ref> || yes || yes || no || no || no
 |}
 
-The root filesystem <code>/</code> is not remounted.
+The root filesystem <code>/</code> is not remounted. A separate mount below a listed directory, for example an additional disk, keeps its own mount options.
 
 ==== Change the Level ====
 For example, level <code>2</code> keeps the hardening but allows execution in <code>/home</code> and <code>/root</code>.
@@ -119,7 +121,7 @@ remount-secure --print-effective-level
 * <code>--set-level</code> writes <code>/etc/remount-secure.d/40_managed.conf</code>.
 * For manual configuration, create a file such as <code>/etc/remount-secure.d/50_user.conf</code> with the line <code>remount_secure_level=2</code>. Files in <code>/usr/local/etc/remount-secure.d</code> are read too. The file name must end with <code>.conf</code>. Later files win.
 * To disable <code>remount-secure</code> for a single boot, add <code>noremountsecure</code> to the kernel command line. See [[Grub#Temporary_Kernel_Boot_Parameter_Change|Temporary Kernel Boot Parameter Change]].
-* [[systemcheck]] shows the level in effect and warns if a directory lacks an expected mount option.
+* [[systemcheck]] shows the level in effect and warns if a directory in the table above lacks an expected mount option. It does not look at other directories or at mounts below the listed ones.
 
 == Integration with Security Initiatives ==
 These security improvements are integral to our broader security strategy, including:
@@ -144,6 +146,15 @@ For further details on these security measures and discussions around them, refe
 * [https://forums.whonix.org/t/re-mount-home-and-other-with-noexec-and-nosuid-among-other-useful-mount-options-for-better-security/7707 Discussion on Secure Mount Options]
 
 = Workarounds =
+== Permission denied ==
+Starting a program or script from the home directory fails with <code>Permission denied</code>, although the file is executable. This is expected at level 3. It affects, for example, AppImages, programs unpacked from an archive, <code>~/bin</code>, <code>~/.local/bin</code>, Python virtual environments and self-compiled programs.
+
+Options, the most secure first:
+
+* '''Scripts:''' start them with their interpreter, for example <code>bash script.sh</code> or <code>python3 script.py</code>.
+* '''Trusted programs:''' let an administrator install them to <code>/usr/local/bin</code> or <code>/opt</code>. Accounts can start programs there but cannot change them. In a Qubes App Qube, <code>/usr/local</code> is persistent and <code>/opt</code> is not.
+* '''Development or many such programs:''' use level 2, which allows execution in <code>/home</code> and <code>/root</code>. See [[#Change the Level]].
+
 == flatpak ==
 Could be configured to use a different directory https://docs.flatpak.org/en/latest/tips-and-tricks.html#adding-a-custom-installation
 

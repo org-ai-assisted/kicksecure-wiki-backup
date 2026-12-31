@@ -11,7 +11,7 @@ Secure Mount Options for better Security Hardening / /etc/fstab modifications by
 
 Considering the most maintainable, stable solution. See also [[Dev/maintainability]] and [[Stable Version User Experience]].
 
-'''Status:''' The chosen mechanism is <code>remount-secure</code>: a single systemd oneshot that remounts directories securely at boot (see [[#Default Mount Option Policy]], [[#Relationship to pam_namespace]] and [[#Towards Write-xor-Execute (W^X)]]). It touches no <code>/etc/fstab</code>, so it covers Qubes and non-Qubes uniformly. No generator and no second mechanism are used, to avoid competing mount operations. The alternative approaches enumerated below are retained for design rationale.
+'''Status:''' The chosen mechanism is <code>remount-secure</code>: a single systemd oneshot that remounts directories securely at boot (see [[#Default Mount Option Policy]], [[#Relationship to pam_namespace]] and [[#Towards Write-xor-Execute (W^X)]]). It touches no <code>/etc/fstab</code>, so the same mechanism works on Qubes and non-Qubes. Qubes needs additional paths, see [[#Qubes OS]]. No generator and no second mechanism are used, to avoid competing mount operations. The alternative approaches enumerated below are retained for design rationale.
 
 See also:
 
@@ -317,13 +317,70 @@ Defaults (maximum hardening):
 
 Implementation:
 
-* A single systemd oneshot remounts at runtime; no <code>/etc/fstab</code> changes, so Qubes and non-Qubes are covered uniformly.
-* Uses <code>rbind</code> so a directory's submounts are preserved (a plain bind would hide them).
+* A single systemd oneshot remounts at runtime; no <code>/etc/fstab</code> changes. The same mechanism works on Qubes and non-Qubes; Qubes needs additional paths, see [[#Qubes OS]].
+* Uses <code>rbind</code> so a directory's submounts are preserved (a plain bind would hide them). Submounts keep their own mount options: a separate mount below <code>/srv</code> does not get <code>noexec</code> from <code>/srv</code>.
 * <code>remount_secure_level</code> (0 to 3) in <code>/etc/remount-secure.d/*.conf</code> or <code>/usr/local/etc/remount-secure.d/*.conf</code> selects the level; default is 3 (highest). <code>remount-secure --set-level</code> writes <code>/etc/remount-secure.d/40_managed.conf</code>.
 * The kernel parameter <code>noremountsecure</code> disables it for one boot.
 * Enabled by default.
-* <code>remount-secure --check</code> compares the mounts with the policy and changes nothing. [[systemcheck]] uses it.
+* <code>remount-secure --check</code> compares the mounts with the policy and changes nothing. [[systemcheck]] uses it. It only looks at the directories of the policy. It cannot find a directory that is missing in the policy, a submount, or a second path to the same files. The dist-ai tests cover that: an unprivileged account searches for all directories that it can write to and tries to start a program there.
 * Future: a daemon mode could additionally harden filesystems attached at runtime (removable media). For removable media, configuring UDisks2 mount options at mount time avoids a remount race.
+
+= Threat Model =
+In scope: malware or an attacker with the rights of an account that is not root.
+
+Out of scope: root. Root can change all mount options.
+
+What the options are worth against such an attacker:
+
+* '''<code>nosuid</code> and <code>nodev</code>''' are additional protection. Only root can create <code>setuid</code> root programs and device nodes, but an attacker who was root once could leave them in a home directory to become root again later.
+* '''<code>noexec</code>''' raises the bar. It stops programs that are downloaded and started directly. It is not a security boundary: an account that starts its own files gains no rights that it did not have. A gap in <code>noexec</code> is therefore a bug, but not a vulnerability.
+
+Known ways around <code>noexec</code> without root:
+
+* Interpreters, and executable memory. See [[#Towards Write-xor-Execute (W^X)]].
+* '''User namespaces.''' An account can create a user and mount namespace of its own, mount a new <code>tmpfs</code> there without <code>noexec</code>, and start programs from it. Tested on Linux 6.18. This is not restricted for the sake of <code>noexec</code>: Flatpak and other software need user namespaces for sandboxing, and the other ways would remain. [[security-misc]] contains the settings to disable them, commented out.
+
+Consequence for the policy: a directory needs <code>noexec</code> if an account can write to it. A directory that only root can write to does not need it.
+
+= Qubes OS =
+In an App Qube, <code>/rw</code> is the private volume. Parts of it are visible at a second path through bind mounts. Mount options belong to a mount, not to a file, so each path has its own.
+
+{| class="wikitable"
+|+ Directories below <code>/rw</code>
+! Directory !! Also visible at !! Who can write !! Handled by <code>remount-secure</code>
+|-
+| <code>/rw/home</code> || <code>/home</code> || each account, in its home directory || yes, same options as <code>/home</code>
+|-
+| <code>/rw/usrlocal</code> || <code>/usr/local</code> || root || no, contains programs installed by the administrator
+|-
+| <code>/rw/config</code> || - || root || no, must stay executable
+|-
+| <code>/rw/bind-dirs</code> || the directories configured with bind-dirs || root, unless a configured directory allows more || no
+|}
+
+* '''<code>/rw/home</code>:''' if only <code>/home</code> had <code>noexec</code>, a program in <code>/home/user</code> could still be started as <code>/rw/home/user/program</code>. Tested in an App Qube, in a mount namespace of its own: both paths are denied at level 3. Not tested yet: a boot of an App Qube with the <code>remount-secure</code> service enabled.
+* '''<code>/rw/config</code>:''' Qubes OS starts <code>rc.local</code> and <code>qubes-firewall-user-script</code> from here only if they are executable. With <code>noexec</code>, it would skip them without an error message. Based on the source code of <code>qubes-core-agent-linux</code>, not tested.
+* '''<code>/rw</code> as a whole''' is not mounted <code>noexec</code> for these reasons. It would gain nothing, because only root can write to the rest.
+* '''bind-dirs:''' are submounts. A configured directory below <code>/srv</code>, for example, keeps the options of <code>/rw</code>, not those of <code>/srv</code>.
+* '''<code>/run/qubes-rpc</code>''' keeps exec. Programs that answer or deny qrexec calls are started from there.
+
+Qubes OS itself mounts <code>/rw</code> with <code>nosuid</code> and <code>nodev</code>, but not with <code>noexec</code>. This is a deliberate decision by the Qubes OS developers:
+
+{{quotation
+|quote=I'm fine with mounting /home with <code>nosuid</code> + <code>nodev</code> by default. But <code>noexec</code> doesn't belong to default config - will break too many legitimate use cases.
+|source=[https://github.com/QubesOS/qubes-issues/issues/5263#issuecomment-524618326 Mount /rw and /home with nosuid + nodev]
+|author=marmarek
+|role=Qubes OS
+}}
+
+{{quotation
+|quote=Anyway, <code>noexec</code> doesn't give you that much unless you do that in every user-writable location.
+|source=[https://github.com/QubesOS/qubes-issues/issues/5329#issuecomment-532706901 mount /tmp /var/tmp /dev/shm with nodev nosuid]
+|author=marmarek
+|role=Qubes OS
+}}
+
+{{project_name_short}} decides differently for the first point, with level 2 as an easy opt-out, and agrees with the second one: this is why <code>/rw/home</code> is covered.
 
 = Relationship to pam_namespace =
 
