@@ -1137,7 +1137,15 @@ Open the SVG file. The program shows the result and the new size. Choose what to
 
 * BIMI is a standard to show a logo next to an email.
 * The address of the logo is in the DNS: {{CodeSelect|code=dig +short TXT default._bimi.{{project_clearnet}}}}
-* '''Does not work at present''': the address in the DNS is one of the former MediaWiki and does not exist any more. The build does not publish SVG files that no page uses, so the logo in the source repository is not available on the website either.
+* The build publishes the logo at the fixed address <code>https://www.{{project_clearnet}}/bimi-logo.svg</code>, unchanged. The source file is set in the generator, <code>bimi_logo</code> in <code>mwstatic/chrome.py</code>:
+** Kicksecure: <code>Kicksecure-image-bimi-converted.svg</code>
+** Whonix: <code>Whonix-logo-standard-bimi.svg</code>
+* The DNS record must be: {{CodeSelect|code=v=BIMI1; l=https://www.{{project_clearnet}}/bimi-logo.svg; a=;}}
+* <code>a=</code> is the address of a certificate for the logo. We have none, so the logo appears only at some email providers:
+** [https://senders.yahooinc.com/bimi/ Yahoo and AOL] do not require a certificate. They show the logo only for bulk mail.
+** [https://knowledge.workspace.google.com/admin/security/set-up-bimi Gmail] requires a Verified Mark Certificate (VMC) or a Common Mark Certificate (CMC).
+** [https://developer.apple.com/support/bimi/ Apple Mail] shows the logo only if the email provider verified such a certificate.
+* The DNS also needs a DMARC policy of <code>quarantine</code> or <code>reject</code>.
 * Resources:
 ** best resource: https://bimigroup.org/creating-bimi-svg-logo-files/
 ** image requirements: https://bimigroup.org/bimi-images-and-resolutions/
