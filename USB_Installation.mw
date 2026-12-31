@@ -16,8 +16,7 @@ Installation of {{project_name_long}} on a USB
 
 '''{{project_name_short}} can be easily and comfortably booted and used from a USB data stick'''. No need to install it on your hard drive. Once {{project_name_short}} has been flashed to a USB data stick, simply plug in the stick, boot {{project_name_short}}, and you are ready to work with {{project_name_short}} for tasks that require robust security. '''There are two options available.'''
 
-{{#iconbulletlist:addClass=margin-v-25
-|fontSize=16px
+{{#iconbulletlist:fontSize=16px
 |item=fa-solid fa-a cs-blue,<b>A <u>non-persistent (live)</u> USB operating system</b> that forgets all user-created data after shutdown.
 |item=fa-solid fa-b cs-green,<b>A <u>persistent</u> USB operating system</b> which saves your data on the USB drive itself.
 }}
@@ -32,8 +31,7 @@ The following options are available for {{project_name_short}} on USB.
 |text=
 '''Note:'''
 
-{{#iconbulletlist:addClass=margin-v-25
-|fontSize=16px
+{{#iconbulletlist:fontSize=16px
 |item=fa-solid fa-compact-disc cs-blue,<b>ISO LIVE mode:</b> A <u>non-persistent</u> mode where changes are never saved. Every time you boot, the system starts fresh, and any data or changes made during the session are lost when you shut down.
 |item=fa-solid fa-database cs-green,<b>PERSISTENT mode:</b> Saves and retains user data created during a session of {{project_name_short}}, ensuring that all changes, files, updates, and software installations remain available in future sessions. [[Persistent_Mode|Persistent Mode]] functions like a standard operating system installation, where any modifications made will persist across reboots.
 |item=fa-solid fa-retweet cs-orange,<b>OPT-IN LIVE mode:</b> Even though the system is installed in <b>persistent mode</b> (meaning changes would normally be saved), this option allows you to <b>temporarily boot into a non-persistent mode</b> ([[Live_Mode|Live Mode]]) where changes are not saved for that session. After restarting, you can choose to boot back into the normal persistent mode, where changes are saved again.
@@ -41,7 +39,6 @@ The following options are available for {{project_name_short}} on USB.
 }}
 
 {{mbox
-|addToClass=margin-v-25
 |text=
 {{IconSet|h2|1}} '''Choice.'''
 
@@ -82,7 +79,7 @@ Choose an option below to view the matching instructions:
 {{IconSet|h2|2}} '''Notes.'''
 
 {{mbox
-|addToClass=cs-yellow-light margin-v-25
+|addToClass=cs-yellow-light
 |icon=fa-solid fa-info cs-blue
 |text=
 * The user will need <u>two different</u> USB devices. The following names are arbitrary and just for your understanding.
@@ -91,7 +88,7 @@ Choose an option below to view the matching instructions:
 }}
 
 {{mbox
-|addToClass=cs-yellow-light margin-v-25
+|addToClass=cs-yellow-light
 |icon=fa-solid fa-exclamation-triangle cs-red
 |text=
 Both USB devices will be overwritten. All data on the USB devices will be lost.
@@ -124,7 +121,7 @@ Both USB devices will be overwritten. All data on the USB devices will be lost.
 {{IconSet|h2|11}} Done.
 
 {{mbox
-|addToClass=cs-gray-light margin-v-25
+|addToClass=cs-gray-light
 |icon=fa-solid fa-info cs-blue
 |text=
 * <u>Why this matters:</u> The persistent USB setup depends on how you started (booted) the Live USB. Computers can start in two common ways: <code>BIOS</code> (older) or <code>UEFI</code> (newer).
@@ -135,7 +132,7 @@ Both USB devices will be overwritten. All data on the USB devices will be lost.
 }}
 
 {{mbox
-|addToClass=cs-gray-light margin-v-25
+|addToClass=cs-gray-light
 |icon=fa-solid fa-info cs-blue
 |text=
 Why not just flash a persistent {{project_name_short}} image to USB? Such an image has not been developed yet due to complex [[Dev/image_formats|technical challenges]]. Because of these challenges, almost no other Linux distributions offer this functionality either. To work around this, a "detour" via first flashing a {{project_name_short}} ISO is required before running the {{project_name_short}} installer.
@@ -143,7 +140,6 @@ Why not just flash a persistent {{project_name_short}} image to USB? Such an ima
 
 {{Collapsible
 |title='''Advanced users''': There is also a different option for advanced users. Click "Learn More" to open.
-|smallTitle=true
 |addToClass=cs-gray-light
 |content=
 Advanced users can also create a {{project_name_short}} USB stick by following these instructions:
@@ -170,7 +166,7 @@ This mode boots a {{project_name_short}} USB installation in Live Mode. This opt
 {{IconSet|h2|4}} Done.
 
 {{mbox
-|addToClass=cs-gray-light margin-v-25
+|addToClass=cs-gray-light
 |icon=fa-solid fa-info cs-blue
 |text=
 Info:

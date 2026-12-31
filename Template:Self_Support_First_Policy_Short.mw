@@ -10,7 +10,7 @@
 {{#ifeq: {{PAGENAME}} | Self Support First Policy ||
 <div class="info-box mw-collapsible mw-collapsed">
 '''Details on Self Support First Policy'''
-<div class="mw-collapsible-content padding-bottom-20">
+<div class="mw-collapsible-content">
 '''Visit [[Self Support First Policy]] for a full explanation of this policy'''. Selected Details:}}
 # Self support is often easier and more effective than suspected. It saves the user time and helps the developer team concentrate on improving the product
 # [[Please Use Search Engines And See Documentation First]] and read the [[FAQ]]. Most questions have already been answered.

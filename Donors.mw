@@ -11,11 +11,11 @@ Donors Recognition
 On this page we recognize the invaluable contribution our donors make to {{project_name_short}}.
 }}
 [[File:Thank-you-donors-thumb-opt.jpg|thumb|alt=Quote by Lao Tzu: The wise man does not lay up his own treasures. The more he gives to others, the more he has for his own.]]
-<div class="info-box padding-bottom-10 padding-top-10">
+<div class="info-box">
 '''Thank you to our amazing donors who support our project!''' Your donations, no matter how small or large, allow us to keep developing and maintaining this Open Source and Free Software for everyone. You are the heart of our {{project_name_short}} operating system and we value your trust and generosity! Thank you for joining our community and for making a significant impact with your donations!
 </div><!-- close info-box -->
 
-<div class="toccolours mw-collapsible mw-collapsed mwc-headline-normal-text-size" id="privacy-by-default-main-text">
+<div class="toccolours mw-collapsible mw-collapsed" id="privacy-by-default-main-text">
 '''Privacy by Default''': Donors will only be added to our recognition list with their explicit or implicit consent based on public disclosure. For information on <u>privacy and consent</u>, please press expand on the right side.
 <div class="mw-collapsible-content">
 * '''Explicit Direct Consent''': This is provided when a donor applies for recognition.
@@ -25,7 +25,7 @@ On this page we recognize the invaluable contribution our donors make to {{proje
 </div><!-- close expand 1 -->
 </div><!-- close expand 2 -->
 
-<div class="toccolours mw-collapsible mw-collapsed mwc-headline-normal-text-size">
+<div class="toccolours mw-collapsible mw-collapsed">
 For information on <u>how to get recognized as a donor</u>, please press expand on the right side.
 <div class="mw-collapsible-content">
 * '''Start date''' : This recognition program started 2023-03-01.
@@ -54,7 +54,7 @@ For information on <u>how to get recognized as a donor</u>, please press expand 
 }}
 
 = 2024 - 2025 =
-<div class="col-container cc-4 justify-left">
+<div>
 {{DonorCard
 |logo=Futo-logo.png
 |link=https://futo.org/

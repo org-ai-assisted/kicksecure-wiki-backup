@@ -14,7 +14,7 @@ Security Operating System Comparison - {{project_name_short}} vs Debian
 
 Grouped into the six categories below. Jump to a category:
 
-{{#iconbulletlist:addClass=tile-grid
+{{#iconbulletlist:
 |item=fa-solid fa-user-shield,[[#Account_&_Privilege_Management|Account &amp; Privilege Management]]
 |item=fa-solid fa-box-open,[[#Package_&_Binary_Security|Package &amp; Binary Security]]
 |item=fa-solid fa-network-wired,[[#Network_Security|Network Security]]

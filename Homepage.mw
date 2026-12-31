@@ -10,7 +10,7 @@ Security-Focused Operating System
 |title=Security-Focused Operating System
 |description=A secure by default operating system with the latest security research in place.
 |image=Kicksecure-image-hero-image.jpeg
-}} <noinclude>{{intro|hidden=true|A secure by default operating system with the latest security research in place.}}</noinclude> {{Hide_all_banners}}
+}} <noinclude>{{intro|A secure by default operating system with the latest security research in place.}}</noinclude> {{Hide_all_banners}}
 
 {{hide_all_banners}}
 {{#checklist:
@@ -79,7 +79,6 @@ Kicksecure is Debian, hardened. It ships dozens of security defaults out of the 
 
 {{LeftRightImageText
 |image=Kicksecure-promo.jpg
-|addToClass=promo-style
 |imagelink=About#Hardening_by_Default
 |imageAlt=Kicksecure promo image
 |text=
@@ -89,11 +88,9 @@ Kicksecure is Debian, hardened. It ships dozens of security defaults out of the 
 </p>
 }}
 
-{{Vspacer|15}}
 
 {{LeftRightImageText
 |image=Onion-website-promo.jpg
-|addToClass=promo-style
 |imageright=1
 |imagelink=About#Hardening_by_Default
 |imageAlt=Torified apt promo image
@@ -104,11 +101,9 @@ The security and privacy of default software management (installing and upgradin
 </p>
 }}
 
-{{Vspacer|15}}
 
 {{LeftRightImageText
 |image=Selected-software-promo.jpg
-|addToClass=promo-style
 |imagelink=About#Hardening_by_Default
 |imageAlt=Selected software promo image
 |text=
@@ -118,11 +113,9 @@ In {{project_name_short}} no unnecessary software is installed by default such a
 </p>
 }}
 
-{{Vspacer|15}}
 
 {{LeftRightImageText
 |image=Optimized-defaults-promo.jpg
-|addToClass=promo-style
 |imageright=1
 |imagelink=About#Hardening_by_Default
 |imageAlt=Optimized defaults promo image

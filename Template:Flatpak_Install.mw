@@ -4,7 +4,6 @@ __TOC__
 = Template Content =
 </noinclude>{{box|text=Install <code>{{{package}}}</code> via [[Install_Software#Flatpak|flatpak]].
 
-<div class="vspacer-1"></div>
 
 {{IconSet|h2|1}} {{sysmaint_notice}}
 
@@ -12,13 +11,11 @@ __TOC__
 
 {{flatpak_add_repository_short}}
 
-<div class="vspacer-20"></div>
 
 {{IconSet|h2|3}} '''Install the flatpak <code>{{{package}}}</code> package.'''
 
 {{Tab
 |type=controller
-|addToClass=tcc-indent
 |content=
 {{Tab
 |type=section
@@ -96,13 +93,11 @@ flatpak --user install flathub {{{package}}}
 }}
 }} <!-- End Tab Controller -->
 
-<div class="vspacer-20"></div>
 
 {{IconSet|h2|4}}  '''Done.'''
 
 The procedure of installing <code>{{{package}}}</code> is complete.
 
-<div class="vspacer-10"></div>
 
 {{IconSet|h2|5}}  '''Upgrades notice.'''
 

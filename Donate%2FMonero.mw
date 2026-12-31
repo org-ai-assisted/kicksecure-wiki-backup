@@ -6,7 +6,7 @@ Donate Monero to {{project_name_long}}
 |description=Monero Address, QR Code
 |image=Payment.jpg
 }}
-{{intro|hidden=true|
+{{intro|
 Monero Address, QR Code
 }}
 <div class="noexcerpt">

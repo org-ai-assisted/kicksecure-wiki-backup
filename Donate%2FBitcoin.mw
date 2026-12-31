@@ -6,7 +6,7 @@ Donate Bitcoin to {{project_name_long}}
 |description=Bitcoin Address, QR Code, Payment Link
 |image=Payment.jpg
 }}
-{{intro|hidden=true|
+{{intro|
 Bitcoin Address, QR Code
 }}
 <div class="noexcerpt">

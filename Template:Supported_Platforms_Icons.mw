@@ -15,7 +15,6 @@ File:Computer-laptop.svg.png{{!}}Installation on Computer{{!}}link=ISO
 File:logo-usb-500x500.png{{!}}{{nowrap|USB}} Installation{{!}}link=USB Installation
 |heights={{{size}}}
 |widths={{{size}}}
-|class=gallery-items-position-relative
 }}
 {{mbox
 | icon = fa-solid fa-window-restore cs-green
@@ -43,7 +42,6 @@ File:Ppc64-logo.svg.png{{!}}Installation on {{nowrap|ppc64el}} {{nowrap|(POWER9/
 File:Riscv64-logo.svg.png{{!}}Installation on {{nowrap|RISCV64}}{{!}}link=RISCV64
 |heights={{{size}}}
 |widths={{{size}}}
-|class=gallery-items-position-relative
 }}
 {{mbox
 | icon = fa-solid fa-star cs-yellow

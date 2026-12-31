@@ -8,9 +8,7 @@ Mobile Devices Privacy and Security
 }}
 {{mobile_mininav}}
 [[File:Phone-danger.jpg|thumb|alt=]]
-{{#iconbulletlist:addClass=minimal margin-bottom-20
-
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 
 |item=fa-solid fa-times cs-red,[[#Data_Harvesting_by_Most_Phones|Massive Data Harvesting by Most Phones.]]
 

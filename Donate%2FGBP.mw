@@ -5,14 +5,14 @@ Donate GBP &pound; to {{project_name_long}} using Bank Wire
 |image=GBP_128.png
 }}
 {{ThumbGallery|
-[[File:Sepa-card-dark 128.png|thumb|100px|link=|class=hide-enlarge|SEPA|alt=]]
-[[File:IBAN 128.png|thumb|100px|link=|class=hide-enlarge|IBAN|alt=]]
-[[File:CHAPS 128.png|thumb|100px|link=|class=hide-enlarge|CHAPS|alt=]]
-[[File:BACS 128.png|thumb|100px|link=|class=hide-enlarge|BACS|alt=]]
-[[File:FasterPay_128.png|thumb|100px|link=|class=hide-enlarge|Faster Payments|alt=]]
-[[File:Swift 128.png|thumb|100px|link=|class=hide-enlarge|SWIFT|alt=]]
+[[File:Sepa-card-dark 128.png|thumb|100px|link=|SEPA|alt=]]
+[[File:IBAN 128.png|thumb|100px|link=|IBAN|alt=]]
+[[File:CHAPS 128.png|thumb|100px|link=|CHAPS|alt=]]
+[[File:BACS 128.png|thumb|100px|link=|BACS|alt=]]
+[[File:FasterPay_128.png|thumb|100px|link=|Faster Payments|alt=]]
+[[File:Swift 128.png|thumb|100px|link=|SWIFT|alt=]]
 }}
-{{intro|hidden=true|
+{{intro|
 Pound Sterling "&pound;" (GBP), UK sort code, Account number, IBAN, SWIFT, CHAPS, BACS, Faster Payments
 }}
 

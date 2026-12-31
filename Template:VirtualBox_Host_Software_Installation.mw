@@ -9,8 +9,6 @@
 |image=[[File:Logo-windows-500x500.png|alt=Logo Windows|50px]]
 |content=
 {{#downloadbutton:text=Download VirtualBox for Windows (FREE!)
-|os=windows
-|fontsize=18px
 |url=https://download.virtualbox.org/virtualbox/7.2.20/VirtualBox-7.2.20-175154-Win.exe
 }}
 
@@ -33,8 +31,6 @@ This link has been found on the <code>microsoft.com</code> website: [https://lea
 </ref>
 
 {{#downloadbutton:text=Microsoft Visual C++ 2019 Redistributable Package (FREE!)
-|os=windows
-|fontsize=18px
 |url=https://aka.ms/vs/17/release/vc_redist.x64.exe
 }}
 </div>
@@ -73,8 +69,6 @@ Select your hardware platform.
 |addToClass=info-box
 |content=
 {{#downloadbutton:text=Download VirtualBox for macOS (Intel) (FREE!)
-|os=osx
-|fontsize=18px
 |url=https://download.virtualbox.org/virtualbox/7.2.20/VirtualBox-7.2.20-175154-OSX.dmg
 }} <!-- Intel-based Mac download link -->
 }} <!-- close tab: Intel-based MacBook -->
@@ -84,8 +78,6 @@ Select your hardware platform.
 |addToClass=info-box
 |content=
 {{#downloadbutton:text=Download VirtualBox for macOS (Apple Silicon, M1, M2, ...) (FREE!)
-|os=osx
-|fontsize=18px
 |url=https://download.virtualbox.org/virtualbox/7.2.20/VirtualBox-7.2.20-175154-macOSArm64.dmg
 }} <!-- Intel-based Mac download link -->
 

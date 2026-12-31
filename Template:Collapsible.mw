@@ -1,4 +1,4 @@
-<div class="mw-collapsible mw-collapsed toccolours {{#if: {{{smallTitle|}}} | mwc-headline-normal-text-size }} {{{addToClass|}}}">
+<div class="mw-collapsible mw-collapsed toccolours {{{addToClass|}}}">
 {{{title}}}
 <div class="mw-collapsible-content">
 {{{content}}}

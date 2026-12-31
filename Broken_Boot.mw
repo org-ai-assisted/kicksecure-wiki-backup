@@ -45,7 +45,6 @@ Choose the first description that matches your situation.
 
 {{Tab
 |type=controller
-|addToClass=tcc-indent
 |content=
 
 {{Tab
@@ -559,7 +558,6 @@ The Super Grub2 Disk boot menu provides a large number of options for loading op
 
 {{Tab
 |type=controller
-|addToClass=tcc-indent
 |content=
 
 {{Tab

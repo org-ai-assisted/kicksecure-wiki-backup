@@ -13,7 +13,6 @@ Free Speech Limitations on the {{project_name_short}} Website
 }}
 {{mbox
 | image   = [[File:Ambox_warning_pn.svg.png|40px|alt=Warning]]
-| addToClass = ib-for-thumb
 | text    =
 '''Warning:'''
 
@@ -21,7 +20,6 @@ Free speech is under attack!
 }}
 
 {{mbox
-| addToClass = ib-for-thumb
 | image   = [[File:Ambox_notice.png|40px|alt=Info]]
 | text    = This wiki entry has been authored by Patrick Schleizer, {{project_name_short}} founder and lead developer.
 }}

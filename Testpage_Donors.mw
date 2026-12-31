@@ -20,7 +20,7 @@ This is a test page for demonstrate how donor recognition cards would look on th
 
 == 50,000 - 99,999 ==
 
-<div class="col-container cc-4 justify-left">
+<div>
 {{DonorCard
 |logo=Donor-example-1.png
 |name=Alexander Brodowski
@@ -39,7 +39,7 @@ This is a test page for demonstrate how donor recognition cards would look on th
 
 == 20,000 - 49,999 ==
 
-<div class="col-container cc-4 justify-left">
+<div>
 {{DonorCard
 |logo=Donor-example-3.png
 |name=Anna Bartok
@@ -63,7 +63,7 @@ This is a test page for demonstrate how donor recognition cards would look on th
 
 == 5,000 - 19,999 ==
 
-<div class="col-container cc-4 justify-left">
+<div>
 {{DonorCard
 |logo=Donor-example-6.png
 |name=Alice Bronson
@@ -94,7 +94,7 @@ This is a test page for demonstrate how donor recognition cards would look on th
 
 == 1,000 - 4,999 ==
 
-<div class="col-container cc-4 justify-left">
+<div>
 {{DonorCard
 |logo=Donor-example-4.png
 |name=Aladdin Bertram
@@ -131,7 +131,7 @@ This is a test page for demonstrate how donor recognition cards would look on th
 
 == 500 - 999 ==
 
-<div class="col-container cc-4 justify-left">
+<div>
 {{DonorCard
 |logo=Donor-example-3.png
 |name=Alexa Birtov
@@ -172,7 +172,7 @@ This is a test page for demonstrate how donor recognition cards would look on th
 
 == Discreet ==
 
-<div class="col-container cc-4 justify-left">
+<div>
 {{DonorCard
 |logo=Donor-example-3.png
 |name=Alexa Birtov
@@ -215,7 +215,7 @@ This is a test page for demonstrate how donor recognition cards would look on th
 
 There are 4 donor cards set. The first one is without the project parameter and should be visible on all wikis. The second one is set to "whonix" and should only be rendered on the Whonix wiki. The third one is set to "kicksecure" and should only be visible on the Kicksecure wiki. The forth one is set to "Kicksecure" which is a typo because we use lowercase for the parameter and therefore this card will be shown in no wiki at all.
 
-<div class="col-container cc-4 justify-left">
+<div>
 {{DonorCard
 |logo=Donor-example-3.png
 |name=Alexa Birtov the 1st

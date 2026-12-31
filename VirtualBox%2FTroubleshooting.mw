@@ -25,7 +25,6 @@
 * '''Other issues?''' &#129034; Try [[VirtualBox/Troubleshooting#General_VirtualBox_Troubleshooting_Steps|General VirtualBox Troubleshooting Steps]].
 }}
 
-{{Vspacer|15}}
 
 {{intro|
 There are many issues which might prevent a normal operation of the VirtualBox host virtualization software. This wiki page documents common issues and potential solutions.

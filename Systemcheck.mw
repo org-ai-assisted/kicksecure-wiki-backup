@@ -478,9 +478,7 @@ At the time of writing, these are packages associated with privacy issues or dep
 {{Anchor|Whonix Build Version}}
 {{Anchor|Kicksecure Build Version}}
 == Build Version ==
-{{#iconbulletlist:addClass=minimal
-
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 
 |item=fa-solid fa-lock cs-blue,<u>Build version never changes:</u> The {{project_name_short}} build version - the version number of the {{project_name_short}} build - is immutable, similar to a date of birth. It does not change and is not supposed to.
 

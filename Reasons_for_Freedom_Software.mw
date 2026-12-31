@@ -18,8 +18,7 @@ One of the advantages of {{project_name_short}} is its Open Source nature. Being
 
 What are some of the practical advantages?
 
-{{#iconbulletlist:addClass=minimal margin-bottom-20
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 |item=fa-solid fa-gift cs-green,Open Source software usually comes free of charge, providing a cost-effective solution.
 |item=fa-solid fa-user-shield cs-green,Respects user privacy and freedom, establishing a trustful relationship between developers and users.
 |item=fa-solid fa-check-double cs-green,Often exhibits higher stability and quality due to the collaborative nature of Open Source projects.
@@ -29,8 +28,7 @@ What are some of the practical advantages?
 
 Why is the openness of the source code significant? Here are two scenarios:
 
-{{#iconbulletlist:addClass=minimal margin-bottom-20
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 |item=fa-solid fa-user cs-red,<b>A)</b> You're not a programmer: Source code? What's that? Unable to read or understand any of it? Does it seem irrelevant? Wrong. The availability of source code is beneficial, even if you're not a programmer. Other programmers' ability to work with the source code translates to numerous practical advantages for users.
 |item=fa-solid fa-laptop-code cs-blue,<b>B)</b> You're a programmer: You have the liberty to study, modify, and even redistribute the source code under the respective licenses.
 }}

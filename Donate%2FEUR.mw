@@ -5,11 +5,11 @@ Donate EUR &euro; to {{project_name_long}} using Bank Wire
 |image=Euro_128.png
 }}
 {{ThumbGallery|
-[[File:Sepa-card-dark 128.png|thumb|link=|class=hide-enlarge|SEPA|alt=]]
-[[File:IBAN 128.png|128px|thumb|link=|class=hide-enlarge|IBAN|alt=]]
-[[File:Swift 128.png|thumb|link=|class=hide-enlarge|SWIFT|alt=]]
+[[File:Sepa-card-dark 128.png|thumb|link=|SEPA|alt=]]
+[[File:IBAN 128.png|128px|thumb|link=|IBAN|alt=]]
+[[File:Swift 128.png|thumb|link=|SWIFT|alt=]]
 }}
-{{intro|hidden=true|
+{{intro|
 Euro "&euro;" (EUR), SEPA, IBAN, SWIFT
 }}
 

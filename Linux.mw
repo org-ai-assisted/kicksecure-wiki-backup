@@ -15,10 +15,8 @@ __TOC__
 </div>
 {{Tab
 |type=controller
-|lines=2
 |content=
 {{Tab
-|addToClass=margin-top-20
 |title= = Debian, Fedora and Derivatives =
 |image=[[File:Logo-linux-variety-500x500.png|60px|alt=]]
 |content=
@@ -31,8 +29,7 @@ __TOC__
 |image=[[File:Clipart-gui.svg.png|37px|alt=]]
 |content=
 [[File:Gui-preview.jpg|{{project_name_short}} LXQt in VirtualBox|thumb|alt=Oracle VirtualBox window titled Kicksecure-LXQt running, showing a purple-to-blue LXQt desktop with Computer, Trash and user home icons.]]
-{{#iconbulletlist:addClass=minimal
-|fontSize=18px
+{{#iconbulletlist:fontSize=18px
 |item=fa-solid fa-info cs-blue,{{project_name_short}} with LXQt {{gui}}.
 |item=fa-solid fa-info cs-blue,This version of {{project_name_short}} is designed to run inside VirtualBox.
 |item=fa-solid fa-check cs-green,Beginner-friendly and easy to use.
@@ -66,8 +63,7 @@ The process of installing {{project_name_short}} is complete.
 |content=
 {{GoogleOff|content=
 [[File:Cli-preview.jpg|{{project_name_short}} CLI in VirtualBox|thumb|240px|alt=VirtualBox window running Kicksecure-CLI showing the welcome text with the default username and password.]]
-{{#iconbulletlist:addClass=minimal
-|fontSize=18px
+{{#iconbulletlist:fontSize=18px
 |item=fa-solid fa-info cs-blue,{{project_name_short}} with {{cli}}.
 |item=fa-solid fa-info cs-blue,This version of {{project_name_short}} is designed to run inside VirtualBox.
 |item=fa-solid fa-exclamation-circle cs-red,{{project_name_short}} with CLI is suited for advanced users -- those who want {{project_name_short}} without a {{gui}}. Everyone else should install the user-friendly {{project_name_short}} VirtualBox with GUI LXQt.
@@ -137,8 +133,7 @@ In the following table, the pipe symbol is escaped due to its containment within
 |image=[[File:Kicksecure-logo-icon.svg.png|25px|alt=]]
 |content=
 {{box|text=
-{{#iconbulletlist:addClass=inverse minimal
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 |item=fa-solid fa-info cs-blue,For users already using Kicksecure as their host operating system, installation of {{project_name_short}} for VirtualBox is even simpler.
 |item=fa-solid fa-shield cs-black,No need to manually download or verify the {{project_name_short}} Linux Installer on Kicksecure hosts.
 |item=fa-solid fa-check cs-green,{{project_name_short}} Linux Installer for VirtualBox is installed by default in Kicksecure.
@@ -164,8 +159,7 @@ For {{project_name_short}} with CLI (for advanced users only):
 {{project_name_short_lowercase}}-cli-installer-cli --onion
 }}
 
-{{#iconbulletlist:addClass=inverse minimal
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 |item=fa-solid fa-mouse-pointer,Follow the same instructions as for tab 'Debian, Fedora and Derivatives'.
 }}
 }} <!-- close box -->
@@ -175,8 +169,7 @@ For {{project_name_short}} with CLI (for advanced users only):
 |image=[[File:Logo-ubuntusvg.png|25px|alt=]]
 |content=
 {{box|text=
-{{#iconbulletlist:addClass=inverse minimal
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 |item=fa-solid fa-info cs-blue,Minimum required version: Only Ubuntu Jammy (22.04) (LTS) has been tested.
 |item=fa-solid fa-info cs-blue,Lower versions will not work. Please release upgrade your Ubuntu version first.
 |item=fa-solid fa-info cs-blue,Higher stable Ubuntu versions will probably work.
@@ -186,10 +179,8 @@ For {{project_name_short}} with CLI (for advanced users only):
 {{Tab
 |title= = Other Linux Distributions =
 |image=[[File:Logo-linux-500x500.png|25px|alt=]]
-|addToClass=margin-top-20
 |content=
-{{#iconbulletlist:addClass=minimal
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 |item=fa-solid fa-info cs-blue,The {{project_name_short}} Linux Installer for VirtualBox is only supported for Debian, Fedora and their derivatives (such as Ubuntu, CentOS, RedHat, or Kicksecure).
 |item=fa-solid fa-mouse-pointer,See [[VirtualBox| {{Clickable button|color=blue|manually install {{project_name_short}} for VirtualBox (FREE!)}}]] to learn more and get started with {{project_name_short}}.
 |item=fa-solid fa-toolbox cs-blue,Are you a developer? If your host operating system is unsupported&comma; contributions to add support for other Linux distributions are [[Reporting_Bugs#Contributions|welcome]].
@@ -199,13 +190,11 @@ For {{project_name_short}} with CLI (for advanced users only):
 |title= = Windows =
 |content=[[VirtualBox]]
 |image=[[File:Logo-windows-500x500.png|25px|alt=]]
-|addToClass=margin-top-20
 }} <!-- close tab: Windows -->
 {{Tab
 |title= = Mac =
 |content=[[MacOS|macOS]]
 |image=[[File:Logo-apple-500x500.png|25px|alt=]]
-|addToClass=margin-top-20
 }} <!-- close tab: Mac --> <!-- Dedicated link to MacOS wiki page in the Whonix wiki and this is a MultiWiki page. -->
 }} <!-- End Tab Controller : Supported Linux distributions -->
 [[Category:Documentation]]

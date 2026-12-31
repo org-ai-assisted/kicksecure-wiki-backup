@@ -158,7 +158,6 @@ Select your currently used {{os}}.
 
 {{Tab
 |type=controller
-|addToClass=tcc-indent
 |linkid=debian-qubes
 |content=
 {{Tab

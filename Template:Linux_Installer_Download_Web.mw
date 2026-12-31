@@ -1,7 +1,6 @@
 <noinclude>{{Header}}</noinclude>
 {{Tab
 |type=controller
-|addToClass=tcc-indent
 |content=
 {{Tab
 |active=true

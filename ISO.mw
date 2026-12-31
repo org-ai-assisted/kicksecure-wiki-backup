@@ -82,7 +82,6 @@ File:Iso-page-step7-hdd-boot-done.svg.png|link=#6_Boot_installed_Kicksecure|Loca
 
 {{javascript-looks-better-with-javascript}} {{Anchor|Landing}}
 {{mbox
-|addToClass=margin-v-25
 |text=
 == {{IconSet|h1|1}} Download {{project_name_short}} LXQt ISO ==
 
@@ -97,7 +96,6 @@ File:Iso-page-step7-hdd-boot-done.svg.png|link=#6_Boot_installed_Kicksecure|Loca
 
   {{Tab
   |type=controller
-  |addToClass=margin-top-10
   |content=
     {{Tab
     |active=true
@@ -106,7 +104,6 @@ File:Iso-page-step7-hdd-boot-done.svg.png|link=#6_Boot_installed_Kicksecure|Loca
     |content=
 {{DownloadTableUnified
 |project_name={{project_name_short}}
-|os_keyword=iso
 |os_name=ISO
 |version_type=stable
 |flavor=LXQt
@@ -122,7 +119,6 @@ File:Iso-page-step7-hdd-boot-done.svg.png|link=#6_Boot_installed_Kicksecure|Loca
     |content=
 {{DownloadTableUnified
 |project_name={{project_name_short}}
-|os_keyword=iso
 |os_name=ISO
 |version_type=testers
 |flavor=LXQt
@@ -135,7 +131,6 @@ File:Iso-page-step7-hdd-boot-done.svg.png|link=#6_Boot_installed_Kicksecure|Loca
 }} <!-- close mbox -->
 
 {{mbox
-|addToClass=margin-v-25
 |text=
 == {{IconSet|h1|2}} Write the ISO to USB ==
 
@@ -147,7 +142,6 @@ File:Iso-page-step7-hdd-boot-done.svg.png|link=#6_Boot_installed_Kicksecure|Loca
 {{Collapsible
 |addToClass=toccolours cs-yellow-light
 |title={{IconSet|false|!}} '''Warning: Please be aware of this information before creating a Live USB the first time.'''
-|smallTitle=true
 |content=
 * '''Target device deletion''': Be aware that the process will completely erase everything on the USB drive you use - absolutely all data. It's important to understand that once you start this process, there's no going back, and anything on that USB drive will be permanently lost.
 * '''Backup''': Before you start, please make sure you save copies of anything important on your computer. This includes all documents, photos, movies, and save games, ensuring they are securely backed up. That way, if something goes wrong, you won't lose anything valuable. It's not just the USB drive you should worry about; you need to back up your entire computer, just in case. This is because if you accidentally select the wrong device - like your computer's internal hard drive instead of the USB drive - all the data on your computer could be erased. See also [[Backup]]. Skip this step only at your own risk.
@@ -162,7 +156,6 @@ File:Iso-page-step7-hdd-boot-done.svg.png|link=#6_Boot_installed_Kicksecure|Loca
 * After your selection, only the individual instructions for the selected operating system will be shown.
 }}
 
-<div class="vspacer-10"></div>
 
 {{Tab
 |type=controller
@@ -422,7 +415,6 @@ If you are using BSD all the steps from the tab 'Terminal' (left of this tab) ap
 
 {{Collapsible
 |addToClass=cs-yellow-light
-|smallTitle=true
 |title={{IconSet|false|!}} Prerequisite knowledge
 |content=
 * <u>Context:</u> Currently using a Qubes VM such as for example a Qubes VM running Debian or another Linux? Attempting to flash the {{project_name_short}} ISO to USB? If you can answer both questions with yes, this wiki tab is for you.
@@ -508,7 +500,6 @@ The process of flashing {{project_name_short}} ISO to USB has been completed.
 }}<!-- close mbox for write to use chapter -->
 
 {{mbox
-|addToClass=margin-v-25
 |text=
 == {{IconSet|h1|3}} Boot the ISO ==
 
@@ -517,7 +508,6 @@ The process of flashing {{project_name_short}} ISO to USB has been completed.
 '''This short video explains the whole boot process''' in simple terms. Below that are the detailed instructions for the booting process.
 
 {{mbox
-|addToClass=display-inline-block
 |text=
 [[File:ISO-boot-menu-explainer.mp4|500px]]
 }}
@@ -667,7 +657,6 @@ Up to this point you have '''downloaded''' the {{project_name_short}} ISO, '''fl
 Learn how to install {{project_name_short}} from the newly created Live USB stick, if you so choose.
 
 {{mbox
-|addToClass=margin-v-25
 |text=
 == {{IconSet|h1|4}} Start installation ==
 
@@ -702,7 +691,6 @@ Choose <code>Erase Disk</code> to replace the operating system on your internal 
 {{Collapsible
 |addToClass=toccolours cs-yellow-light
 |title={{IconSet|false|!}} '''Warning: Please be aware of this information before installing the first time.'''
-|smallTitle=true
 |content=
 * <u>Target device deletion:</u> This procedure will <u>'''overwrite all data on the selected device, be careful!'''</u>
 * <u>Target device selection:</u> Only installation to an internal hard drive or another USB drive is possible.
@@ -753,7 +741,6 @@ If you do not agree with the summary, press <code>Back</code> and choose the par
 }}
 
 {{mbox
-|addToClass=margin-v-25
 |text=
 == {{IconSet|h1|5}} Remove installation media ==
 
@@ -764,7 +751,6 @@ Please remove the USB flash drive that was used to install {{project_name_short}
 }}
 
 {{mbox
-|addToClass=margin-v-25
 |text=
 == {{IconSet|h1|6}} Boot installed {{project_name_short}} ==
 
@@ -803,7 +789,6 @@ This is an [[Grub#initramfs_(initramfs-tools_or_dracut)_Based_Encryption_Passwor
 The process is done. Please read further and support the future of {{project_name_short}} with a [[Donate|Donation]].
 
 {{mbox
-|addToClass=margin-v-25
 |text=
 == {{IconSet|h1|7}} Done ==
 
@@ -815,14 +800,12 @@ Continue your journey by reading [[Documentation#First_{{non_q_project_name_shor
 }}
 
 {{mbox
-|addToClass=margin-v-25
 |text=
 == {{IconSet|h1|8}} Support the Future of {{project_name_short}} ==
 {{donation_appeal_download}}
 }}<!-- close box -->
 
 {{mbox
-|addToClass=margin-v-25
 |text=
 == {{IconSet|h1|9}} Troubleshooting ==
 

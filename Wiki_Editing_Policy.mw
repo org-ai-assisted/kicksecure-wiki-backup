@@ -10,9 +10,7 @@ Wiki Editing Policy
 {{project_name_short}} Wiki Editing Policy
 }}
 
-{{#iconbulletlist:addClass=minimal
-
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 
 |item=fa-solid fa-copyright cs-red,<b>Copyright warning:</b> <u>Do not submit copyrighted work without permission!</u>
 

@@ -18,7 +18,6 @@ Choose your platform to get started.
 |type=section
 |title={{headline|h=3|content=VirtualBox}}
 |image=[[File:Virtualbox_logo.png|alt=]]
-|addToClass=special-look
 |content=
 Virtualizer [[VirtualBox]] has been chosen.
 }} <!-- close tab -->
@@ -65,7 +64,6 @@ As such, this is [[Unsupported]].
 |type=section
 |title={{headline|h=3|content=VirtualBox}}
 |image=[[File:Virtualbox_logo.png]]
-|addToClass=special-look
 |content=
 {{mbox
 | image   = [[File:Ambox_warning_pn.svg.png|40px]]
@@ -291,7 +289,6 @@ sudo apt-get-reset vm-config-dist
 |type=section
 |title={{headline|h=3|content=VirtualBox}}
 |image=[[File:Virtualbox_logo.png|alt=]]
-|addToClass=special-look
 |content=
 RAM available to Virtual Machines can be increased via VirtualBox settings.
 
@@ -323,7 +320,6 @@ See also: [[RAM|Advice for Systems with Low RAM]].
 |type=section
 |title={{headline|h=3|content=VirtualBox}}
 |image=[[File:Virtualbox_logo.png|alt=]]
-|addToClass=special-look
 |content=
 {{mbox
 | image   = [[File:Ambox_warning_pn.svg.png|40px]]
@@ -391,7 +387,6 @@ sudo update-grub
 |type=section
 |title={{headline|h=3|content=VirtualBox}}
 |image=[[File:Virtualbox_logo.png|alt=]]
-|addToClass=special-look
 |content=
 It is possible to increase performance by using largepages and/or Virtual Processor Identifiers (VPIDs). It is unknown if this decreases security or stability. For further information refer to the VirtualBox manual: [https://www.virtualbox.org/manual/ch10.html#nestedpaging Nested Paging and VPIDs].
 
@@ -438,7 +433,6 @@ There are probably more tuning-related settings, but these are currently [[undoc
 |type=section
 |title={{headline|h=3|content=VirtualBox}}
 |image=[[File:Virtualbox_logo.png|alt=]]
-|addToClass=special-look
 |content=
 To view all settings, run.
 
@@ -476,7 +470,6 @@ In simple terms, this feature allows the direct use of physical PCI devices on t
 |type=section
 |title={{headline|h=3|content=VirtualBox}}
 |image=[[File:Virtualbox_logo.png|alt=]]
-|addToClass=special-look
 |content=
 Unsupported. VirtualBox no longer offers a PCI passthrough feature. <ref>
 https://www.virtualbox.org/wiki/Changelog-6.1

@@ -10,7 +10,6 @@
 | <div class="download-wrapper">
 {{#downloadbutton:text=Download {{{project_name}}} {{{flavor}}} ({{{os_name}}}) ({{{version_type}}}) (FREE!)
  |url=/download/{{{after_slash}}}/{{{version}}}/{{{project_name}}}-{{{flavor}}}-{{{version}}}.{{{extension}}}
- |os={{{os_keyword}}}
  |modal=true
 }} <!-- close download button -->
 </div>
@@ -25,7 +24,7 @@
 {{always_verify_signatures_reminder}}
 
 <div class="info-box download-unified-table">
-<div class="margin-bottom-20 margin-top-10">{{Anchor|signature}} '''Choose your verification method below'''. This step requires that you have already downloaded {{ExtLink
+<div>{{Anchor|signature}} '''Choose your verification method below'''. This step requires that you have already downloaded {{ExtLink
 |/download/{{{after_slash}}}/{{{version}}}/{{{project_name}}}-{{{flavor}}}-{{{version}}}.{{{extension}}}
 |text={{{project_name}}} {{{flavor}}}
 |icons=none
@@ -57,7 +56,6 @@
 
 {{signing_key_main_signify}}
 
-<div class="vspacer-20"></div>
 {{Icon|fa-solid fa-circle-info cs-yellow}} Read [[Verify the images]] to learn more about the verification process for the images.
 }} <!-- close mbox -->
 

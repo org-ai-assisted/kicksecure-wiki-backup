@@ -40,7 +40,7 @@ Optional.
 
 If you have installed grub-live and want the "LIVE mode" entry to be the default selected entry in your GRUB menu, please follow the instructions below. Be aware, however, that due to little user adoption and testing, this option is still labeled '''[[untested]]'''.
 
-<span class="fontsize19">1. Do a grub-live package installation check</span>
+1. Do a grub-live package installation check
 
 By default, the <code>grub-live</code> package is installed in {{project_name_short}}. If you boot your system and a boot menu entry "LIVE mode" is already available, then <code>grub-live</code> is already installed.
 
@@ -50,7 +50,7 @@ Alternatively, you can make sure the [https://github.com/{{project_name_short}}/
 dpkg -l {{!}} grep grub-live
 }}
 
-<span class="fontsize19">2. Set LIVE mode as the default boot menu entry</span>
+2. Set LIVE mode as the default boot menu entry
 
 There are two ways to accomplish this. Choose one of these options:
 
@@ -74,7 +74,7 @@ sudo ln -s /etc/grub.d/10_20_linux_live /etc/grub.d/09_linux_live
 sudo mv /etc/grub.d/10_20_linux_live /etc/grub.d/09_linux_live
 }}
 
-<span class="fontsize19">3. Re-generate GRUB boot menu</span>
+3. Re-generate GRUB boot menu
 
 The GRUB boot menu needs to be regenerated for the changes to be applied. Copy and execute the following command:
 
@@ -82,11 +82,11 @@ The GRUB boot menu needs to be regenerated for the changes to be applied. Copy a
 sudo update-grub
 }}
 
-<span class="fontsize19">4. DONE</span>
+4. DONE
 
 The process of changing from "live mode opt-in through GRUB boot menu" to "live boot by default" has been completed.
 
-<span class="fontsize19">5. Updates</span>
+5. Updates
 
 If in step 2, "option (B)" was chosen, then this process might need to be repeated from time to time if there have been updates to GRUB or to your system. The need to repeat this process from step 1 to step 4 will be indicated as soon as the "LIVE mode" entry is no longer the default entry in the GRUB boot menu.
 

@@ -6,7 +6,7 @@ Donate Tronix or Token to {{project_name_long}}
 |description=Tronix Address, QR Code, Payment Link
 |image=Payment.jpg
 }}
-{{intro|hidden=true|
+{{intro|
 Tronix Address, QR Code
 }}
 <div class="noexcerpt">

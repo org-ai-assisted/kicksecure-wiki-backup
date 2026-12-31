@@ -63,7 +63,6 @@ Advanced users are encouraged to [[Dev/Build_Documentation|build]] {{project_nam
 
   {{Tab                      <!-- nested controller -->
   |type=controller
-  |addToClass=margin-top-10
   |content=
 
     {{Tab
@@ -73,7 +72,6 @@ Advanced users are encouraged to [[Dev/Build_Documentation|build]] {{project_nam
     |content=
         {{DownloadTableUnified
             |project_name={{project_name_short}}
-            |os_keyword=kvm
             |os_name=KVM
             |version_type=stable
             |flavor=LXQt
@@ -89,7 +87,6 @@ Advanced users are encouraged to [[Dev/Build_Documentation|build]] {{project_nam
     |content=
         {{DownloadTableUnified
             |project_name={{project_name_short}}
-            |os_keyword=kvm
             |os_name=KVM
             |version_type=testers
             |flavor=LXQt
@@ -110,7 +107,6 @@ Advanced users are encouraged to [[Dev/Build_Documentation|build]] {{project_nam
 
   {{Tab                      <!-- nested controller -->
   |type=controller
-  |addToClass=margin-top-10
   |content=
 
     {{Tab
@@ -120,7 +116,6 @@ Advanced users are encouraged to [[Dev/Build_Documentation|build]] {{project_nam
     |content=
         {{DownloadTableUnified
             |project_name={{project_name_short}}
-            |os_keyword=kvm
             |os_name=KVM
             |version_type=stable
             |flavor=CLI
@@ -136,7 +131,6 @@ Advanced users are encouraged to [[Dev/Build_Documentation|build]] {{project_nam
     |content=
         {{DownloadTableUnified
             |project_name={{project_name_short}}
-            |os_keyword=kvm
             |os_name=KVM
             |version_type=testers
             |flavor=CLI

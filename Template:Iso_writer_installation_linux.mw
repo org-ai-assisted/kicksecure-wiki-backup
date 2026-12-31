@@ -9,10 +9,8 @@
 |title= === Ubuntu ===
 |image=[[File:Logo-ubuntusvg.png|50px|alt=]]
 |content=
-<div class="vspacer-10"></div>
 * '''Choose below how you want to install the utility.'''
 * In Ubuntu, the package is named <code>gnome-disk-utility</code>.
-<div class="vspacer-10"></div>
 {{mbox
 |addToClass=cs-gray-light
 |text=

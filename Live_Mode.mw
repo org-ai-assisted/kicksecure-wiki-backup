@@ -46,18 +46,18 @@ The very first time you start {{project_name_gateway_long}}, make sure to boot i
 After that first setup, you can choose to use live mode whenever you want if you prefer that nothing gets saved (this is sometimes called "non-persistence" or "amnesia").
 
 == Starting Live Mode ==
-<div class="fontsize19">1. Platform-Specific Notice</div>
+<div>1. Platform-Specific Notice</div>
 
 * [[{{non_q_project_name_short}}|{{non_q_project_name_short}}]]: No special steps required.
 * [[{{q_project_name_short}}|{{q_project_name_short}}]]: Live mode is unavailable. <ref>
 Qubes issue: [https://github.com/QubesOS/qubes-issues/issues/4982 implement live boot by porting grub-live to Qubes - amnesia / non-persistent boot / anti-forensics]
 </ref>
 
-<div class="fontsize19">2. Boot your computer ('''''HOST''''') or start the {{project_name_short}} VM ('''''VM GUEST''''')</div>
+<div>2. Boot your computer ('''''HOST''''') or start the {{project_name_short}} VM ('''''VM GUEST''''')</div>
 
 If your {{project_name_short}} virtual machine ('''''VM GUEST''''') is already running, shut it down first. Then start it again to access the boot menu. If you're using {{project_name_short}} as your main system ('''''HOST'''''), just restart your computer.
 
-<div class="fontsize19">3. Look at the Boot Menu</div>
+<div>3. Look at the Boot Menu</div>
 
 When the GRUB boot menu appears (see more on the [[grub|GRUB bootloader here]]), wait until you see the menu options. You'll see a list of choices. The currently selected option is marked by an asterisk symbol [[File:asterisk_symbol.png|20px|alt=]] and shown in white text on a blue background.
 
@@ -79,7 +79,7 @@ The boot menu will show something like:
 
 '''Can I select more than one?''' No -- you can only choose one option at a time.
 
-<div class="fontsize19">4. Choose Live Mode</div>
+<div>4. Choose Live Mode</div>
 
 Use the keyboard arrow keys (up &uarr; and down &darr;) to move to the option labeled: '''LIVE mode USER (For daily activities.)'''.
 
@@ -87,11 +87,11 @@ Use the keyboard arrow keys (up &uarr; and down &darr;) to move to the option la
 
 [[File:Grub-live mode indicator in kicksecure.cleaned.png|Live Mode Boot|800px|alt=GRUB menu on Kicksecure with the LIVE mode USER (For daily activities.) entry selected]]
 
-<div class="fontsize19">5. Press ENTER</div>
+<div>5. Press ENTER</div>
 
 Once live mode is selected, press the Enter key.
 
-<div class="fontsize19">6. Done</div>
+<div>6. Done</div>
 
 {{project_name_short}} will now start in live mode -- where no data is saved after shutdown.
 

@@ -173,11 +173,11 @@ echo 'Hello World'
 }}
 * Html insert mode [[Shell#Hidden_Text_Attacks|hidden text attack]] example
 
-<div class="code-select insert-mode-html">sudo apt<span class="clipboard-trap-hidden"> install malware1
+<div class="code-select">sudo apt<span class="clipboard-trap-hidden"> install malware1
 sudo apt install malware2
 sudo apt</span> update</div>
 * Html insert mode styling example
-** <span class="code-select insert-mode-html">More <b>Info</b> here</span>
+** <span class="code-select">More <b>Info</b> here</span>
 = Table of Contents Level Switcher =
 
 Change the orientation of the table of contents. Choose which one suits you.
@@ -471,10 +471,8 @@ Live Wiki Pages Examples:
 * [[Template:Legal documents]]
 
 = Thumbnails =
-* thunbnail including link but without thubnail enlarge button.
-** example:
-*** <code><nowiki><div class="thumb-hide-enlarge">[[File:Download-vbox.jpg|thumb|link=VirtualBox|250px|class=hide-enlarge]]
-</div></nowiki></code>
+* A thumbnail that links to a page instead of the image:
+** <code><nowiki>[[File:Download-vbox.jpg|thumb|link=VirtualBox|250px]]</nowiki></code>
 
 = Lead Images =
 The '''lead image''' is the image that opens an article, shown directly under the title. It is a lead image, not a thumbnail -- the <code>thumb</code> keyword is only the MediaWiki mechanism that produces the <code>&lt;figure&gt;</code> and caption. By default a framed lead image floats to the right of the text (treatment '''A'''). Two opt-in full-width treatments are available through the File link <code>class=</code> parameter:
@@ -500,7 +498,6 @@ Example tab controller:
 
 {{Tab
 |type=controller
-|addToClass=tcc-indent
 |linkid=link1
 |content=
 

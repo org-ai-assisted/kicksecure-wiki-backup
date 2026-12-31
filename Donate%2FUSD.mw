@@ -6,11 +6,11 @@ Donate US $ to {{project_name_long}} by ACH Payments, Wire Transfers or SWIFT
 |image=Dollar_128.png
 }}
 {{ThumbGallery|
-[[File:ACH 128.png|thumb|link=|class=hide-enlarge|ACH Payments|alt=]]
-[[File:WireTransfer_128.png|thumb||link=|class=hide-enlarge|Bank Wire Transfer|alt=]]
-[[File:Swift 128.png|thumb|128px|link=|class=hide-enlarge|SWIFT|alt=]]
+[[File:ACH 128.png|thumb|link=|ACH Payments|alt=]]
+[[File:WireTransfer_128.png|thumb||link=|Bank Wire Transfer|alt=]]
+[[File:Swift 128.png|thumb|128px|link=|SWIFT|alt=]]
 }}
-{{intro|hidden=true|
+{{intro|
 Routing number, Bank code (SWIFT/BIC), Account number, United States Dollar "$" (USD)
 }}
 

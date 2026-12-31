@@ -15,7 +15,6 @@ __TOC__
 </div>
 {{Tab
 |type=controller
-|addToClass=clear-float
 |content=
 {{Tab
 |active=true
@@ -23,8 +22,7 @@ __TOC__
 |image=[[File:Clipart-gui.svg.png|37px|alt=Symbol representing GUI]]
 |content=
 [[File:Gui-preview.jpg|alt=Symbol GUI preview|{{project_name_short}} LXQt in VirtualBox|thumb]]
-{{#iconbulletlist:addClass=minimal margin-bottom-20
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 |item=fa-solid fa-info cs-blue,{{project_name_short}} with LXQt {{Gui}}.
 |item=fa-solid fa-info cs-blue,This version of {{project_name_short}} is designed to run inside VirtualBox.
 |item=fa-solid fa-check cs-green,Beginner-friendly and easy to use.
@@ -40,8 +38,7 @@ __TOC__
 |content=
 {{GoogleOff|nosnippet=1|content=
 [[File:Cli-preview.jpg|alt=Symbol CLI preview|{{project_name_short}} CLI in VirtualBox|thumb]]
-{{#iconbulletlist:addClass=minimal
-|fontSize=17px
+{{#iconbulletlist:fontSize=17px
 |item=fa-solid fa-info cs-blue,{{project_name_short}} with {{cli}}.
 |item=fa-solid fa-info cs-blue,This version of {{project_name_short}} is designed to run inside VirtualBox.
 |item=fa-solid fa-exclamation-circle cs-red,{{project_name_short}} with CLI is a version suited for advanced users -- those who want {{project_name_short}} without a {{gui}}. Everyone else should install the user-friendly {{project_name_short}} VirtualBox with GUI LXQt.
@@ -56,7 +53,7 @@ __TOC__
 <div class="mw-collapsible mw-collapsed toccolours" data-expandtext="Learn More" data-collapsetext="Show Less">
 First Time User / Questions and Answers
 <div class="mw-collapsible-content">
-<div class="info-box width-100 margin-top-20">
+<div class="info-box width-100">
 = First Time User / Questions and Answers =
 {{Default_Passwords}}
 
@@ -71,7 +68,7 @@ First Time User / Questions and Answers
 <div class="mw-collapsible mw-collapsed toccolours" data-expandtext="Learn More" data-collapsetext="Show Less">
 See Also
 <div class="mw-collapsible-content">
-<div class="info-box width-100 margin-top-20">
+<div class="info-box width-100">
 = See Also =
 * [[Documentation|Documentation]]
 * [[Stay Tuned|Follow {{project_name_short}} Developments]]
@@ -95,7 +92,7 @@ For additional VirtualBox guides and information, please press on expand on the 
 <div class="mw-collapsible mw-collapsed toccolours" data-expandtext="Learn More" data-collapsetext="Show Less">
 Footnotes
 <div class="mw-collapsible-content">
-<div class="info-box width-100 margin-top-20">
+<div class="info-box width-100">
 {{Anchor|spectre}}
 {{Anchor|meltdown}}
 {{Anchor|spectre-meltdown}}

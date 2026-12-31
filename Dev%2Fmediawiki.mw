@@ -168,7 +168,6 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 
 * Templates are wiki pages and can be edited there. Functions such as <code><nowiki>{{#downloadbutton:...}}</nowiki></code> are part of the generator (<code>parserfunctions.py</code>).
 * All styles are in <code>style.css</code> and all scripts in <code>app.js</code>, see [[#CSS and JavaScript]].
-* '''No effect at present''' marks something that wiki pages still use but the generator does not support.
 
 == Anchor - manually placed anchors ==
 
@@ -221,7 +220,7 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** <code>|icon=</code> : A FontAwesome icon instead of an image. Give only the class names, for example <code>fa-solid fa-info</code>, optionally with one of the [[#Color schemes]]. If image and icon are both given, the icon is used.
 ** <code>|type=</code> : The type of the notice.
 * Examples: [[Dev/wikitest#mbox_test|mbox test]]
-* '''No effect at present''': the classes <code>ib-dark</code> (darker background) and <code>ib-for-thumb</code>. The second one is not needed: next to a thumbnail a box becomes narrower, and on phones it moves below the thumbnail.
+* Next to a thumbnail a box becomes narrower, and on phones it moves below the thumbnail.
 
 {{CodeSelect|code=<nowiki>{{mbox
 | icon = fa-solid fa-info cs-red-light
@@ -240,13 +239,6 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 {{box
 | text = My Text here
 }}
-
-== ClearLine (Template) ==
-
-* Meant to be added before an area that should not float next to a thumbnail.
-* '''No effect at present''': the template has no style.
-* Relevant files
-** [[Template:ClearLine]]
 
 == CodeSelect ==
 
@@ -275,7 +267,6 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** '''title | wikitext, mandatory''' : Always visible.
 ** '''content | wikitext, mandatory''' : Visible when the box is expanded.
 ** '''addToClass | string, optional''' : CSS classes to add.
-** '''smallTitle | boolean, optional''' : '''No effect at present'''. Meant to show the title as normal text.
 * '''Example''' {{CodeSelect|code=<nowiki>{{Collapsible
 |title=My interesting title
 |addToClass=your-style-class
@@ -290,8 +281,7 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 
 == ComingSoon badge ==
 
-* Meant to add a small "COMING SOON!" badge to a box, either with the class <code>coming-soon-badge</code> or with <code><nowiki>{{ComingSoon}}</nowiki></code> inside the box.
-* '''No effect at present''': the class has no style, and the template shows its text without the look of a badge.
+* <code><nowiki>{{ComingSoon}}</nowiki></code> shows the text "COMING SOON!".
 * Relevant files
 ** [[Template:ComingSoon]]
 
@@ -364,9 +354,6 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** '''addToClass | string, optional''' : CSS classes to add.
 ** '''targetBlank | boolean, optional''' : Opens the link in a new tab.
 ** '''modal | optional''' : Any value opens a dialog with a donation appeal and links to donate. The download starts after a countdown of 5 seconds.
-* '''No effect at present'''
-** '''onion''' : Address of the onion download. The link is created but not visible.
-** '''os''', '''fontsize''' and '''redirectUrl'''
 
 == DownloadTableUnified Template ==
 
@@ -375,7 +362,6 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** '''project_name''' : For example <code><nowiki>{{project_name_short}}</nowiki></code>. Part of the file name.
 ** '''flavor''' : A flavor like "LXQt" or "CLI". Part of the file name.
 ** '''os_name''' : The name of the platform. This will only appear as text.
-** '''os_keyword''' : The keyword of the platform, for example <code>virtualbox</code>. It is passed to the [[#Download Button]] as <code>os</code>.
 ** '''version_type''' : <code>stable</code> or <code>testers</code>
 ** '''after_slash''' : The part of the URL directly after "/download/"
 ** '''version''' : The version of the software that is downloaded
@@ -524,7 +510,7 @@ File:Example.jpg|Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed di
 * '''Parameters'''
 ** '''item | string, mandatory, can be repeated''' : The icon classes, a comma, then the text. Only the first comma separates.
 ** '''fontSize | optional''' : 13px to 22px, 24px, 30px or 64px. Other values are ignored.
-** '''addClass | string, optional''' : CSS classes to add. '''No effect at present''': <code>minimal</code> (as narrow as the content) and <code>inverse</code> (darker list).
+** '''addClass | string, optional''' : CSS classes to add.
 ** '''span | boolean, optional''' : Uses <code>span</code> elements, for use inside a line.
 * '''Example'''
 <pre>
@@ -580,7 +566,6 @@ File:Example.jpg|Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed di
 
 * '''Intro''' formats the first paragraphs of a page as a larger lead text. Use it once per page.
 ** {{CodeSelect|code=<nowiki>{{intro|Your intro text with wikitext and newlines}}</nowiki>}}
-** '''hidden=true''' : '''No effect at present'''. Meant to hide the text from the page. The text is visible.
 ** '''thumb''' : Name of an image. It is never shown on the page.
 * '''IntroLike''' gives the same look to text elsewhere on a page.
 ** Example: {{CodeSelect|code=<nowiki>{{introLike|
@@ -617,7 +602,7 @@ with '''wikitext''' and newlines
 ** '''imagelink | string, optional''' : A page name or URL. The image becomes a link.
 ** '''imageright | optional''' : <code>1</code> puts the image on the right. In the template only <code>1</code> works, not <code>true</code>.
 ** '''imageAlt | string, optional''' : Alternative text of the image.
-** '''addToClass | string, optional''' : CSS classes to add. '''No effect at present''': <code>promo-style</code> (larger headlines and text).
+** '''addToClass | string, optional''' : CSS classes to add.
 * Example
 <pre>
 {{LeftRightImageText
@@ -648,7 +633,7 @@ This is an interesting product. You might want to hear more about it. This is an
 * A line before the list becomes the title of the card. The default title is "Related pages".
 * A link that is already in an earlier card on the same page is not repeated.
 * The class <code>mn-switcher</code> keeps the list in the text and shows it as buttons. [[#Tab Template / Tab Content Controller|Tabs]] use this style.
-* '''No effect at present''': the classes <code>mn-dark</code> and <code>mn-2-lines</code> to <code>mn-4-lines</code>, an image in front of a link, and <code><nowiki><hr></nowiki></code> in front of a link.
+* '''No effect''': an image in front of a link, and <code><nowiki><hr></nowiki></code> in front of a link.
 * Examples: [[Dev/wikitest#Mini_Navigation_/_Mininav|Mini Navigation / Mininav (wikitests)]]
 
 {{CodeSelect|code=
@@ -812,9 +797,6 @@ Result
 ** '''active | optional''' : <code>true</code> for the section that is shown first. Set it only once. The default is the first section.
 ** '''image | optional''' : A small image in front of the title, for example <code><nowiki>[[File:my-image.png|alt=My image alt text|50px]]</nowiki></code>. Always add the alt parameter.
 * '''addToClass''' adds CSS classes to a controller or a section.
-* '''No effect at present'''
-** '''lines''' : Meant to reserve space for 2 to 4 lines of tabs.
-** The class <code>tcc-indent</code>, meant to indent nested controllers.
 * Relevant files
 ** [[Template:Tab]]
 * '''Full example'''
@@ -881,13 +863,6 @@ Section 2 content
 * '''Syntax Example''' : <code><nowiki>https://www.youtube.com/watch?v=6nHufztdkUI</nowiki></code>
 * '''Rendered examples''' : [[Dev/wikitest#Videos|Wiki test videos]]
 
-== Vspacer template ==
-
-* Meant to add vertical space between two parts of a page.
-* '''No effect at present''': the height ('''1'''), '''vmargin''' and '''addToStyle''' are inline styles, which are not allowed and are dropped. The classes <code>vspacer-0</code> to <code>vspacer-50</code> have no style either.
-* Relevant files
-** [[Template:Vspacer]]
-
 == WikiBookIndex Template ==
 
 * Shows links to the previous and the next page of the [[#Wikibook Index|wikibook index]]. The index is based on [[Documentation]], [[Advanced_Documentation]] and [[Design]].
@@ -902,12 +877,11 @@ Section 2 content
 = CSS Design Documentation (Alphabetical order) =
 
 * All styles are in <code>style.css</code> of the generator. Inline styles in wiki pages are dropped, so use classes.
-* '''No effect at present''' marks something that wiki pages still use but that has no style.
 
 == Col Container ==
 
 * The class <code>col-container</code> puts its child elements next to each other in columns.
-* It works only inside the download section of the homepage (<code>section-download</code>). '''No effect at present''' elsewhere, and the classes <code>cc-3</code> and <code>cc-4</code> for the number of columns.
+* It works only inside the download section of the homepage (<code>section-download</code>).
 
 == Color schemes ==
 
@@ -932,7 +906,6 @@ Section 2 content
 | {{Icon|fa-solid fa-info fa-2x cs-black}} <code>cs-black</code> || {{Icon|fa-solid fa-info fa-2x cs-white}} <code>cs-white</code> ||
 |}
 * '''Usage:''' Add one of these classes to the class attribute of the element.
-* '''No effect at present''': <code>cs-green-dark</code>, <code>cs-blue-dark</code>, <code>cs-gray-dark</code>, <code>cs-green-font</code>, <code>cs-blue-font</code>, <code>cs-yellow-font</code> and <code>cs-gray-font</code>.
 
 == Columns: use-2-columns, use-3-columns ==
 
@@ -940,7 +913,7 @@ Section 2 content
 * On small screens 3 columns become 2, and on phones there is only one.
 * A list item is not split between two columns, unless it contains another list.
 * <code><nowiki><div class="force-column-break"></div></nowiki></code> continues in the next column.
-* '''No effect at present''': the classes <code>strict-list-columns</code> (keep a whole list in one column) and <code>keep-together</code> (keep any content in one column).
+* The class <code>strict-list-columns</code> puts the bullets of the lists inside the text.
 * Examples: [[Dev/wikitest#Columns:_use-2-columns.2C_use-3-columns|Columns: use-2-columns, use-3-columns]]
 
 {{CodeSelect|code=
@@ -971,7 +944,6 @@ Section 2 content
 == General utility style classes ==
 
 * <code>width-100</code> : full width
-* '''No effect at present''': <code>text-align-center</code>, <code>vertical-align-middle</code>, <code>margin-left-5</code> and similar, <code>vspacer-10</code> and similar, <code>pos-1px-up</code> and similar, <code>fontsize19</code> and <code>fontsize21</code>.
 
 == General image classes for File markup ==
 
@@ -1141,7 +1113,7 @@ Open the SVG file. The program shows the result and the new size. Choose what to
 ** Kicksecure: <code>Kicksecure-image-bimi-converted.svg</code>
 ** Whonix: <code>Whonix-logo-standard-bimi.svg</code>
 * The DNS record must be: {{CodeSelect|code=v=BIMI1; l=https://www.{{project_clearnet}}/bimi-logo.svg; a=;}}
-* <code>a=</code> is the address of a certificate for the logo. We have none, so the logo appears only at some email providers:
+* <code>a=</code> is the address of a certificate for the logo. We have none and do not plan to buy one, because it is expensive. Accepted limitation: most email providers do not show the logo.
 ** [https://senders.yahooinc.com/bimi/ Yahoo and AOL] do not require a certificate. They show the logo only for bulk mail.
 ** [https://knowledge.workspace.google.com/admin/security/set-up-bimi Gmail] requires a Verified Mark Certificate (VMC) or a Common Mark Certificate (CMC).
 ** [https://developer.apple.com/support/bimi/ Apple Mail] shows the logo only if the email provider verified such a certificate.

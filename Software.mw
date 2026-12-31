@@ -85,7 +85,6 @@ Installed in {{project_name_short}} 18 by default. Image rendering is handled by
 
 === Web browser PDF rendering ===
 {{mbox
-| addToClass = ib-for-thumb
 | image   = [[File:Ambox_warning_pn.svg.png|40px]]
 | text    = Standard desktop PDF viewers, such as xpdf, qpdfview, Okular, etc. are not recommended. PDF rendering is complex and prone to security vulnerabilities similar to web page rendering. Desktop PDF viewers generally do this rendering without sandboxing. Web browsers are recommended for viewing PDFs, as the PDF rendering is sandboxed similar to web page rendering.
 }}
