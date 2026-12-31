@@ -370,17 +370,6 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 * Relevant files
 ** [[Template:DownloadTableUnified]]
 
-== EagerImage ==
-
-* An image that the browser loads at once (<code>loading="eager"</code>) instead of only when it is about to become visible.
-* '''Parameters'''
-** '''src | string, mandatory''' : The url of the image
-** '''addToClass | string, optional''' : An additional class which will be added to the class attribute
-** '''alt | string, optional''' : An alt description for the image
-* '''Example'''
-** Syntax: <code><nowiki>{{#eagerimage:src=...|addToClass=img-height-50|alt=Firefox logo example}}</nowiki></code>
-** Result {{#eagerimage:src=/w/images/6/66/Firefox_logo.png|addToClass=img-height-50|alt=Firefox logo example}}
-
 == Expand alternative labels (Technique) ==
 
 * The labels of a collapsible box are "Learn More" and "Show Less". Two attributes on the element with the class <code>mw-collapsible</code> change them:

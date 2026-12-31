@@ -363,13 +363,6 @@ Download button width parameter <code>modal=true</code> opening DownloadButton-P
 |modal=true
 }}
 
-== EagerImage (widget) ==
-
-The EagerImage (#eagerimage) sanitisation tests use literal XSS payloads
-(javascript-scheme URLs, script tags, event-handler attributes) that the wiki
-WAF rejects on save. They were relocated to source control: see
-docs/wiki-development.mediawiki in the mediawiki-customized-dist repository.
-
 == Expand Button ==
 
 '''Expected Labels: Learn more / Show Less'''
