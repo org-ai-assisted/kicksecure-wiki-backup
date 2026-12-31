@@ -963,7 +963,6 @@ Every developer please follow these rules and consult with the admin. A wiki is 
 * non-javascript fallbacks required for any new developments
 * Whonix vs Kicksecure website should look different
 * improve from now ~30% design to ~80% design if the remaining ~20% would take 80% of the time
-* keep [[Dev/CSS]] in mind
 * screenshot before / after major changes (will be used for public reports)
 * SVG is not shown in Tor Browser at the security level "Safest". Use the PNG version of an image.
 * keep relative link support
