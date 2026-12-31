@@ -318,6 +318,8 @@ pcmanfm-qt admin:///path/to/folder
 
 If [[sysmaint|user-sysmaint-split]] is installed, this works only in a sysmaint session.
 
+Files that only <code>root</code> can read cannot be opened by double-click: the text editor runs without <code>root</code> rights and shows an empty file. Open them as documented in the next section.
+
 === Editing Files with Root Rights ===
 '''To edit files which can only be edited with <code>root</code> rights. Use the following syntax.'''
 
