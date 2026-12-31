@@ -234,8 +234,8 @@ If you wish to independently verify the version, you can either access the GitHu
 
 See list of GitHub repositories.
 
-* https://github.com/{{project_name_short}}
-* https://github.com/{{whonix}}
+* [https://github.com/{{project_name_short}} {{project_name_short}} on GitHub]
+* [https://github.com/{{whonix}} {{whonix}} on GitHub]
 
 Go to a GitHub repository. <u>Example</u> GitHub repository:
 

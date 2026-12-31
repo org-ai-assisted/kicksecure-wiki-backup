@@ -978,16 +978,9 @@ Every developer please follow these rules and consult with the admin. A wiki is 
 
 == Using HTML comments as spacers in Templates ==
 
-* An empty line between two templates creates an empty paragraph, which looks like unwanted space. Without line breaks the code is hard to read.
-* Line breaks inside an HTML comment solve this:
-<pre>
-{{template1}}<!--
-
--->{{template2}}<!--
-
--->
-</pre>
-* Use this only where it is needed.
+* Not needed. Any number of empty lines between templates, at their start or end, or around a condition that gives nothing creates no empty paragraph and no extra space.
+* One empty line separates two paragraphs of text and ends a list. Between list items use a line break without an empty line.
+* The generator removes HTML comments first. Text before and after a comment that contains the line break is joined without a space.
 
 == Image Optimizations ==
 
