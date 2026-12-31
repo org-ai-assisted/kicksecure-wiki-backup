@@ -16,7 +16,7 @@ This page demonstrates '''treatment C''', an opt-in hero. A full-bleed lead imag
 
 Add <code>class=lead-hero</code> to the File link:
 
- <nowiki>[[File:Kicksecure-Desktop.png|thumb|class=lead-hero|A full-bleed hero lead image.]]</nowiki>
+<code><nowiki>[[File:Kicksecure-Desktop.png|thumb|class=lead-hero|A full-bleed hero lead image.]]</nowiki></code>
 
 The image is emitted first, above the title, matching how feature articles open. Use it sparingly, only when the lead image is strong enough to lead the whole page.
 

@@ -257,13 +257,11 @@ upstream bug reports:
 
 === Use case : plain external link, no icons ===
 * If an external link is needed, specifically without archive or onion icons behind it, this is the way
-** Syntax: {{CodeSelect|code=
-{{ExtLink
-{{!}}text=Whonix Homepage
-{{!}}icons=none
-{{!}}https://www.whonix.org
-}}
-}}
+** Syntax: {{CodeSelect|code=<nowiki>{{ExtLink
+|text=Whonix Homepage
+|icons=none
+|https://www.whonix.org
+}}</nowiki>}}
 ** Result: {{ExtLink
 |text=Whonix Homepage
 |icons=none
@@ -271,14 +269,12 @@ upstream bug reports:
 }}
 
 === Use case : clearnet + archive + onion ===
-* Syntax: {{CodeSelect|code=
-{{ExtLink
-{{!}}text=Kicksecure Homepage
-{{!}}https://www.kicksecure.com
-{{!}}https://web.archive.org/web/https://www.kicksecure.com
-{{!}}http://www.w5j6stm77zs6652pgsij4awcjeel3eco7kvipheu6mtr623eyyehj4yd.onion
-}}
-}}
+* Syntax: {{CodeSelect|code=<nowiki>{{ExtLink
+|text=Kicksecure Homepage
+|https://www.kicksecure.com
+|https://web.archive.org/web/https://www.kicksecure.com
+|http://www.w5j6stm77zs6652pgsij4awcjeel3eco7kvipheu6mtr623eyyehj4yd.onion
+}}</nowiki>}}
 * Result: {{ExtLink
 |text=Kicksecure Homepage
 |https://www.kicksecure.com
@@ -287,25 +283,21 @@ upstream bug reports:
 }}
 
 === Use case : clearnet + archive (No Onion) ===
-* Syntax: {{CodeSelect|code=
-{{ExtLink
-{{!}}text=Kicksecure Homepage
-{{!}}https://www.kicksecure.com
-{{!}}https://web.archive.org/web/https://www.kicksecure.com
-}}
-}}
+* Syntax: {{CodeSelect|code=<nowiki>{{ExtLink
+|text=Kicksecure Homepage
+|https://www.kicksecure.com
+|https://web.archive.org/web/https://www.kicksecure.com
+}}</nowiki>}}
 * Result: {{ExtLink|text=Kicksecure Homepage|https://www.kicksecure.com|https://web.archive.org/web/https://www.kicksecure.com}}
 ** Similar to Default MediaWiki Link Creation.
 ** In this case, Default MediaWiki Link Creation might be simpler.
 
 === Use case : Archived Only ===
 * The use case: If the live version of a page is permanently unavailable.
-** Syntax {{CodeSelect|code=
-{{ExtLink
-{{!}}text=Kicksecure Homepage (Archived)
-{{!}}https://web.archive.org/web/https://www.kicksecure.com
-}}
-}}
+** Syntax {{CodeSelect|code=<nowiki>{{ExtLink
+|text=Kicksecure Homepage (Archived)
+|https://web.archive.org/web/https://www.kicksecure.com
+}}</nowiki>}}
 ** Result: {{ExtLink|text=Kicksecure Homepage (Archived)|https://web.archive.org/web/https://www.kicksecure.com}}
 
 === ExtLink Common Usage Mistakes ===
@@ -359,6 +351,12 @@ rather than
 
 <pre>
 |
+</pre>
+
+Wiki markup with braces, for example a template call, goes into <code>nowiki</code> instead. There a normal pipe works. Without it, the first <code><nowiki>}}</nowiki></code> ends the code box.
+
+<pre>
+{{CodeSelect|code=&lt;nowiki&gt;{{Box|text=My text}}&lt;/nowiki&gt;}}
 </pre>
 
 Or simply have a look at the mediawiki markup for the following example.

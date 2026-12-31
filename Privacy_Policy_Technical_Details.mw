@@ -362,8 +362,7 @@ Due to the fundamental protocol differences between <code>HTTP</code> and <code>
 
 This is a very browser focused viewpoint. That's legitimate because browsers are probably the most popular internet application people are using.</blockquote>
 
-* <u>connection security:</u> Onion is more secure than [[SSL|TLS]]. Onion's aren't vulnerable to [[SSL#The Broken Certificate Authority System|The Broken Certificate Authority System
-]], [[SSL#Compromised Certificate Authorities|malicious CA authorities]], [[SSL#TLS Attacks|TLS related attacks]]. Note: in this context of onion transport security, attacks on onion's anonymity are unrelated. To the knowledge of the author, to contents of a client connection to an onion have never publicly reported being compromised because of broken Tor onion cryptography. Onion encryption versus TLS can also be considered for applications other than browsers.
+* <u>connection security:</u> Onion is more secure than [[SSL|TLS]]. Onion's aren't vulnerable to [[SSL#The Broken Certificate Authority System|The Broken Certificate Authority System]], [[SSL#Compromised Certificate Authorities|malicious CA authorities]], [[SSL#TLS Attacks|TLS related attacks]]. Note: in this context of onion transport security, attacks on onion's anonymity are unrelated. To the knowledge of the author, to contents of a client connection to an onion have never publicly reported being compromised because of broken Tor onion cryptography. Onion encryption versus TLS can also be considered for applications other than browsers.
 * <u>application security:</u> The author raises valid concerns.
 
 <blockquote>web browsers '''do''' and '''must''' treat HTTPS requests in ways that are fundamentally different to HTTP, e.g.:

@@ -147,7 +147,7 @@ As not the first child after a text (or other) node
 
 '''Tests 4: Quotation Template Tests'''
 
-Test 4.1 : Quotation without anything - should show <nowiki>{{{quote}}}</nowiki>
+Test 4.1 : Quotation without anything - should show <code><nowiki>{{{quote}}}</nowiki></code>
 
 {{Quotation}}
 

@@ -16,7 +16,7 @@ This page demonstrates '''treatment A''', the default. A small lead image floats
 
 Treatment A is what you get from ordinary MediaWiki markup, with no extra opt-in:
 
- <nowiki>[[File:Debian.png|thumb|A small lead image.]]</nowiki>
+<code><nowiki>[[File:Debian.png|thumb|A small lead image.]]</nowiki></code>
 
 The title reads first, the float sits beside the text, and nothing about the layout changes when the image is absent. Use it for logos, icons, and any image narrower than roughly half the column.
 

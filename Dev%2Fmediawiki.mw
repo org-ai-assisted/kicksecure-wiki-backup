@@ -223,23 +223,19 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 * Examples: [[Dev/wikitest#mbox_test|mbox test]]
 * '''No effect at present''': the classes <code>ib-dark</code> (darker background) and <code>ib-for-thumb</code>. The second one is not needed: next to a thumbnail a box becomes narrower, and on phones it moves below the thumbnail.
 
-{{CodeSelect|code=
-{{mbox
-{{!}} icon = fa-solid fa-info cs-red-light
-{{!}} text = My Text here
-}}
-}}
+{{CodeSelect|code=<nowiki>{{mbox
+| icon = fa-solid fa-info cs-red-light
+| text = My Text here
+}}</nowiki>}}
 
 {{mbox
 | icon = fa-solid fa-info cs-red-light
 | text = My Text here
 }}
 
-{{CodeSelect|code=
-{{box
-{{!}} text = My Text here
-}}
-}}
+{{CodeSelect|code=<nowiki>{{box
+| text = My Text here
+}}</nowiki>}}
 
 {{box
 | text = My Text here
@@ -261,6 +257,7 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** '''code | mandatory''' : The text.
 *** Example : <code><nowiki>{{CodeSelect|code=echo "Hello World"}}</nowiki></code> renders to {{CodeSelect|code=echo "Hello World"}}
 *** Without code, <code>warning-code-not-set</code> is shown.
+*** Put wiki markup into <code>nowiki</code>, for example <code>&lt;nowiki&gt;<nowiki>{{Box|text=My text}}</nowiki>&lt;/nowiki&gt;</code>. Otherwise the first <code><nowiki>}}</nowiki></code> of the sample ends the box, and the rest appears as text below it. The check <code>check-content-quality.py</code> stops a deploy with such a page.
 ** '''inline | boolean, optional''' : The box flows with the text. Meant for a single line of code. A long line is broken on small screens.
 *** Example : <code><nowiki>{{CodeSelect|code=echo "Hello World"|inline=true}}</nowiki></code> renders to {{CodeSelect|code=echo "Hello World"|inline=true}}
 ** '''breaklines | boolean, optional''' : Long lines are broken instead of scrolled. The copied text has no extra line breaks.
@@ -279,13 +276,11 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** '''content | wikitext, mandatory''' : Visible when the box is expanded.
 ** '''addToClass | string, optional''' : CSS classes to add.
 ** '''smallTitle | boolean, optional''' : '''No effect at present'''. Meant to show the title as normal text.
-* '''Example''' {{CodeSelect|code=
-{{Collapsible
-{{!}}title=My interesting title
-{{!}}addToClass=your-style-class
-{{!}}content=My interesting content
-}}
-}}
+* '''Example''' {{CodeSelect|code=<nowiki>{{Collapsible
+|title=My interesting title
+|addToClass=your-style-class
+|content=My interesting content
+}}</nowiki>}}
 * The long form is <code><nowiki><div class="mw-collapsible mw-collapsed">Title<div class="mw-collapsible-content">...</div></div></nowiki></code>.
 * Both become an HTML <code>details</code> element, so they work without JavaScript.
 * Do not put this template into a list item. The list ends in the middle of the box, and the HTML is broken.
@@ -348,15 +343,14 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** '''message | string, optional''' : Usually a thank you message.
 ** '''project | string, optional''' : <code>kicksecure</code> or <code>whonix</code>. Shows the card only in that wiki. Without it the card is shown in both.
 * '''Syntax'''
-** {{CodeSelect|code={{DonorCard
-{{!}}name=John Doe
-{{!}}range=xs
-{{!}}logo={{project_name_short}}-logo-icon.svg.png
-{{!}}link=Donors
-{{!}}date=2019-01-01
-{{!}}message=Thank you very much
-}}
-}}
+** {{CodeSelect|code=<nowiki>{{DonorCard
+|name=John Doe
+|range=xs
+|logo={{project_name_short}}-logo-icon.svg.png
+|link=Donors
+|date=2019-01-01
+|message=Thank you very much
+}}</nowiki>}}
 * Relevant files
 ** [[Template:DonorCard]]
 
@@ -425,12 +419,11 @@ How the wiki is built: layout, CSS, JavaScript, templates, modules, images and d
 ** '''2 to 10 (anonymous) | string, optional''' : Further URLs of the same content. Each becomes an icon link behind the text link. The icon shows the kind: onion address, archive.org, archive.today, a known website or another address.
 ** '''icons | string, optional''' : Name of a brand icon to show in front of the link. <code>none</code> creates only the text link, without any icon.
 * An archive or onion address that is given replaces the icon that would be added automatically.
-* Example {{CodeSelect|code=
-{{ExtLink
-{{!}}text=Tor Project
-{{!}}https://www.torproject.org/
-{{!}}http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion/
-}}}} renders to {{ExtLink
+* Example {{CodeSelect|code=<nowiki>{{ExtLink
+|text=Tor Project
+|https://www.torproject.org/
+|http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion/
+}}</nowiki>}} renders to {{ExtLink
 |text=Tor Project
 |https://www.torproject.org/
 |http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion/
@@ -590,11 +583,11 @@ File:Example.jpg|Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed di
 ** '''hidden=true''' : '''No effect at present'''. Meant to hide the text from the page. The text is visible.
 ** '''thumb''' : Name of an image. It is never shown on the page.
 * '''IntroLike''' gives the same look to text elsewhere on a page.
-** Example: {{CodeSelect|code={{introLike{{!}}
+** Example: {{CodeSelect|code=<nowiki>{{introLike|
 Your intro like text
 
 with '''wikitext''' and newlines
-}}}}
+}}</nowiki>}}
 ** Start a new line after the pipe symbol and before the closing braces.
 * Relevant files
 ** [[Template:Intro]]
@@ -704,13 +697,13 @@ current year
 * Relevant Files
 ** [[Template:Quotation]]
 
-Example Code {{CodeSelect|code={{Quotation
-{{!}}quote=An important quote from a developer
-{{!}}image=Deep-web-1106648640.jpg
-{{!}}author=Name
-{{!}}role=Position
-{{!}}source=Link
-}}}}
+Example Code {{CodeSelect|code=<nowiki>{{Quotation
+|quote=An important quote from a developer
+|image=Deep-web-1106648640.jpg
+|author=Name
+|role=Position
+|source=Link
+}}</nowiki>}}
 
 Example {{Quotation|quote=An important quote from a developer
 |image=Deep-web-1106648640.jpg

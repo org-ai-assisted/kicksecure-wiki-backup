@@ -16,7 +16,7 @@ This page demonstrates '''treatment B''', an opt-in. The title reads first, then
 
 Add <code>class=lead-wide</code> to the File link:
 
- <nowiki>[[File:Kicksecure-Desktop.png|thumb|class=lead-wide|A full-width captioned lead image.]]</nowiki>
+<code><nowiki>[[File:Kicksecure-Desktop.png|thumb|class=lead-wide|A full-width captioned lead image.]]</nowiki></code>
 
 The figure is no longer floated; it becomes a block as wide as the prose, captioned below. The page title still comes first in both the markup and on screen.
 
