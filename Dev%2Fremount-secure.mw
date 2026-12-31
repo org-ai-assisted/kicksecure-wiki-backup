@@ -359,6 +359,7 @@ In an App Qube, <code>/rw</code> is the private volume. Parts of it are visible 
 |}
 
 * '''<code>/rw/home</code>:''' if only <code>/home</code> had <code>noexec</code>, a program in <code>/home/user</code> could still be started as <code>/rw/home/user/program</code>. Tested in an App Qube, in a mount namespace of its own: both paths are denied at level 3. Not tested yet: a boot of an App Qube with the <code>remount-secure</code> service enabled. A drop-in that overrides the function <code>_home</code> replaces the handling of both paths.
+* '''After a package upgrade''' from a version that handled only <code>/home</code>, <code>/rw/home</code> is handled at the next boot. Until then, <code>remount-secure --check</code> reports it. The running system is left as is, because a new mount would replace the options of <code>/home</code>. To apply it at once, run <code>remount-secure --force</code> as root.
 * '''<code>/rw/config</code>:''' Qubes OS starts <code>rc.local</code> and <code>qubes-firewall-user-script</code> from here only if they are executable. With <code>noexec</code>, it would skip them without an error message. Based on the source code of <code>qubes-core-agent-linux</code>, not tested.
 * '''<code>/rw</code> as a whole''' is not mounted <code>noexec</code> for these reasons. It would gain nothing, because only root can write to the rest.
 * '''bind-dirs:''' are submounts. A configured directory below <code>/srv</code>, for example, keeps the options of <code>/rw</code>, not those of <code>/srv</code>.
