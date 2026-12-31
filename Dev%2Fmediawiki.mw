@@ -1121,8 +1121,9 @@ Open the SVG file. The program shows the result and the new size. Choose what to
 * Resources:
 ** best resource: https://bimigroup.org/creating-bimi-svg-logo-files/
 ** image requirements: https://bimigroup.org/bimi-images-and-resolutions/
-** https://bimigroup.org/bimi-generator/
-** https://easydmarc.com/tools/bimi-record-generator
+* Manual tests:
+** Logo file, before publishing: https://www.valimail.com/bimi-logo-validator/
+** DNS record and published logo: https://www.mailhardener.com/tools/bimi-validator - It also shows a notice about the missing certificate. This is expected.
 * requirements
 ** needs to be < 32 kb in size
 ** must be square
@@ -1135,7 +1136,7 @@ Instructions to create a BIMI logo from an Inkscape SVG
 # add a <code>&lt;title&gt;your-title&lt;/title&gt;</code> element directly under the svg tag. your-title can be your company or product name
 # optionally add a <code>&lt;desc&gt;your-description&lt;/desc&gt;</code> element directly after the title. your-description can be a description of your company or product
 # remove all animations from logo (if present, usually not)
-# Check with https://easydmarc.com/tools/bimi-record-generator
+# Check with https://www.valimail.com/bimi-logo-validator/
 
 == Cache ==
 
