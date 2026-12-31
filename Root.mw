@@ -215,7 +215,7 @@ You can try <code>gsudo-wl</code> first and try <code>gsudo-x</code> if needed.
 
 * <u>Syntax:</u> Use the following command.
 * <u>Note:</u> Replace <code>application-name</code> with the actual name of the application. <ref>
-Uses <code>sudo</code> with <code>--set-home</code> option and passes environment variable <code>XDG_RUNTIME_DIR</code>.
+Uses <code>sudo</code>, makes the Wayland socket of the user available to <code>root</code>, and sets the environment variables <code>QT_QPA_PLATFORM=wayland</code> and <code>GDK_BACKEND=wayland</code>.
 </ref>
 
 {{CodeSelect|code=
@@ -233,11 +233,11 @@ gsudo-wl gparted
 |title= ===== gsudo-x =====
 |type=section
 |content=
-{{IconSet|h2|4}} Some Qt based applications may try to use X11 by default, in which case <code>gsudo-wl</code> will fail. To override this and make Qt attempt to use Wayland instead.
+{{IconSet|h2|4}} Some applications support only X11, in which case <code>gsudo-wl</code> will fail. The following command runs X11 applications as <code>root</code>.
 
 * <u>Syntax:</u> Use the following command.
 * <u>Note:</u> Replace <code>application-name</code> with the actual name of the application. <ref>
-Uses <code>sudo</code> with <code>--set-home</code> option and passes environment variable <code>XDG_RUNTIME_DIR</code> sets environment variable <code>QT_QPA_PLATFORM=wayland</code>.
+Uses <code>sudo</code>, temporarily permits <code>root</code> to access the X server using <code>xhost</code>, and sets the environment variables <code>QT_QPA_PLATFORM=xcb</code> and <code>GDK_BACKEND=x11</code>.
 </ref>
 
 {{CodeSelect|code=
@@ -306,6 +306,17 @@ sudo --set-home gparted
 {{Anchor|Polkit_PolicyKit_pkexec}}
 
 Use of [[polkit]] (formerly PolicyKit) (<code>pkexec</code>) might also be appropriate for running GUI applications with root rights. Usually such applications should have desktop shortcuts or wrappers which make use of <code>pkexec</code>. There are no (or rare) known cases where users need to run <code>pkexec</code> on the command line.
+
+=== File Manager with Root Rights ===
+Do not run the file manager as <code>root</code>. Use its admin mode instead. Only the file access runs with <code>root</code> rights, not the file manager itself.
+
+<u>Note:</u> Replace <code>/path/to/folder</code> with the actual path to the folder. Keep the three slashes after <code>admin:</code>.
+
+{{CodeSelect|code=
+pcmanfm-qt admin:///path/to/folder
+}}
+
+If [[sysmaint|user-sysmaint-split]] is installed, this works only in a sysmaint session.
 
 === Editing Files with Root Rights ===
 '''To edit files which can only be edited with <code>root</code> rights. Use the following syntax.'''
