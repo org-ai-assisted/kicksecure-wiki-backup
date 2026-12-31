@@ -785,6 +785,8 @@ Result
 ** '''content | mandatory''' : The content.
 ** '''active | optional''' : <code>true</code> for the section that is shown first. Set it only once. The default is the first section.
 ** '''image | optional''' : A small image in front of the title, for example <code><nowiki>[[File:my-image.png|alt=My image alt text|50px]]</nowiki></code>. Always add the alt parameter.
+** '''linkid | optional''' : Any name. Choosing this tab also opens the section with the same name in all other controllers on the page. The number and the order of the tabs can differ. A controller without a section of this name does not change.
+* '''linkid''' on the sections is better than on the controller if the tabs are not the same everywhere. For platforms use <code>os-nonqubes</code>, <code>os-qubes</code>, <code>os-qubes-template</code> and <code>os-qubes-appqube</code>.
 * '''addToClass''' adds CSS classes to a controller or a section.
 * Relevant files
 ** [[Template:Tab]]
