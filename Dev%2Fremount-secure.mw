@@ -321,7 +321,7 @@ Implementation:
 * Uses <code>rbind</code> so a directory's submounts are preserved (a plain bind would hide them). Submounts keep their own mount options: a separate mount below <code>/srv</code> does not get <code>noexec</code> from <code>/srv</code>.
 * <code>remount_secure_level</code> (0 to 3) in <code>/etc/remount-secure.d/*.conf</code> or <code>/usr/local/etc/remount-secure.d/*.conf</code> selects the level; default is 3 (highest). <code>remount-secure --set-level</code> writes <code>/etc/remount-secure.d/40_managed.conf</code>.
 * The kernel parameter <code>noremountsecure</code> disables it for one boot.
-* Enabled by default. An upgrade from a version of [[security-misc]] that did not enable <code>remount-secure.service</code> enables it once, effective from the next boot. To turn it off: <code>sudo systemctl disable remount-secure.service</code>. Later upgrades keep that choice.
+* Enabled by default.
 * <code>remount-secure --check</code> compares the mounts with the policy and changes nothing. [[systemcheck]] uses it. It only looks at the directories of the policy. It cannot find a directory that is missing in the policy, a submount, or a second path to the same files. The dist-ai tests cover that: an unprivileged account searches for all directories that it can write to and tries to start a program there.
 * Future: a daemon mode could additionally harden filesystems attached at runtime (removable media). For removable media, configuring UDisks2 mount options at mount time avoids a remount race.
 
