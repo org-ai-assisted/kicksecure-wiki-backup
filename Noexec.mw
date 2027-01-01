@@ -93,8 +93,10 @@ The full per-directory policy:
 
 The root filesystem <code>/</code> is not remounted. A separate mount below a listed directory, for example an additional disk, keeps its own mount options.
 
-==== Enable after an Upgrade ====
-New installations have the service enabled. An upgrade from an earlier version leaves it disabled. [[systemcheck]] then shows <code>Not enabled</code>.
+==== Enable ====
+The service is enabled by default. An upgrade from a version that did not enable it enables it once. Sessions that were already running are fully protected only after a reboot.
+
+If it was disabled, [[systemcheck]] shows <code>Not enabled</code>. To enable it again:
 
 {{IconSet|h4|1}} Enable the service.
 
