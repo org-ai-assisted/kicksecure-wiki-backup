@@ -96,7 +96,7 @@ The root filesystem <code>/</code> is not remounted. A separate mount below a li
 ==== Enable ====
 The service is enabled by default. An upgrade from a version that did not enable it enables it once. Sessions that were already running are fully protected only after a reboot.
 
-If it was disabled, [[systemcheck]] shows <code>Not enabled</code>. To enable it again:
+If it was disabled, [[systemcheck]] shows <code>Disabled</code>. To enable it again:
 
 {{IconSet|h4|1}} Enable the service.
 
@@ -150,7 +150,11 @@ remount-secure --print-effective-level
 * <code>--set-level</code> writes <code>/etc/remount-secure.d/40_managed.conf</code>.
 * For manual configuration, create a file such as <code>/etc/remount-secure.d/50_user.conf</code> with the line <code>remount_secure_level=2</code>. Files in <code>/usr/local/etc/remount-secure.d</code> are read too. The file name must end with <code>.conf</code>. Later files win.
 * To disable <code>remount-secure</code> for a single boot, add <code>noremountsecure</code> to the kernel command line. See [[Grub#Temporary_Kernel_Boot_Parameter_Change|Temporary Kernel Boot Parameter Change]].
-* [[systemcheck]] shows the level in effect and warns if a directory in the table above lacks an expected mount option. It does not look at other directories or at mounts below the listed ones.
+* [[systemcheck]] always shows the level in effect. A level below <code>3</code> is a warning. In Whonix-Workstation, level <code>2</code> is shown as information instead, because {{whonix_wiki
+|wikipage=Tor_Browser#Noexec
+|text=Tor Browser does not start at level 3
+}}.
+* [[systemcheck]] also warns if a directory in the table above lacks an expected mount option. It does not look at other directories or at mounts below the listed ones.
 
 == Integration with Security Initiatives ==
 These security improvements are integral to our broader security strategy, including:
