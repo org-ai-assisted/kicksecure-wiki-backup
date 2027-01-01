@@ -226,13 +226,13 @@ A stream isolation test checks that the IP addresses from (1) and (2) differ.
 |-
 
 ! su access check
-| Checks if su is locked down so only root can use su. <ref>
+| Checks if su is restricted so only root can use su. <ref>
 {{CodeSelect|code=
 systemcheck --function check_su_access --verbose
 }}
 
 <pre>
-[INFO] [systemcheck] su access check: Locked down - only account root can use su.
+[INFO] [systemcheck] su access check: Restricted - only account root can use su.
 See also: https://www.kicksecure.com/wiki/Dev/Strong_Linux_User_Account_Isolation#su_restrictions
 </pre>
 </ref>
