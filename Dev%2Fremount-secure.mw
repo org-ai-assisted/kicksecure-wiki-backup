@@ -321,8 +321,9 @@ Implementation:
 * Uses <code>rbind</code> so a directory's submounts are preserved (a plain bind would hide them). Submounts keep their own mount options: a separate mount below <code>/srv</code> does not get <code>noexec</code> from <code>/srv</code>.
 * <code>remount_secure_level</code> (0 to 3) in <code>/etc/remount-secure.d/*.conf</code> or <code>/usr/local/etc/remount-secure.d/*.conf</code> selects the level; default is 3 (highest). <code>remount-secure --set-level</code> writes <code>/etc/remount-secure.d/40_managed.conf</code>.
 * The kernel parameter <code>noremountsecure</code> disables it for one boot.
-* Enabled by default.
-* <code>remount-secure --check</code> compares the mounts with the policy and changes nothing. [[systemcheck]] uses it. It only looks at the directories of the policy. It cannot find a directory that is missing in the policy, a submount, or a second path to the same files. The dist-ai tests cover that: an unprivileged account searches for all directories that it can write to and tries to start a program there.
+* Enabled by default in new installations. An upgrade from an earlier version leaves it disabled. See [[Noexec#Enable after an Upgrade|Enable after an Upgrade]].
+* <code>remount-secure</code> requires an explicit action, such as <code>--check</code> or <code>--apply</code>. The service runs <code>remount-secure --apply</code>.
+* <code>remount-secure --check</code> compares the mounts of the system with the policy and changes nothing. It reads <code>/proc/1/mounts</code>, so the result is the same in every mount namespace. [[systemcheck]] uses it. It only looks at the directories of the policy. It cannot find a directory that is missing in the policy, a submount, or a second path to the same files. The dist-ai tests cover that: an unprivileged account searches for all directories that it can write to and tries to start a program there.
 * Future: a daemon mode could additionally harden filesystems attached at runtime (removable media). For removable media, configuring UDisks2 mount options at mount time avoids a remount race.
 
 = Threat Model =
@@ -431,6 +432,24 @@ Consequences:
 
 * A privileged helper outside the session cannot loosen or tighten these options for a mount inside the session by remounting it.
 * These options should be set before the session starts. Remount Secure does this at boot. After changing the level, a reboot applies it to all sessions.
+
+== sudo remount-secure ==
+<code>sudo remount-secure --apply</code> refuses to run if <code>sudo</code> has its own mount namespace, which is the case with <code>pam_namespace</code>.
+
+* The mount options would change only for that one command, and the change would be gone when it ends. The system would stay unprotected.
+* The files in <code>/run/remount-secure</code>, which record the directories that are done, are shared by the whole system. The service would then skip these directories and report success until the next boot.
+
+systemd starts the service in the mount namespace of the system. Use it instead:
+
+{{CodeSelect|code=
+sudo systemctl enable --now remount-secure.service
+}}
+
+To use other options once, for example <code>--force</code>:
+
+{{CodeSelect|code=
+sudo systemd-run --pipe --wait remount-secure --apply --force
+}}
 
 = Towards Write-xor-Execute (W^X) =
 

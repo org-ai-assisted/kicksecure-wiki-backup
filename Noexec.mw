@@ -93,6 +93,33 @@ The full per-directory policy:
 
 The root filesystem <code>/</code> is not remounted. A separate mount below a listed directory, for example an additional disk, keeps its own mount options.
 
+==== Enable after an Upgrade ====
+New installations have the service enabled. An upgrade from an earlier version leaves it disabled. [[systemcheck]] then shows <code>Not enabled</code>.
+
+{{IconSet|h4|1}} Enable the service.
+
+{{CodeSelect|code=
+sudo systemctl enable --now remount-secure.service
+}}
+
+{{IconSet|h4|2}} Reboot.
+
+Sessions that are already running are fully protected only after a reboot.
+
+{{CodeSelect|code=
+sudo reboot
+}}
+
+{{IconSet|h4|3}} Check the mount options of the system.
+
+{{CodeSelect|code=
+remount-secure --check
+}}
+
+{{IconSet|h4|4}} Done.
+
+<u>Note:</u> <code>sudo remount-secure --apply</code> refuses to run, because it could not protect the system. See [[Dev/remount-secure#sudo remount-secure|sudo remount-secure]].
+
 ==== Change the Level ====
 For example, level <code>2</code> keeps the hardening but allows execution in <code>/home</code> and <code>/root</code>.
 
